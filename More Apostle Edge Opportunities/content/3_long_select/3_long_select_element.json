@@ -1,0 +1,129 @@
+{
+"elements": [
+    {
+		"id": "mark.musvashir",
+		"description": "I have challenged an Edge-Long to the ancient sacrament of <i>musvashir</i> and emerged victorious. The Edge-Hours salute me. Now where I walk, war follows. [This card counts as three Strife. <b>The Warmaker</b> and <b>the Continental</b> won't come to attack you.]",
+		"aspects$remove": ["long.blocker"]
+	},
+    {
+		"id": "mark.surrender",
+		"description": "I have forced the surrender of an immortal adversary, and this weeping wound is the sign of their capitulation. The Edge-Hours will recognize the power festering in it when the moment comes. [This card counts as three Strife. <b>The Iron-Eater</b> won't come to attack you.]",
+		"aspects$remove": ["long.blocker"]
+	},
+    {
+		"id": "blocker.wilhelmandcamilla",
+		"description": "The Warmaker is now engaged with his immortal enemy, the Continental. Busy as they are trying to kill one another, I doubt I will see either of them again. [Both of them will not come to attack you.]",
+		"aspects$remove": ["long.blocker"]
+    },
+    {
+		"id": "memento.exile",
+		"aspects$remove": ["long.blocker"]
+    },
+    {
+		"id": "contemnant.story",
+		"xtriggers$remove": ["longded"]
+    },	
+// 食铁者和格里戈尔不能同时到场，增加独有性相区分
+	{
+		"id":"friend.immortal.sergei",
+		"isAspect":true,
+		"isHidden":true
+	},
+    {
+		"id": "friend.sergei",
+		"slots$prepend": [
+			{
+				"id": "intent",
+				"actionid":"communicate",
+				"label": "intent",
+				"required": {
+					"contemnant.story":1
+				}		
+			},
+		],
+		"aspects$add":{
+			"friend.immortal.sergei":1
+		}
+	},
+    {
+		"id": "friend.sergei.exhausted",
+		"aspects$add":{
+			"friend.immortal.sergei":1
+		}
+	},	
+	{
+		"id":"friend.immortal.cross",
+		"isAspect":true,
+		"isHidden":true
+	},
+    {
+		"id": "friend.cross",
+		"aspects$add":{
+			"friend.immortal.cross":1
+		}
+	},
+    {
+		"id": "friend.cross.exhausted",
+		"aspects$add":{
+			"friend.immortal.cross":1
+		}
+	},	
+// 为了方便狼e和杜弗尔均能出现，写一个隐藏牌区分究竟时哪种模式
+	{
+		"id":"enf.op",
+		"isHidden":true
+	},
+	{
+		"id":"mark.eof",
+		"isAspect":true,
+		"isHidden":true
+	},
+	{
+		"id":"duffoure",
+		"aspects$add":{
+			"mark.eof":1
+		}
+	},
+	{
+		"id":"exile",
+		"aspects$add":{
+			"mark.eof":1
+		}
+	},
+// 当打赢狮鼠之斗时，获得“歼敌之志”
+    {
+		"id": "mark.musvashir",
+		"aspects$add":{
+			"challenge":1
+		}
+	},
+// 食铁者的信件
+	{
+		"id": "letter.fromsergei",
+		"inherits": "letter.fromcamilla",
+		"label": "Letter from the Iron-Eater",
+		"description": "“Little Wolf,\n\nI have reached an accord with the Continent and the Warmaker. They have agreed that, should you best them, they will trouble you no more.\n\nFrom this moment on, mark well the path of the sun. The duel shall be held seven days hence. In seven days, be ready and stand in the wilderness — or lose your life. Come alone, or lose your life. Come on time, or lose your life.\n\nGood luck.\n\n—— The Old Wolf”",
+		"icon":"apostleheart.pillar2.raw"
+	},
+// 友军大陆之敌&战争制造者标记，用于解决删verb的判决
+	{
+		"id":"mark.woc",
+		"isAspect":true,
+		"isHidden":true
+	},
+	{
+		"id":"friend.wilhelm",
+		"aspects$add":{
+			"mark.woc":1
+		}
+	},
+	{
+		"id":"friend.camilla",
+		"aspects$add":{
+			"mark.woc":1
+		}
+	}
+	]
+}
+	
+	

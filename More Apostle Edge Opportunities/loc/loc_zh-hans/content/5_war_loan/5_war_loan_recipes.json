@@ -1,0 +1,357 @@
+{
+"recipes": [
+    {	// 让林鸮登场
+		"id": "strix.arriving",
+		"label": "一只林鸮？",
+		"startdescription": "非显要具名中的其中一位正在观察我，它似乎有什么想说的...",
+		"description": "也许可以试着和它谈谈",
+	},
+// 和林鸮聊天，把它变成赞助人以开启功能
+    {
+		"id": "strix.patron",
+		"label": "获得赞助?",
+		"startdescription": "“你...有潜力，如果你希望的话，我可以为你提供一些帮助...”林鸮生疏地说着你听得懂的语言“当然，你需要适时偿还，如何？”",
+		"description": "合作愉快",
+	},
+// 谈论纪念品/武器，获得5补给品/爆炸物等
+    {
+		"id": "strix.food",
+		"label": "支援我些补给品？",
+		"startdescription": "“生者需要能量，无论是精神还是肉体。是的，我当然能为你的军队搞来补给品。”",
+		"description": "“如你所愿。”"
+	},
+    {
+		"id": "strix.weapon",
+		"label": "支援我些武器？",
+		"startdescription": "“徒手与持械之间横亘着一堵高墙... 是的，我当然能为你的军队搞来武器。”",
+		"description": "“如你所愿。”"
+	},
+// 放入本地友军，强化友军
+    {
+		"id": "strix.friend.up",
+		"label": "强化我的友军?",
+		"startdescription": "“有毒的要吃，有营养的也要吃...是的，我可以为你的军队提供训练，但他们撑不了多久——”\n\n[这些强化友军会滞留在当地]",
+		"description": "“如你所愿。”",
+		"slots": [
+			{
+				"id": "friend.need1",
+				"label": "受训友军",	
+			},
+			{
+				"id": "friend.need2",
+				"label": "受训友军",
+			},			
+			{
+				"id": "friend.need3",
+				"label": "受训友军",		
+			}
+		],
+	},
+// 放入与本局相同侧的技艺以及不符合条件时的文本
+    {
+		"id": "strix.colonel.refuse",
+		"label": "教授我上校的技艺？",
+		"startdescription": "“有的事还是亲力亲为的好，人之杀手。”",
+	},
+    {
+		"id": "strix.lionsmith.refuse",
+		"label": "教授我狮子匠的技艺？",
+	},
+    {
+		"id": "strix.wolf.refuse",
+		"label": "教授我裂分之狼的技艺？",
+	},
+    {
+		"id": "strix.colonel.refuse1",
+		"startdescription": "“我不知道你是如何搞到这个的，不过泛而不精并非好事，先将你所能掌握的所有技艺磨砺好再说吧，人之杀手。”\n\n[你需要掌握三个密传才能向其学习]",
+	},
+    {
+		"id": "strix.lionsmith.refuse1",
+		"label": "教授我狮子匠的技艺？",
+	},
+    {
+		"id": "strix.wolf.refuse1",
+		"label": "教授我裂分之狼的技艺？",
+	},	
+// 获得不同侧的技艺文本
+    {
+		"id": "strix.colonel.get",
+		"label": "教授我上校的技艺？",
+		"startdescription": "“刃之司辰虽然理念不同，但对技艺 —— 我不该多言，我只能告诉你，这代价不低。”",
+		"description": "“恭喜你学成毕业。”",
+	},
+    {
+		"id": "strix.lionsmith.get",
+		"label": "教授我狮子匠的技艺？",
+	},
+    {
+		"id": "strix.wolf.get",
+		"label": "教授我裂分之狼的技艺？",
+	},
+// 用于给林鸮添加1个性相，指可以使用带蠕虫的尸体消债+启动蠕虫战争
+    {
+		"id": "worm.slain.start",
+		"label": "暂离",
+		"startdescription": "戎契急匆匆离去了，似乎是有什么事要做",
+	},
+    {
+		"id": "worm.slain.news",
+		"label":"带回消息",
+		"startdescription": "戎契回来了，它看起来颇为疲惫。它夺走了我的武器，它想做什么？",
+		"description": "“蠕虫已经开始大规模入侵这方世界，受我所侍奉者指示，如果你乐意狩猎蠕虫交给我，我可以免除你的部分债务。别担心，这次附魔是免费的。”",
+	},
+// 蠕虫季节：场上存在6张了局/报应时开始生效
+    {
+		"id": "worm.dormant",
+		"label": "世间的蠕虫",
+		"startdescription": "此处的世界的表皮已腐烂至无。有东西自这伤口中爬出。",
+	},
+    {
+		"id": "worm.active",
+		"label": "蠕虫入侵！",
+		"startdescription": "蠕虫在我们发现前悄然进行了感染...",
+	},
+// 谈论带蠕虫的敌军尸体，减贷款
+    {
+		"id": "strix.remnant.disdain",
+		"label": "将被蠕虫感染的交给戎契",
+		"startdescription": "“你做的很好，我会警告其他人的。”\n\n[戎契现在对蠕虫兴致缺缺，<b>现在</b>]",
+	},
+    {
+		"id": "strix.remnant",
+		"label": "将被蠕虫感染的交给戎契",
+		"startdescription": "“你做的很好，剩下的交给我。”",
+		"description": "“感谢你的贡献，人之杀手。”",
+	},
+// 攻击时，必须用克制蠕虫的武器才能成功
+    {
+		"id": "worm.survived",	
+		"label": "敌人仍存！",
+		"startdescription": "这真令人沮丧——蠕虫的特殊力量致使我们敏捷的袭击没能击倒他们。\n\n[存在蠕虫的袭击只有存在猎蠕者才能成功。]",
+	},	
+// 放入友军，强化4名友军4刃、铸、冬，并添加本地、猎蠕者/消除蠕虫感染
+    {
+		"id": "strix.friend.up1",
+		"startdescription": "“这次我会帮你更多 —— 我会教授他们如何猎杀蠕虫。”",
+		"description": "“去吧，去狩猎吧，人之杀手。”",
+	},
+    {
+		"id": "strix.friend.heal",
+		"label": "帮助我的友军摆脱蠕虫？",
+		"startdescription": "“这件事很麻烦，但也很重要，所以我给你个友情价。”",
+		"description": "“去吧，去狩猎吧，人之杀手。”",
+	},
+// 当有蠕虫的敌军攻击时成功时，让友军感染蠕虫	
+    {
+		"id": "attack.conclude.worm",
+		"label": "毫无防备！",
+		"startdescription": "我们的友军感染了蠕虫！",
+    },
+    {
+		"id": "defend.worm.slain",
+		"label": "成功的反击！",
+		"startdescription": "我们用成熟的猎杀技术针对这些蠕虫，它们谅必无法嚣张。",
+		"description": "这一次，敌军被击退了。",
+    },		
+// 吸入带蠕虫性相的敌军时，产生随机挑
+    {
+		"id": "detectadditional.success.worm",
+		"label": "出乎意料的威胁！",
+		"startdescription": "蠕虫打算阻挠我们的进军——",
+    },
+    {
+		"id": "respondadditional.worm.slain",
+		"label": "用专业知识击溃蠕虫",
+		"startdescription": "我们用成熟的猎杀技术针对这些蠕虫，它们谅必无法嚣张。",
+    },
+// 灯学徒可以治疗被蠕虫感染的友军
+    {
+		"id": "adeptlantern.heal",
+		"label": "拜请上校清除友军体内的蠕虫",
+		"startdescription": "我的囚犯必须寻得黎明的太阳以开始其作业。因此在这昏暗的早晨我们将其从牢房中拽出，拉进雪地。在我们等待太阳升起时，我的手从未从我的左轮手枪上移开。",
+		"description": "当第一缕晨光越过地平线时，我的囚犯向天空伸出双手。一股力量穿过空气。有那么一秒钟，我的视野被幻影之星辰充满。然后囚犯站在那，告知我其工作已经完成。",
+	},
+// 新伤口达到3时，玩家死亡
+    {
+		"id": "pre.glory.lustre",
+		"label": "不敌长生者",
+		"startdescription": "我身上的荣耀之光被韦兰尽数抽出，他愈发强大，而我已无力偿还曾借走的力量",
+    },
+    {
+		"id": "glory.lustre.deathtrigger",
+		"label": "不敌长生者",
+    },
+// 召唤韦兰，准备还债
+    {
+		"id": "endgame.start",
+		"label": "讨债人赶来",
+		"startdescription": "他如即将爆发的火山般沉默。他什么也没说，只是把我手中任务简报夺过来查看",
+	},
+    {
+		"id": "endgame.talk",
+		"label": "不朽者正在交流...",
+		"startdescription": "他见到林鸮后立即迎了上去，他们简单交流几句后点点头，似乎达成了共识。那位不朽者则走向我，他开口了。",
+	},
+    {
+		"id": "defend.subject.out",
+		"label": "得到亦或失去?",
+		"startdescription": "得失同兮若无变",
+	},	
+    {
+		"id": "endgame.ready",
+		"label": "铸之长生者...？",
+		"startdescription": "“幸会，年轻人，你可以称我为韦兰，我侍奉白日铸炉，因此不必那般紧张，”他顿了顿，语气中透露着不容置噱的权威“相信你已经猜到我来此的目的了，你能走到如今令人欣喜，但想坐稳居屋的席位并非那般容易。我已和戎契达成共识，你的任务变了，<b>士兵</b>，若连我的拳头都接不住，恐怕我等不能允许你身居具名——”",
+	},
+// 抽牌+吸预借→识别→行动→成功/失败→抽牌+吸预借
+    {
+		"id": "endgame.draw",
+		"label": "韦兰正在蓄力",
+		"startdescription": "“自二十几年前受伤我已经很少动手了，你预借的力量将使我更好恢复，现在帮我做点康复运动。”",
+	},
+// 不侵守御
+	{
+		"id": "defend.tactic.skill.deflect",
+		"label": "艰难防御！",
+		"startdescription": "即便我已竭力施展，但凡人之躯终究成了拖累。幸运的是，我撑到了最后。",
+	},
+// 50刃成功/失败防御
+	{
+		"id": "defend.tactic.edge.failure",
+		"label": "锻锤重塑！",
+		"startdescription": "“注意！士兵，你预借的力量需在此刻偿还...”在战争浪潮的影响下，韦兰攥紧五指，指节咯咯作响，如熔炉中的锻铁。伴随着爆音声的一拳精准地朝我要害挥出——",
+	},
+	{
+		"id": "defend.edge.op",
+		"label": "以力敌力！",
+		"startdescription": "我以纯粹的力量回击，一拳又一拳，直至其重整架势。",
+	},
+// 12铸刃/冬刃/灯刃成功/失败，以及成功后50%回击
+	{
+		"id": "defend.tactic.feint.failure",
+		"label": "重整架势...",
+		"startdescription": "韦兰身上现出三道可怖的旧伤，他受此牵制暂缓了攻势，倘若我们趁此攻击...\n\n[这或许可以额外消耗预借]",
+	},
+	{
+		"id": "defend.edgelantern.op",
+		"label": "智者策略",
+		"startdescription": "上校总以最明智的方式攻击，我亦如此。",
+	},
+	{
+		"id": "defend.edgeforge.op",
+		"label": "蛮勇策略",
+		"startdescription": "狮子匠总以最暴力的方式攻击，我亦如此。",
+	},
+	{
+		"id": "defend.edgewinter.op",
+		"label": "沉寂策略",
+		"startdescription": "狼总以最终结的方式攻击，我亦如此。",
+	},
+	{
+		"id": "feint.cancel",
+		"label": "成功！",
+		"startdescription": "我成功伤到了韦兰，不过他似乎借此更好地重塑自身了。",
+	},
+	{
+		"id": "feint.extra",
+		"label": "竟是伪装！",
+		"startdescription": "“狮子匠并非不会使用智慧，现在，让你瞧瞧铸之长生者是如何运用工具的——”",
+	},	
+// 纯性相攻击，复用防御措施（文本需修改）
+	{
+		"id": "defend.grail.op",
+		"label": "赤红战术",
+		"startdescription": "我提供饱腹以对抗",
+	},
+	{
+		"id": "defend.heart.op",
+		"label": "跃动战术",
+		"startdescription": "我充沛活跃以对抗",
+	},
+	{
+		"id": "defend.moth.op",
+		"label": "欺诈战术",
+		"startdescription": "我引导困惑以对抗",
+	},
+	{
+		"id": "defend.lantern.op",
+		"label": "明耀战术",
+		"startdescription": "我祈求辉光以对抗",
+	},
+	{
+		"id": "defend.forge.op",
+		"label": "熔铸战术",
+		"startdescription": "我制造火焰以对抗",
+	},
+	{
+		"id": "defend.winter.op",
+		"label": "沉寂战术",
+		"startdescription": "我召唤风雪以对抗",
+	},
+	{
+		"id": "defend.knock.op",
+		"label": "洞开战术",
+		"startdescription": "我创造门扉以对抗",	
+	},
+	{
+		"id": "tactic.obstacle.defend.op",
+		"label": "炼金武器！",
+		"startdescription": "韦兰从身侧抽出一剂不稳定的药水向我掷来，那可疑药水快速变换，我只得片刻抵挡它莫测的威能，有一瞬我瞥见了它的标签——诸相合剂",
+	},	
+// 疲倦3个技艺
+	{
+		"id": "tactic.2lore",
+		"label": "雄狮怒号！",
+		"startdescription": "韦兰深吸一口气，胸腔如熔浆般滚烫。怒号自其咽喉迸发，我的身躯在声浪中僵直，恐惧占据脑海，连掌握的技巧也尽数忘记——",
+	},
+// 疲倦所有友军和武器
+	{
+		"id": "tactic.exhausted",
+		"label": "破军之音！",
+		"startdescription": "狮子匠并非不擅长音律，只是表达形式不同。当韦兰蓄足力气向我的部队发出经久不衰的咆哮，而我的部队即将被声浪折磨得无力战斗时，我深刻体会了这点",
+	},
+// 抽取2个狮子匠的怪物攻击
+	{
+		"id": "tactic.monster",
+		"label": "怪物构造！",
+		"startdescription": "韦兰正在制造怪物，他需要尸体，但在战场这并非什么稀罕物",
+	},
+	{
+		"id": "monster.out1",
+		"label": "徘徊",
+		"startdescription": "韦兰制造的怪物正在寻找最合适的攻击角度",	
+	},
+// 连续攻击3次，每次都会获得新阈值
+	{
+		"id": "defend.tactic.combo.failure",
+		"label": "连环攻势！",
+		"startdescription": "“己力亦为敌力，刃之长生者尤甚，务必牢记这点”韦兰重复着这句话，向我挥出了“平平无奇”的一拳",
+	},
+	{
+		"id": "defend.tactic.combo.success",
+		"label": "抵挡？",
+		"startdescription": "挡下这一击尚算容易，但韦兰的气势却越来越强，他的拳头越来越快——这场噩梦什么时候才会结束？",
+	},
+	{
+		"id": "defend.tactic.combo.thershold",
+		"label": "进步",
+		"startdescription": "韦兰学习了什么",
+	},	
+	{
+		"id": "tactic.combo.end",
+		"label": "暂缓",
+		"startdescription": "韦兰的动作逐渐慢了下来，他向后跳到安全距离重新蓄势，看来这轮攻势终于结束了",	
+	},
+// 没有负债后结束
+	{
+		"id": "endgame.win",
+		"label": "终局之战结束！",
+		"startdescription": "韦兰示意我停战，他的身体因为失去我所预借的力量滋养短暂出现了虚弱的颤抖，但他仍挺直腰杆向我致敬，“想来你意识到了，我的力量不胜往昔。我是你要面对的敌人中最危险的，而我击败过的人远比你强大。升得越高越危险，时刻保持警惕，人之杀手。”",
+		"description":"他难得露出了笑容，拿出了任务已被完成的简报“但今天值得祝贺，如果你已经聚齐成就功业的条件，我将多一位对手或盟友，可惜我无法见证那一幕，我的伤势尚需要治疗，容我告辞，人之杀手。”",
+	},
+// 针对毁灭摧毁敌军指挥官提醒
+    {
+		"id": "use.unmake.foe",
+		"startdescription": "阴影落在了我灵魂之上，比我的憎恨更加古老深邃的憎恶在我之中涌动——流过我的血管，汇聚至我的双手，我伸手抓住敌人-——\n[<b>请勿对独特姓名的敌军使用，这会造成死档！</b>]",
+	},	
+	]
+}

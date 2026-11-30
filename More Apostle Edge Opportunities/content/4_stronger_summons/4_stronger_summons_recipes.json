@@ -1,0 +1,576 @@
+{
+"recipes": [
+    { // 坚毅：破碎行尸/受征召者可处理1/3个抗争
+		"id": "strife.quell1",
+		"$priority": 999,
+		"actionid": "operate",
+		"label": "Dispatch the Shattered Risen to quell strife.",
+		"startdescription": "The grandeur of war sometimes lies in its pause. Like the Colonel, I drive the dead as pawns to pin down the foe; for now I hold my peace, only to brew a far greater war.",
+		"description": "It did its best.",		
+		"requirements": {
+			"friend.risen": 1,
+			"strife": 1
+		},
+		"effects":{
+			"strife":-1
+		},
+		"aspects":{
+			"killfriend":1
+		},
+		"craftable": true,
+		"warmup": 30
+	},
+    {
+		"id": "strife.quell2",
+		"$priority": 999,
+		"$extends":["strife.quell1"],
+		"label": "Dispatch the Conscript to quell strife.",
+		"requirements": {
+			"friend.conscript": 1,
+			"strife": 1
+		},
+		"effects":{
+			"strife":-3
+		},
+	},
+// 匿形兽前往揭露敌军身份，30%找到一些爆炸物/闪光弹/穿甲弹/补给品,21%直接杀死敌军	
+    {
+		"id": "attackenemy.hidden.hesukhine",
+		"actionid": "operate",
+		"label": "Dispatch Ally Hesukhine to reveal a hidden enemy",
+		"startdescription": "I can command the Hesukhine to shed its form, penetrating deep into enemy territory to ascertain the distribution of enemy forces.",
+		"description": "Done.",
+		"requirements": {
+			"foe": 1,
+			"foe.hidden": 1,
+			"friend.hesukhine":1,
+			"provisions":-1
+		},
+        "alt":[
+			{
+				"id": "source.find",
+				"chance":30
+			},
+			{
+				"id": "foe.kill",
+				"chance":30
+			}		
+        ],
+		"aspects": {
+			"revealidentity": 1,
+			"fatiguing": 1
+		},	
+		"craftable": true,
+		"warmup": 30
+    },
+    {
+        "id": "source.find",
+        "label": "Gift",
+		"description": "The Hesukhine has had good fortune; it has brought me something...",
+		"internaldeck": {
+			"spec": [
+				"supplies.flares",
+				"supplies.explosives",
+				"supplies.apmunitions",
+				"provisions"
+			],
+			"draws": 1,
+			"shuffleAfterDraw":true
+		},
+		"aspects": {
+			"revealidentity": 1,
+			"fatiguing": 1
+		}
+    },
+    {
+        "id": "foe.kill",
+		"$extends":["source.find"],
+        "internaldeck":{},
+		"aspects": {
+			"killfoe": 1,
+			"fatiguing": 1
+		}
+    },	
+// 刃尾兽分割尸体，获得补给品
+    {
+        "id": "getfood.spathiurus",
+        "actionId": "operate",
+        "label": "Command Ally Spathiurus to carve the inhuman remains into provisions.",
+		"startdescription": "The fencing lions’s tail is precise and sharp, perfectly suited to dressing prey after the hunt — yet it refuses to handle quarry weaker than itself.",
+		"description":"With these, we may prolong our fight.",
+		"requirements": {
+			"foe.corpse.unnatural":1,
+			"friend.spathiurus":1,
+			"provisions":-1
+		},
+		"effects": {
+			"provisions":3
+		},
+		"aspects": {
+			"fatiguing": 1
+		},	
+		"craftable": true,
+		"warmup":60
+    },
+// 狻猊探索各个城市
+	{
+		"id": "recon.craterfield.labhite",
+		"$priority": 999,
+		"actionid": "recon",
+		"label": "Search the Crater Fields?",
+		"startdescription": "Go among the cindered earth and the trees. Smell the fire, the ozone, the cold of that outer dark come to visit. What will we find?",
+		"requirements": {
+			"mark.scout.op":1,
+			"craterfield.here":1
+		},
+		"deckeffects":{
+			"craterfield.deck.op":"mark.recon.op"
+		},
+		"aspects": {
+			"fatiguing": 1
+		},
+		"alt": [
+			{
+				"id": "fail.spacemaze",
+				"chance": 70
+			},
+			{
+				"id": "uncover.enemy",
+				"additional": true,
+				"chance": 40
+			}
+		],
+		"warmup": 15,
+		"craftable": true
+	},  
+	{
+		"id": "recon.wasteland.a.italy.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.craterfield.labhite"],
+		"label": "Search the Ruined Country?",
+		"startdescription": "What will we find here, in the silence and the emptiness? What will find us?",		
+		"requirements": {
+			"mark.scout.op":1,
+			"wasteland.a.italy":1
+		},
+		"deckeffects":{
+			"wasteland.a.italy.deck.op":"mark.recon.op"
+		},
+		"alt": [
+			{
+				"id": "uncover.enemy",
+				"additional": true,
+				"chance": 40
+			},
+			{
+				"id": "meet.echidna.first",
+				"additional": true,
+				"chance": 30
+			}
+		]
+	},
+	{
+		"id": "recon.wasteland.b.italy.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.wasteland.a.italy.labhite"],
+		"requirements": {
+			"mark.scout.op":1,
+			"wasteland.b.italy":1
+		},
+		"deckeffects":{
+			"wasteland.b.italy.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.paestum.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.craterfield.labhite"],
+		"label": "Reconnaissance in Paestum",
+		"startdescription": "Take measure of the battlefield. Where may opportunities be found? Where are our enemies?",
+		"description": "Here's something.",
+		"requirements": {
+			"mark.scout.op":1,
+			"paestum.here":1
+		},
+		"deckeffects":{
+			"paestum.deck.op":"mark.recon.op"
+		},
+		"alt": [
+			{
+				"id": "uncover.enemy",
+				"additional": true,
+				"chance": 40
+			},
+			{
+				"id": "find.side.wilhelm",
+				"additional": true,
+				"chance": 30
+			}
+		]
+	},
+	{
+		"id": "recon.potenza.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Potenza",
+		"requirements": {
+			"mark.scout.op":1,
+			"potenza.here":1
+		},
+		"deckeffects":{
+			"potenza.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.salerno.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Salerno",
+		"requirements": {
+			"mark.scout.op":1,
+			"salerno.here":1
+		},
+		"deckeffects":{
+			"salerno.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.benevento.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Benevento",
+		"requirements": {
+			"mark.scout.op":1,
+			"benevento.here":1
+		},
+		"deckeffects":{
+			"benevento.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.napoli.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Napoli",
+		"requirements": {
+			"mark.scout.op":1,
+			"napoli.here":1
+		},
+		"deckeffects":{
+			"napoli.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.campobasso.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Campobasso",
+		"requirements": {
+			"mark.scout.op":1,
+			"campobasso.here":1
+		},
+		"deckeffects":{
+			"campobasso.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.termoli.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Termoli",
+		"requirements": {
+			"mark.scout.op":1,
+			"termoli.here":1
+		},
+		"deckeffects":{
+			"termoli.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.minturno.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Minturno",
+		"requirements": {
+			"mark.scout.op":1,
+			"minturno.here":1
+		},
+		"deckeffects":{
+			"minturno.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.gaeta.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Gaeta",
+		"requirements": {
+			"mark.scout.op":1,
+			"gaeta.here":1
+		},
+		"deckeffects":{
+			"gaeta.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.montecassino.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Montecassino",
+		"requirements": {
+			"mark.scout.op":1,
+			"montecassino.here":1
+		},
+		"deckeffects":{
+			"montecassino.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.pontecorvo.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Pontecorvo",
+		"requirements": {
+			"mark.scout.op":1,
+			"pontecorvo.here":1
+		},
+		"deckeffects":{
+			"pontecorvo.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.ortucchio.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Ortucchio",
+		"requirements": {
+			"mark.scout.op":1,
+			"ortucchio.here":1
+		},
+		"deckeffects":{
+			"ortucchio.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.ortona.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Ortona",
+		"requirements": {
+			"mark.scout.op":1,
+			"ortona.here":1
+		},
+		"deckeffects":{
+			"ortona.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.valmontone.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Valmontone",
+		"requirements": {
+			"mark.scout.op":1,
+			"valmontone.here":1
+		},
+		"deckeffects":{
+			"valmontone.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.velletri.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Velletri",
+		"requirements": {
+			"mark.scout.op":1,
+			"velletri.here":1
+		},
+		"deckeffects":{
+			"velletri.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.anzio.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Anzio",
+		"requirements": {
+			"mark.scout.op":1,
+			"anzio.here":1
+		},
+		"deckeffects":{
+			"anzio.deck.op":"mark.recon.op"
+		}
+	},
+	{
+		"id": "recon.rome.labhite",
+		"$priority": 999,
+		"$extends" : ["recon.paestum.labhite"],
+		"label": "Reconnaissance in Rome",
+		"requirements": {
+			"mark.scout.op":1,
+			"rome.here":1
+		},
+		"deckeffects":{
+			"rome.deck.op":"mark.recon.op"
+		}
+	},
+// 剑齿兽攻击时，有概率吸入3名敌军
+    {
+		"id": "foe.slain.more",
+		"actionid": "spit.forge",		
+		"label": "My Ally's Strength Shakes the Earth!",
+		"startdescription": "The ground beneath our enemies shudders and fractures -",
+		"description":"The enemies shall not forget the lesson of this day.",
+		"slots": [
+			{
+				"id": "foe.need1",
+				"label": "Foe",
+				"required": {
+					"foe":1
+				},
+				"forbidden":{
+					"foe.aerial":1					
+				},
+				"greedy":true				
+			},
+			{
+				"id": "foe.need2",
+				"label": "Foe",
+				"required": {
+					"foe":1
+				},
+				"forbidden":{
+					"foe.aerial":1
+				},
+				"greedy":true				
+			},			
+			{
+				"id": "foe.need3",
+				"label": "Foe",
+				"required": {
+					"foe":1
+				},
+				"forbidden":{
+					"foe.aerial":1					
+				},
+				"greedy":true				
+			}
+		],
+		"aspects": {
+			"killfoe": 1,
+			"killmortal":1,
+		},
+		"warmup":30
+    },
+// 猛兽残骸制成补给品
+	{
+		"id": "foodget.beast",
+		"actionid": "abandon",
+		"label": "Dispose of the Former Beast",
+		"startdescription": "It has perished. We tend to its corpse with solemnity. Its flesh shall sustain us, its bones shall crush the foes' skulls. It shall stand beside us once more.",
+		"description": "Done.",
+		"requirements": {
+			"corpse.beast": 1
+		},
+		"effects": {
+			"corpse.beast":-1,		
+			"provisions":1
+		},
+		"warmup": 30,
+		"craftable": true
+	},
+// 用猫治疗异世友军
+	{
+		"id": "heal.cat",
+		"$priority": 999,
+		"actionid": "abandon",
+		"label": "Feed the Cat to the Wounded Otherworldly Ally",
+		"startdescription": "The cat bears the Lionsmith's faintest healing power, rendering it fit to replenish the flesh of the Lionsmith's other mighty creations.",
+		"description": "In a sense, the Lionsmith ought to be called the 'Cat-Smith'.",
+		"requirements": {
+			"op.cat":1,
+			"otherworldly":1,
+			"wounded":1,
+			"friend.monster":1
+		},
+		"effects": {
+			"op.cat":-1,
+		},	
+		"aspects": {	
+			"restorehealth":1
+		},
+		"warmup": 30,
+		"craftable": true
+	},
+// 碎狼：为敌军附加6冬刃的阈值
+	{
+		"id": "scarefoe.start",
+		"$priority": 999,
+		"actionid": "abandon",
+		"label": "Command the Wolf-Splinter to Spread Despair",
+		"startdescription": "The Wolf-Splinter is a coalescence of despair. Of all things within the heart, despair is the most fragile and savoury. Should I bid it weaken itself to weave an aura of despair, even the mightiest foes shall bear vulnerabilities, for they possess minds to feel.",
+		"requirements": {
+			"friend.splinter":1,
+			"foe":1
+		},
+        "alt": [
+                {
+                    "id": "splinter.safe",
+					"chance":50
+                },
+                {
+                    "id": "splinter.kill"
+                }				
+        ],
+		"warmup": 30,
+		"craftable": true
+	},
+    {
+		"id": "splinter.safe",
+        "label": "The Foes Are Shaken...",
+		"description":"Despair now lingers unendingly within the foes' hearts. They have grown far easier to overcome.",
+		"mutations":[
+			{
+				"filter":"foe",
+				"mutate":"needsedgewinter",
+				"level":6,
+				"additive":true
+			}
+		],
+	},
+    {
+		"id": "splinter.kill",
+		"$extends" : ["splinter.safe"],
+		"description":"Despair now lingers unendingly within the foes' hearts. Yet the Wolf-Splinter has dissipated.",
+		"aspects": {	
+			"killfriend":1
+		},
+	},
+//  产生额外的戕狼
+    {
+		"id": "wrake.more",
+		"actionid": "spit.edge.op",		
+		"label": "Agony Spreads",
+		"startdescription": "The foe endures agony facing the War; agony gives rise to the Wrake.",
+		"slots": [
+			{
+				"id": "foe.needed",
+				"label": "Foe",
+				"required": {
+					"foe":1
+				},
+				"greedy":true
+			}
+		],
+		"effects": {
+			"friend.wrake":1
+		},		
+		"aspects": {	
+			"killfriend":1
+		},
+		"warmup":10
+    },
+	]
+}

@@ -1,0 +1,53 @@
+{
+    "recipes": [
+    {	// 刃附加挑战者印记
+		"id": "long.arrival.camilla.router",
+		"$depends":["3689276375"],
+		"extantreqs$add": {
+			"mark.victory":-1
+		}
+    },
+    {
+		"id": "long.arrival.wilhelm.router",
+		"$depends":["3689276375"],
+		"extantreqs$add": {
+			"mark.victory":-1
+		}
+    },
+    {
+		"id": "camilla.usechallenge",
+		"$depends":["3689276375"],
+		"requirements$add": {
+			"foe.camilla":1
+		}
+    },
+    {
+		"id": "wilhelm.usechallenge",
+		"$depends":["3689276375"],
+		"requirements$add": {
+			"foe.wilhelm":1
+		}
+    },	
+// 刃附加修改了蔑世获得的内容，连接一下
+    {
+		"id": "communicate.defeated.sergei.contemnant",
+		"$depends":["3689276375"],
+		"effects$add":{
+			"mark.surrender":1
+		},
+		"linked$append": [
+			{
+				"id": "get.sergei.horn.op"
+			}
+		]
+    },
+// 由于刃附加让玩家提前拿到了食铁者马刀，这里删掉
+    {
+		"id": "get.sergei.horn.op",
+		"$depends":["3689276375"],
+		"effects$add": {
+			"weapon.sergei": -1
+		}
+	}
+    ]
+}

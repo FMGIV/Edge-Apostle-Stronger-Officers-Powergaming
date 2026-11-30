@@ -1,0 +1,69 @@
+{
+"recipes": [
+    {	// 更强大的怪物
+		"id": "attackenemy.hidden.hesukhine.up",
+		"$depends": ["3800888654"],
+		"$extends":["attackenemy.hidden.hesukhine"],
+		"label": "Dispatch Ally Furious Hesukhine to reveal a hidden enemy",
+		"startdescription": "I can command the Furious Hesukhine to shed its form, penetrating deep into enemy territory to ascertain the distribution of enemy forces.",
+		"requirements": {
+			"foe": 1,
+			"foe.hidden": 1,
+			"friend.hesukhine.up":1,
+			"provisions":-1
+		},
+    },
+    {
+        "id": "getfood.spathiurus.up",
+		"$depends":["3800888654"],
+		"$extends":["getfood.spathiurus"],
+        "label": "Command Ally Seething Spathiurus to carve the inhuman remains into provisions.",
+		"requirements": {
+			"foe.corpse.unnatural":1,
+			"friend.spathiurus.up":1,
+			"provisions":-1
+		},
+    },
+// 刃附加永役兵
+    {
+		"id": "strife.quell3",
+		"$priority": 999,
+		"$depends":["3689276375"],
+		"$extends":["strife.quell1"],
+		"label": "Dispatch the Veteran to quell strife.",
+		"requirements": {
+			"friend.veteran": 1,
+			"strife": 1
+		},
+		"slots": [
+			{
+				"id": "strife.need1",
+				"label": "strife",
+				"required": {
+					"strife":1
+				},
+				"greedy":true				
+			},
+			{
+				"id": "strife.need2",
+				"label": "strife",
+				"required": {
+					"strife":1
+				},
+				"greedy":true		
+			},			
+			{
+				"id": "strife.need3",
+				"label": "strife",
+				"required": {
+					"strife":1
+				},
+				"greedy":true		
+			}
+		],		
+		"effects":{
+			"strife":-6
+		},
+	},
+	]
+}

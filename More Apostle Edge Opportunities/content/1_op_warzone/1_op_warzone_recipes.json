@@ -1,0 +1,666 @@
+{
+    "recipes": [
+		{	// Override: gain intent and traitor's map simultaneously
+            "id": "obdurant.setup.c",
+			"effects$add": {
+				"betrayer.used.map":1
+			}
+        },	
+		{
+            "id": "proterant.setup.c",
+			"effects$add": {
+				"betrayer.used.map":1
+			}
+        },		
+		{
+            "id": "contemnant.setup.e",
+			"effects$add": {
+				"betrayer.used.map":1
+			}
+        },
+		// Override: no longer give initial location
+		{
+            "id": "obdurant.setup.f",
+			"deckeffects": {},
+        },		
+		{
+            "id": "proterant.setup.f",
+			"deckeffects": {},
+        },			
+		{
+            "id": "contemnant.setup.f",
+			"deckeffects": {},
+        },		
+        {	// Place the traitor's map, obtain different city sets
+            "id": "ops.obdurant",
+            "actionId": "communicate",
+            "label": "Examine the map",
+			"startdescription": "Intelligence is the foundation of all our thoughts and deeds. Through the Exile’s gift, I may chart a path to any warzone — or I may proceed step by step.\n\n[Placing it with the current warzone restores its vanilla features. <b>Mixing both features lets you access the same warzone twice,not recommended.</b>]",
+			"description": "I have found the way to all worthwhile warzones.",
+			"requirements":{
+				"betrayer.used.map":1
+			},
+			"extantreqs":{
+				"obdurant.story":1
+			},
+			"effects": {
+				"op.bialystok":1,
+				"op.vilna":1,
+				"op.minsk":1,
+				"op.vitebsk":1,
+				"op.orsha":1,
+				"op.smolensk":1,
+				"op.vyazma":1,
+				"op.rzhev":1,
+				"op.bryansk":1,
+				"op.kyiv":1,
+				"op.kursk":1,
+				"op.livny":1,
+				"op.voronezh":1,
+				"op.kharkov":1,
+				"op.uman":1,
+				"op.odessa":1,
+				"op.perekop":1,
+				"op.izyum":1,
+				"op.stalingrad":1
+            },
+			"warmup":30,
+			"craftable":true
+		},	
+        {
+            "id": "ops.proterant",
+			"$extends":["ops.obdurant"],
+			"extantreqs":{
+				"proterant.story":1
+			},
+			"effects": {
+				"op.paestum":1,
+				"op.potenza":1,
+				"op.salerno":1,
+				"op.benevento":1,
+				"op.napoli":1,
+				"op.campobasso":1,
+				"op.termoli":1,
+				"op.minturno":1,
+				"op.gaeta":1,
+				"op.montecassino":1,
+				"op.pontecorvo":1,
+				"op.ortucchio":1,
+				"op.ortona":1,
+				"op.valmontone":1,
+				"op.velletri":1,
+				"op.anzio":1,
+				"op.rome":1				
+            },
+		},
+        {
+            "id": "ops.contemnant",
+			"$extends":["ops.obdurant"],
+			"extantreqs":{
+				"contemnant.story":1
+			},
+			"effects": {
+				"op.kaunas":1,
+				"op.brest":1,
+				"op.konigsberg":1,
+				"op.gdansk":1,
+				"op.grudziadz":1,
+				"op.lodz":1,
+				"op.warsaw":1,
+				"op.lublin":1,
+				"op.katowice":1,
+				"op.krakow":1,
+				"op.vienna":1,
+				"op.brno":1,
+				"op.prague":1,
+				"op.liberec":1,
+				"op.dresden":1,
+				"op.wroclaw":1,
+				"op.poznan":1,
+				"op.szczecin":1,
+				"op.berlin":1
+            },
+			"warmup":30,
+			"craftable":true
+		},
+		// Acquire corresponding cities
+        {
+            "id": "get.bialystok",
+			"$priority": 999,
+            "actionId": "communicate",
+            "label": "Open the route to Bialystok",
+            "startdescription": "I have requested permission from higher command; friendly forces will cover our safe arrival. Yet there are always variables on the battlefield, and opportunities are fleeting.\n\n[Once you decide to go to this warzone, you must proceed, or enemy blockades will prevent you from reaching it again.]",
+            "description":"The route is cleared, at least mostly cleared.",
+            "requirements":{
+                "op.bialystok":1
+            },
+            "aspects":{
+                "plan2action":1
+            },
+            "linked":[
+                {
+                     "id":"warzone.far"
+                }
+            ],
+            "warmup":60,
+			"maxexecutions":1,
+            "craftable":true
+        },
+        {
+            "id": "get.vilna",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Vilna",
+            "requirements":{
+                "op.vilna":1
+            },
+        },
+        {
+            "id": "get.minsk",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Minsk",
+            "requirements":{
+                "op.minsk":1
+            },
+        },
+        {
+            "id": "get.vitebsk",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Vitebsk",
+            "requirements":{
+                "op.vitebsk":1
+            },
+        },
+        {
+            "id": "get.orsha",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Orsha",
+            "requirements":{
+                "op.orsha":1
+            },
+        },
+        {
+            "id": "get.smolensk",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Smolensk",
+            "requirements":{
+                "op.smolensk":1
+            },
+        },
+        {
+            "id": "get.vyazma",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Vyazma",
+            "requirements":{
+                "op.vyazma":1
+            },
+        },
+        {
+            "id": "get.rzhev",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Rzhev",
+            "requirements":{
+                "op.rzhev":1
+            },
+        },
+        {
+            "id": "get.bryansk",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Bryansk",
+            "requirements":{
+                "op.bryansk":1
+            },
+        },
+        {
+            "id": "get.kyiv",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Kyiv",
+            "requirements":{
+                "op.kyiv":1
+            },
+        },
+        {
+            "id": "get.kursk",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Kursk",
+            "requirements":{
+                "op.kursk":1
+            },
+        },
+        {
+            "id": "get.livny",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Livny",
+            "requirements":{
+                "op.livny":1
+            },
+        },
+        {
+            "id": "get.voronezh",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Voronezh",
+            "requirements":{
+                "op.voronezh":1
+            },
+        },
+        {
+            "id": "get.kharkov",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Kharkov",
+            "requirements":{
+                "op.kharkov":1
+            },
+        },
+        {
+            "id": "get.uman",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Uman",
+            "requirements":{
+                "op.uman":1
+            },
+        },
+        {
+            "id": "get.odessa",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Odessa",
+            "requirements":{
+                "op.odessa":1
+            },
+        },
+        {
+            "id": "get.perekop",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Perekop",
+            "requirements":{
+                "op.perekop":1
+            },
+        },
+        {
+            "id": "get.izyum",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Izyum",
+            "requirements":{
+                "op.izyum":1
+            },
+        },
+        {
+            "id": "get.stalingrad",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Stalingrad",
+            "requirements":{
+                "op.stalingrad":1
+            },
+        },
+        {
+            "id": "get.paestum",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Paestum",
+            "requirements":{
+                "op.paestum":1
+            },
+        },
+        {
+            "id": "get.potenza",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Potenza",
+            "requirements":{
+                "op.potenza":1
+            },
+        },
+        {
+            "id": "get.salerno",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Salerno",
+            "requirements":{
+                "op.salerno":1
+            },
+        },
+        {
+            "id": "get.benevento",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Benevento",
+            "requirements":{
+                "op.benevento":1
+            },
+        },
+        {
+            "id": "get.napoli",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Napoli",
+            "requirements":{
+                "op.napoli":1
+            },
+        },
+        {
+            "id": "get.campobasso",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Campobasso",
+            "requirements":{
+                "op.campobasso":1
+            },
+        },
+        {
+            "id": "get.termoli",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Termoli",
+            "requirements":{
+                "op.termoli":1
+            },
+        },
+        {
+            "id": "get.minturno",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Minturno",
+            "requirements":{
+                "op.minturno":1
+            },
+        },
+        {
+            "id": "get.gaeta",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Gaeta",
+            "requirements":{
+                "op.gaeta":1
+            },
+        },
+        {
+            "id": "get.montecassino",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Montecassino",
+            "requirements":{
+                "op.montecassino":1
+            },
+        },
+        {
+            "id": "get.pontecorvo",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Pontecorvo",
+            "requirements":{
+                "op.pontecorvo":1
+            },
+        },
+        {
+            "id": "get.ortucchio",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Ortucchio",
+            "requirements":{
+                "op.ortucchio":1
+            },
+        },
+        {
+            "id": "get.ortona",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Ortona",
+            "requirements":{
+                "op.ortona":1
+            },
+        },
+        {
+            "id": "get.valmontone",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Valmontone",
+            "requirements":{
+                "op.valmontone":1
+            },
+        },
+        {
+            "id": "get.velletri",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Velletri",
+            "requirements":{
+                "op.velletri":1
+            },
+        },
+        {
+            "id": "get.anzio",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Anzio",
+            "requirements":{
+                "op.anzio":1
+            },
+        },
+        {
+            "id": "get.rome",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "label": "Open the route to Rome",
+            "requirements":{
+                "op.rome":1
+            },
+        },
+        {
+            "id": "get.kaunas",
+			"$extends":["get.bialystok"],
+			"$priority": 999,
+            "startdescription": "The focal point of combat between German and Soviet forces is shifting, allowing us to depart safely. Yet there are always variables on the battlefield, and opportunities are fleeting.\n\n[Once you decide to go to this warzone, you must proceed, or enemy blockades will prevent you from reaching it again.]",
+            "label": "Open the route to Kaunas",
+            "requirements":{
+                "op.kaunas":1
+            },
+        },
+        {
+            "id": "get.brest",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Brest",
+            "requirements":{
+                "op.brest":1
+            },
+        },
+        {
+            "id": "get.konigsberg",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Königsberg",
+            "requirements":{
+                "op.konigsberg":1
+            },
+        },
+        {
+            "id": "get.gdansk",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Gdańsk",
+            "requirements":{
+                "op.gdansk":1
+            },
+        },
+        {
+            "id": "get.grudziadz",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Grudziądz",
+            "requirements":{
+                "op.grudziadz":1
+            },
+        },
+        {
+            "id": "get.lodz",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Łódź",
+            "requirements":{
+                "op.lodz":1
+            },
+        },
+        {
+            "id": "get.warsaw",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Warsaw",
+            "requirements":{
+                "op.warsaw":1
+            },
+        },
+        {
+            "id": "get.lublin",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Lublin",
+            "requirements":{
+                "op.lublin":1
+            },
+        },
+        {
+            "id": "get.katowice",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Katowice",
+            "requirements":{
+                "op.katowice":1
+            },
+        },
+        {
+            "id": "get.krakow",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Kraków",
+            "requirements":{
+                "op.krakow":1
+            },
+        },
+        {
+            "id": "get.vienna",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Vienna",
+            "requirements":{
+                "op.vienna":1
+            },
+        },
+        {
+            "id": "get.brno",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Brno",
+            "requirements":{
+                "op.brno":1
+            },
+        },
+        {
+            "id": "get.prague",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Prague",
+            "requirements":{
+                "op.prague":1
+            },
+        },
+        {
+            "id": "get.liberec",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Liberec",
+            "requirements":{
+                "op.liberec":1
+            },
+        },
+        {
+            "id": "get.dresden",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Dresden",
+            "requirements":{
+                "op.dresden":1
+            },
+        },
+        {
+            "id": "get.wroclaw",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Wrocław",
+            "requirements":{
+                "op.wroclaw":1
+            },
+        },
+        {
+            "id": "get.poznan",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Poznań",
+            "requirements":{
+                "op.poznan":1
+            },
+        },
+        {
+            "id": "get.szczecin",
+			"$extends":["get.kaunas"],
+            "label": "Open the route to Szczecin",
+            "requirements":{
+                "op.szczecin":1
+            },
+        },
+        {
+            "id": "get.berlin",
+			"$extends":["get.kaunas"],
+			"$priority": 999,
+            "label": "Open the route to Berlin",
+            "requirements":{
+                "op.berlin":1
+            },
+        },
+		// When sector A and sector B cross, attempt to form
+        {
+            "id": "warzone.far",
+            "label": "Wait",
+			"startdescription": "The warzone I wish to reach is very far from here; I have to endure the reports of war from the radio, suffering through a longer wait.",
+			"description":"The route is cleared, at least mostly cleared.",
+			"extantreqs":{
+				"sector.a":1,
+				"sector.b":1
+			},
+			"warmup":60
+		},
+// 当通过背叛者地图去罗马并飞升时，给一个新结局
+		{
+			"id": "operate.endinginitiate.proterant",
+			"linked$append": [
+				{
+					"id": "proterant.ending.fail"
+				}
+			]
+		},
+		{
+			"id": "proterant.ending.fail",
+			"label": "Something is wrong!",
+			"startdescription": "What have I missed? No, no, no — that is not what the Exile promised! Not what was said!",
+			"signalEndingFlavour": "Melancholy",
+			"signalMusic": "neardeath.mp3",
+			"ending": "proterant.high",
+			"warmup": 60
+		},
+    ]
+}

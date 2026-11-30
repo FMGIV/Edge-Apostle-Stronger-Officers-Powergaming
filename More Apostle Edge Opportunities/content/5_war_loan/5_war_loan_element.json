@@ -1,0 +1,497 @@
+{
+"elements": [
+    {	// 林鸮：戎契
+		"id": "strix.martial.pact",
+		"label": "Strix:Martial Pact",
+		"description": "One of the unregarded edge names. It delights in wagering upon those who hold the potential to rise further. Investment failed? The strife that has accumulated upon the invested becomes a savory feast for it and its kin.",
+		"aspects":{
+			"edgename":1,
+			"legacyplotitem":1
+		},
+		"slots":{
+				"id": "loan.stuff",
+                "label": "Subject",
+                "description": "A topic of conversation",
+				"actionid":"communicate",
+				"required": {
+					"memento":1,
+					"contemplation":1,
+					"weapon":1,
+					"friend":1,
+					"op":1,
+					"remnant":1
+				}				
+		},
+		"xtriggers": {
+			"strix.exhausted": "strix.martial.pact.exhausted",
+		},
+		"unique":true,		
+		"icon":"contact.strix"
+    },
+    {
+		"id": "strix.martial.pact.exhausted",
+		"label": "Strix:Martial Pact(Restocking)",
+		"description": "It has gone to attend to other dealings. It will be back anon.",
+		"aspects":{
+			"edgename":1,
+			"exhausted":1
+		},
+		"lifetime": 180,
+		"decayTo": "strix.martial.pact",
+		"resaturate": true,
+		"unique":true,
+		"icon":"contact.strix"
+    },	
+    {
+		"id": "edgename",
+		"label": "An Edge Name",
+		"description": "Just standing there is enough to unleash a storm of bloodshed.",
+		"isAspect":true,
+		"icon":"edgelong"
+    },	
+// 战争贷款
+    {
+		"id": "pre.borrow",
+		"label": "Pre-borrow",
+		"description": "What goes around comes around.",
+		"icon":"year.stolen"
+    },
+// 灯学徒能转换刃司辰负面影响为正面影响
+    {
+		"id": "purge2op",
+		"isAspect":true,
+		"isHidden":true
+    },
+	{
+		"id": "hindrance.colonel",
+		"xtriggers$add": {
+			"purge2op":"op.thecolonel"
+		}
+    },
+	{
+		"id": "hindrance.lionsmith",
+		"xtriggers$add": {
+			"purge2op":"op.thelionsmith"
+		}
+    },
+	{
+		"id": "hindrance.wolf",
+		"xtriggers$add": {
+			"purge2op":"op.wolfdivided"
+		}
+    },	
+// 蠕虫季节：达到6了局时来临
+    {
+		"id": "days.worm",
+		"label": "Worm Days",
+		"description": "Creatures from the Nowhere are running rampant.",
+		"aspects": {
+			"season": 1
+		},
+		"icon": "worm.old"
+    },
+    {
+		"id": "mark.worm",
+		"label": "Worm",
+		"description": "They delved below to survive. Now they seek to drag more beings down with them.[It can be dispelled, or slain by special weapons.]",
+		"isAspect":true,
+		"icon": "mark.worm"
+    },
+// 猎蠕者性相，用于克制蠕虫
+    {
+		"id": "mark.worm.slain",
+		"label": "Worm Slayer",
+		"description": "Only those who wield it can pose a direct threat to the worms.",
+		"isAspect":true,
+		"icon": "mark.worm.slain"
+    },
+    {	// 给了局和报应写个共通性相，省个配方
+		"id": "mark.sucess.op",
+		"isAspect":true,
+		"isHidden":true
+    },
+    {
+		"id": "resolution",
+		"aspects$add": {
+			"mark.sucess.op": 1
+		}
+    },
+    {
+		"id": "retribution",
+		"aspects$add": {
+			"mark.sucess.op": 1
+		}
+    },
+// 蠕虫随机挑战
+    {
+		"id": "worm.challenge",
+		"isAspect":true,
+		"isHidden":true
+    },
+	{
+		"id": "random.challenge.temple",
+		"aspects":{
+			"worm.challenge":1,
+			"foe":1
+		},
+		"isHidden":true,
+		"lifetime":1
+    },
+    {	// 用在决战里的
+		"id": "tacticadditional",
+		"isAspect":true,
+		"isHidden":true
+    },	
+	{
+		"id": "random.challenge.grail",
+		"inherits":"random.challenge.temple",
+		"aspects":{
+			"needsgrail":10
+		},	
+		"xtriggers": {
+			"tacticadditional": [
+				{
+					"id": "needsgrail",
+					"morpheffect": "mutate",
+					"level":4
+				},
+			],
+		}
+    },	
+	{
+		"id": "random.challenge.heart",
+		"inherits":"random.challenge.temple",
+		"aspects":{
+			"needsheart":10
+		},	
+		"xtriggers": {
+			"tacticadditional": [
+				{
+					"id": "needsheart",
+					"morpheffect": "mutate",
+					"level":4
+				},
+			],
+		}
+    },	
+	{
+		"id": "random.challenge.moth",
+		"inherits":"random.challenge.temple",
+		"aspects":{
+			"needsmoth":10
+		},	
+		"xtriggers": {
+			"tacticadditional": [
+				{
+					"id": "needsmoth",
+					"morpheffect": "mutate",
+					"level":4
+				},
+			],
+		}
+    },	
+	{
+		"id": "random.challenge.lantern",
+		"inherits":"random.challenge.temple",
+		"aspects":{
+			"needslantern":10
+		},	
+		"xtriggers": {
+			"tacticadditional": [
+				{
+					"id": "needslantern",
+					"morpheffect": "mutate",
+					"level":4
+				},
+			],
+		}
+    },	
+	{
+		"id": "random.challenge.forge",
+		"inherits":"random.challenge.temple",
+		"aspects":{
+			"needsforge":10
+		},	
+		"xtriggers": {
+			"tacticadditional": [
+				{
+					"id": "needsforge",
+					"morpheffect": "mutate",
+					"level":4
+				},
+			],
+		}
+    },	
+	{
+		"id": "random.challenge.winter",
+		"inherits":"random.challenge.temple",
+		"aspects":{
+			"needswinter":10
+		},	
+		"xtriggers": {
+			"tacticadditional": [
+				{
+					"id": "needswinter",
+					"morpheffect": "mutate",
+					"level":4
+				},
+			],
+		}
+    },	
+	{
+		"id": "random.challenge.knock",
+		"inherits":"random.challenge.temple",
+		"aspects":{
+			"needsknock":10
+		},	
+		"xtriggers": {
+			"tacticadditional": [
+				{
+					"id": "needsknock",
+					"morpheffect": "mutate",
+					"level":4
+				},
+			],
+		}
+    },
+// 为原有蠕虫武器添加性相
+    {
+		"id": "weapon.wormnail",
+		"aspects$add": {
+			"mark.worm.slain": 1,
+		},
+	},
+    {
+		"id": "weapon.club",
+		"aspects$add": {
+			"mark.worm.slain": 1,
+		},
+	},	
+    {
+		"id": "weapon.trenchaxe",
+		"aspects$add": {
+			"mark.worm.slain": 1,
+		},
+	},
+// 灯学徒的框可以放蠕虫（但不是敌军）
+	{
+		"id": "friend.adeptlantern",
+		"slots$listEdit": {
+             "0$dictedit":{
+                "required$add":{
+                    "mark.worm":1
+				},
+				"forbidden":{
+					"foe":1
+				}		 
+             }
+		}
+	},
+// 初次到达命定之地时，召唤韦兰登场
+    {
+		"id": "stalingrad.here",
+		"induces$append":[
+			{	
+				"id":"endgame.start",
+				"additional":true
+			}
+		]		
+	},
+    {
+		"id": "rome.here",
+		"induces$append":[
+			{	
+				"id":"endgame.start",
+				"additional":true
+			}
+		]		
+	},
+    {
+		"id": "berlin.here",
+		"induces$append":[
+			{	
+				"id":"endgame.start",
+				"additional":true
+			}
+		]		
+	},
+// 新的伤口
+    {
+		"id": "endgamewin",
+		"isAspect":true,
+		"isHidden":true
+    },
+	{
+		"id": "glory.lustre",
+		"label":"Lustre of Glory",
+		"description":"All edge hours are bound to light — and this light is one of the manifestations of every edge lives.\n\n[When three Lustre of Glory of Glory have been drawn out, you will die.]",
+		"xtriggers":{
+			"endgamewin":"husk"
+		},
+		"icon":"long.opening"
+    },
+// 策略判断牌
+    {
+		"id": "mark.long.tactic",
+		"isAspect":true,
+		"isHidden":true
+    },
+	{
+		"id": "long.tactic.temple",		
+		"aspects":{
+			"mark.long.tactic":1
+		},
+		"isAspect":true,
+		"isHidden":true,
+    },	
+	{
+		"id": "long.tactic.edge",		
+		"inherits":"long.tactic.temple",
+		"aspects":{
+			"needsedge":60
+		},		
+    },	
+	{
+		"id": "long.tactic.combo",
+		"inherits":"long.tactic.temple",
+		"aspects":{
+			"needsedge":15
+		},
+    },	
+	{
+		"id": "long.tactic.monster",
+		"inherits":"long.tactic.temple"
+    },	
+	{
+		"id": "long.tactic.obstacle",
+		"inherits":"long.tactic.temple"
+    },	
+	{
+		"id": "long.tactic.exhausted",
+		"inherits":"long.tactic.temple"
+    },	
+	{
+		"id": "long.tactic.2lore",
+		"inherits":"long.tactic.temple"
+    },	
+	{
+		"id": "long.tactic.feint",
+		"inherits":"long.tactic.temple",
+		"aspects":{
+			"needsedgewinter":12,
+			"needsedgeforge":12,
+			"needsedgelantern":12
+		},	
+    },
+	{
+		"id": "long.tactic.extra",
+		"inherits":"long.tactic.temple",	
+    },
+//	给友军&武器单独添加新性相，保证只沉默友军
+    {
+		"id": "vioce.scare",
+		"isAspect":true,
+		"isHidden":true
+    },
+    {
+		"id": "friend",
+		"xtriggers$add":{
+			"vioce.scare":[
+				{
+					"id":"fatiguing",
+					"morpheffect":"Trigger",
+					"level":1,
+				}
+			]
+		}
+    },
+// 不懈攻势可以恢复自我分裂，并给部分技艺/密传添加密传性相，避免跨使徒学习
+    {
+		"id": "skill.division.exhausted",
+		"aspects$add":{
+			"lore":1
+		},
+		"xtriggers$add":{
+			"refresh": "skill.division"
+		}
+    },
+    {
+		"id": "skill.unmake.exhausted",
+		"aspects$add":{
+			"lore":1
+		}
+    },
+    {
+		"id": "skill.sustain.dormant",
+		"aspects$add":{
+			"lore":1
+		}
+    },
+    {
+		"id": "skill.sustain.active",
+		"aspects$add":{
+			"lore":1
+		}
+    },
+    {
+		"id": "obdurant.fragmentedgeg.exhausted",
+		"aspects$add":{
+			"lore":1
+		}
+    },
+    {
+		"id": "proterant.fragmentedgeg.exhausted",
+		"aspects$add":{
+			"lore":1
+		}
+    },
+    {
+		"id": "contemnant.fragmentedgeg.exhausted",
+		"aspects$add":{
+			"lore":1
+		}
+    },
+    {
+		"id": "contemnant.fragmentedgeg.grail.exhausted",
+		"aspects$add":{
+			"lore":1
+		}
+    },
+    {
+		"id": "contemnant.fragmentedgeg.lantern.exhausted",
+		"aspects$add":{
+			"lore":1
+		}
+    },
+    {
+		"id": "contemnant.fragmentedgeg.knock.exhausted",
+		"aspects$add":{
+			"lore":1
+		}
+    },
+// 新的韦兰，原版好像出过神奇的bug
+    {
+		"id": "revealidentity.op",
+		"isAspect":true,
+		"isHidden":true
+    },
+    {
+		"id": "welland.op",
+		"label": "Scorcher Welland",
+		"description": "Some of my soldiers recognized him—he too had made a deal with the Martial Pact. When I was weak, he gave me supplies and aid; when I grew strong, he drew the power of strife from me to heal his own wounds. For him, one must admit, it was a business with no loss and guaranteed profit.",
+		"verbicon":"long-forge"
+    },
+	{
+		"id":"welland_unknown",
+		"xtriggers$add":{
+			"revealidentity.op":[
+				{
+					"id":"welland.op",
+					"morpheffect":"transform",
+					"level":1,
+				}
+			]
+		}		
+	}
+	]
+}

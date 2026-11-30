@@ -1,0 +1,848 @@
+{
+"elements": [
+	{ 
+		"id": "betrayer.used.map",
+		"label": "Betrayer's <b>old</b> map",
+		"description": "Relics of an Exile. It once marked seven Marches, now charting Nazi deployments. I may exploit its contents.\n\n[Grants opportunities to reach each theatre of war.]",
+		"aspects": {
+			"tool": 1,
+			"memento":1,
+			"legacyplotitem":1
+		},
+		"icon":"tool.betrayersmap",
+		"unique": true
+    },
+	// 战区机遇基础模版
+	{
+		"id": "op.warzone",
+		"label": "Line of march",
+		"description": "A compendium of plans to reach the warzones I desire.",
+		"isAspect": true,
+		"icon":"op"
+	},
+    {
+		"id": "op.warzone.a",
+		"aspects":{
+			"op.warzone":1,
+			"sector.a":1,
+			"legacyplotitem":1
+		},	
+		"unique":true,
+		"lifetime":30
+		},
+		{
+		"id": "op.warzone.b",
+		"aspects":{
+			"op.warzone":1,
+			"sector.b":1,
+			"legacyplotitem":1
+		},
+		"unique":true,
+		"lifetime":30
+	},
+	// 转化用性相
+	{
+		"id": "plan2action",
+		"isAspect": true,
+		"isHidden":true
+	},
+	// 坚毅使徒	
+    {
+		"id": "op.bialystok",
+		"label": "Plan:Bialystok?",
+		"description": "The speartip of the German invasion fell here. Defence is increasingly tenuous; the Wehrmacht pushes forward relentlessly; the Polish despise both us and them. Let's make a smooth exit while that is still a possibility.",
+		"inherits":"op.warzone.a",
+		"xtriggers": {
+			"plan2action": "bialystok",
+		},
+		"icon":"bialystok",
+	},
+	{
+		"id": "op.vilna",
+		"label": "Plan:Vilna?",
+		"description": "We have not held Vilna for more than two years, and now the Germans come to seize our partition of Lithuania. There will be consequences to face if we let them do it.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"shrine.colonel":1,
+			"friend.konstantin.local":1
+		},
+		"xtriggers": {
+			"plan2action": "vilna",
+		},
+		"icon":"vilna",
+	},	
+	{
+		"id": "op.minsk",
+		"label": "Plan:Minsk?",
+		"description": "We stole the bones of Lithuanian-Polish industry and shipped them here to do their work: foundries, factories, diggers and rail-layers. They have done such admirable work for us - let us not allow them to be shamed by having to work in the employ of the Germans. ",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"friend.yuri.local":1,
+			"side.adeptwinter":1,
+			"op.farm":1,
+			"op.wolves":1
+		},
+		"xtriggers": {
+			"plan2action": "minsk",
+		},
+		"icon":"minsk",
+	},	
+	{
+		"id": "op.vitebsk",
+		"label": "Plam:Vitebsk?",
+		"description": "Vitebsk - we will have to give up this playing-piece in time. But even if we cannot hold the city against the Wehrmacht indefinitely, there are other victories we can seek among the stones and the streets.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"side.office":1,			
+			"friend.nikolai.local":1,
+			"op.farm":1,
+			"op.dove":1		
+		},
+		"xtriggers": {
+			"plan2action": "vitebsk",
+		},
+		"icon":"vitebsk",
+	},
+	{
+		"id": "op.orsha",
+		"label": "Plan:Orsha?",
+		"description": "On the fork of the Dneiper and the Arshytsa, there is Orsha. The two waterways have made it important enough to fight over; on that, both we and the Germans agree. ",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"shrine.colonel":1,
+			"side.gallery":1,			
+			"friend.iosef.local":1,
+			"op.farm":1,
+			"op.wolves":1,
+			"side.adeptgrail":1	
+		},
+		"xtriggers": {
+			"plan2action": "orsha",
+		},
+		"icon":"orsha"
+	},
+	{
+		"id": "op.smolensk",
+		"label": "Plan:Smolensk?",
+		"description": "Another fine jewel of Soviet industry: food, textiles, manufacturing, even the processing of actual jewels. If we cannot abscond with this jewel, then neither will the Germans. We must go to work with decisive swiftness and a generous number of demolition charges.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"shrine.colonel":1,
+			"op.dove":1,
+			"side.adeptlantern":1			
+		},
+		"xtriggers": {
+			"plan2action": "smolensk",
+		},		
+		"icon":"smolensk"
+	},
+	{
+		"id": "op.vyazma",
+		"label": "Plan:Vyazma?",
+		"description": "Long has Vyazma been a brute deterrent against invaders striving towards Moscow. An encirclement by the Wehrmacht has broken apart the defences here, and we'll have to make do with the pieces.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"op.farm":1
+		},
+		"xtriggers": {
+			"plan2action": "vyazma",
+		},
+		"icon":"vyazma"
+	},		
+	{
+		"id": "op.rzhev",
+		"label": "Plan:Rzhev?",
+		"description": "Another mean encirclement by the enemy has already resulted in the decimation and dissolution of a large part of our force here. Now those who remain thrash against the tightening jaws of the German war machine, and against the coming of the pitiless snows.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"op.farm":1,
+			"op.wolves":1,
+			"op.dove":1	
+		},
+		"xtriggers": {
+			"plan2action": "rzhev",
+		},
+		"icon":"rzhev"
+	},
+	{
+		"id": "op.bryansk",
+		"label": "Plan:Bryansk?",
+		"description": "Bryansk will be in the hands of the Germans soon, but they won't hold it for long if we have anything to say about it. After Stalingrad, we'll return here for what belongs to us.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"shrine.colonel":1,
+			"side.factory":1,
+			"op.dove":1,
+			"side.adeptgrail":1,
+		},
+		"xtriggers": {
+			"plan2action": "bryansk",
+		},		
+		"icon":"bryansk"
+	},
+	{
+		"id": "op.kyiv",
+		"label": "Plan:Kyiv?",
+		"description": "The long soul of the Rus, now under inexorable threat. The wolves close in on all sides. Stem the bleeding long enough so that we may draw our industry east.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"shrine.colonel":1,
+			"side.monastery":1,
+			"side.adeptwinter":1
+			
+		},
+		"xtriggers": {
+			"plan2action": "kyiv",
+		},
+		"icon":"kyiv"
+	},	
+	{
+		"id": "op.kursk",
+		"label": "Plan:Kursk?",
+		"description": "The fields outside the city crawl with German tanks and mean, armoured things. This battlefield is meant only for mean, armoured things, I think. But we have our orders. No shirking.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"side.nest":1,
+			"op.farm":1,
+			"op.wolves":1,
+			"side.adeptlantern":1
+		},
+		"xtriggers": {
+			"plan2action": "kursk",
+		},
+		"icon":"kursk"	
+	},
+	{
+		"id": "op.livny",
+		"label": "Plan:Livny?",
+		"description": "Another small buffer between east and west. This small town is characteristically Russian: it bears its pain quietly, no matter how many years of tribulation pass.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"shrine.colonel":1,
+			"op.farm":1,
+			"op.dove":1
+			
+		},
+		"xtriggers": {
+			"plan2action": "livny",
+		},
+		"icon":"livny"
+	},
+	{
+		"id": "op.voronezh",
+		"label": "Plan:Voronezh?",
+		"description": "This is the centre point of the Black Earth region, where the rich soil holds now the bones of forced industrialization like sudden, new muscles; where railway-arteries stretch to Moscow upon land that was once darkest forest.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"side.voronezh":1,
+			"op.medusa":1,
+			"op.farm":1,
+			"op.wolves":1,
+			"side.adeptgrail":1
+		},
+		"xtriggers": {
+			"plan2action": "voronezh",
+		},		
+		"icon":"voronezh"
+	},
+	{
+		"id": "op.kharkov",
+		"label": "Plan:Kharkiv?",
+		"description": "Kharkiv is the product of Stalin's hardline for industrial strength in the Soviet Union. Even when people starved in the streets during the Holodomor, Kharkiv's factories churned with dutiful fire and smoke. The arrival of the Wehrmacht may upset the routine of work. It may.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"shrine.colonel":1,
+			"op.dove":1,
+			"side.adeptwinter":1
+		},
+		"xtriggers": {
+			"plan2action": "kharkov",
+		},		
+		"icon":"kharkov"
+	},
+	{
+		"id": "op.uman",
+		"label": "Plan:Uman?",
+		"description": "The Luftwaffe have harried and bombed the troops passing through Uman into despair and exhaustion. Mechanised infantry have been reduced to mere footsoldiers carrying rifles. We had best withdraw from the city with those servicemen who can still fight.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"op.farm":1,
+			"op.wolves":1,
+			"side.adeptgrail":1
+		},
+		"xtriggers": {
+			"plan2action": "uman",
+		},		
+		"icon":"uman"
+	},
+	{
+		"id": "op.odessa",
+		"label": "Plan:Odessa?",
+		"description": "The city's seat upon the Black Sea has made it desirable to the Germans as an object of conquest, and desirable to us as a position we must hold onto for as long as possible. It won't last forever - but we do not need forever.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"shrine.colonel":1,
+			"op.medusa":1,
+			"side.adeptlantern":1
+		},
+		"xtriggers": {
+			"plan2action": "odessa",
+		},		
+		"icon":"odessa"
+	},
+	{
+		"id": "op.perekop",
+		"label": "Plan:Perekop?",
+		"description": "After the Revolution, the Bolsheviks built farming towns here, and trade ensued. The Germans come to take the place, now; to sever the bridge between Crimea and Ukraine. They will likely have it, but that does not mean we need to leave the place in a condition fit for having.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"op.farm":1,
+			"op.wolves":1,
+			"side.adeptwinter":1
+		},
+		"xtriggers": {
+			"plan2action": "perekop",
+		},		
+		"icon":"perekop"
+	},
+	{
+		"id": "op.izyum",
+		"label": "Plan:Izium?",
+		"description": "The Germans destroyed a large salient of our troops on the outskirts of the city - a disastrous miscalculation by the luminaries of the Red Army. Days are numbered in Izium. Blood flows plentifully.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"op.dove":1
+		},
+		"xtriggers": {
+			"plan2action": "izyum",
+		},		
+		"icon":"izyum"
+	},
+	{
+		"id": "op.stalingrad",
+		"label": "Plan:Stalingrad?",
+		"description": "Here we must finally turn the tide of the German invasion; here the Corrivality burns at its hottest; here I might finally find my destiny.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"shrine.colonel":1
+		},
+		"xtriggers": {
+			"plan2action": "stalingrad",
+		},		
+		"icon":"city.stalingrad"
+	},
+	// 破军使徒	
+    {
+		"id": "op.paestum",
+		"label": "Plan:Paestum?",
+		"description": "The earliest Allied landings occurred here. American infantrymen rushed up the beachheads in the first day, but the Germans have been quick to set up a defence. Fighting has spread in and around the small town. Let us help these <i>Americani</i> find their footing in Italy.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"shrine.lionsmith":1,
+			"op.wolves":1
+		},
+		"xtriggers": {
+			"plan2action": "paestum",
+		},		
+		"icon":"paestum"
+	},
+	{
+		"id": "op.potenza",
+		"label": "Plan:Potenza?",
+		"description": "War in high-perched Potenza, along the spine of the Appenine mountains. The fresh mountain air should do us some good as we go about our bloody work.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"friend.fiorenza.local":1,
+			"op.farm":1,
+			"side.adeptgrail":1
+		},
+		"xtriggers": {
+			"plan2action": "potenza",
+		},			
+		"icon":"potenza"
+	},	
+	{
+		"id": "op.salerno",
+		"label": "Plan:Salerno?",
+		"description": "Bloody beach landings by the British and Americans near the port of Salerno. German machine gun nests carve up the coast. The Allies are here to help us, but who's going to help them? Let's see what we can do.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"shrine.lionsmith":1,
+			"friend.lorenzo.local":1
+		},
+		"xtriggers": {
+			"plan2action": "salerno",
+		},		
+		"icon":"salerno"
+	},	
+	{
+		"id": "op.benevento",
+		"label": "Plan:Benevento?",
+		"description": "St. Bartholomew's city has been thoroughly tenderised by a generous Allied bombing run, but enough Germans remain that the city will still be an effort to liberate. Go among the stones, the fires, and strike down the occupiers.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"side.benevento":1,
+			"friend.daria.local":1,
+			"side.adeptlantern":1
+		},
+		"xtriggers": {
+			"plan2action": "benevento",
+		},		
+		"icon":"benevento"
+	},
+	{
+		"id": "op.napoli",
+		"label": "Plan:Napoli?",
+		"description": "The <i>Napolitani</i> have heard the call to arms! Radio reports confirm that the people have thrown the city into glorious chaos, rising up against the German occupiers ahead of any Allied arrival. Haste is what we need now. I will not let such a flame die out.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"shrine.lionsmith":1,
+			"friend.padre.local":1,
+			"side.adeptwinter":1
+		},
+		"xtriggers": {
+			"plan2action": "napoli",
+		},		
+		"icon":"napoli"
+	},
+	{
+		"id": "op.campobasso",
+		"label": "Plan:Campobasso?",
+		"description": "Canadian troops carved out a small foothold here, purchased painstakingly with blood and steel. Thanks to them, more allies trickle into Campobasso day by day - but a hefty garrison of Germans retains control of the city centre and the northern outskirts. Dislodging them will be a strenous, but noble work.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"side.campobasso":1,
+			"op.wolves":1,
+			"op.farm":1,
+			"side.adeptgrail":1
+		},
+		"xtriggers": {
+			"plan2action": "campobasso",
+		},			
+		"icon":"campobasso"
+	},
+	{
+		"id": "op.termoli",
+		"label": "Plan:Termoli?",
+		"description": "A storm of steel amasses - the British send forth their tanks against the Germans, whose thundering panzers froth and smoke like the hounds of hell. The combat will be a mess of gore and fire. Not being there this instant makes my fists ache with longing.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"side.termoli":1,
+			"op.farm":1
+		},
+		"xtriggers": {
+			"plan2action": "termoli",
+		},		
+		"icon":"termoli"
+	},
+	{
+		"id": "op.minturno",
+		"label": "Plan:Minturno?",
+		"description": "Minturno is one of several stronghold-towns on the Gustav Line. Allied air support thrums in the skies above and behind. How much will the bombs bleed the town's defenders? How many lives will we have to end on the ground, by hand? The bombs are falling, now. If we go to Minturno, we will find out.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"shrine.lionsmith":1,
+			"op.farm":1
+		},
+		"xtriggers": {
+			"plan2action": "minturno",
+		},		
+		"icon":"minturno"
+	},
+	{
+		"id": "op.gaeta",
+		"label": "Plan:Gaeta?",
+		"description": "The German occupiers, realizing the strategic importance of the port city, have declared an exclusion zone over Gaeta. Hundreds of <i>gaetani</i>, expelled from their homes, beg intervention and liberation. Something as paltry as an exclusory declaration won't stop me from obliging them.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"shrine.lionsmith":1,
+			"side.adeptlantern":1
+		},
+		"xtriggers": {
+			"plan2action": "gaeta",
+		},		
+		"icon":"gaeta"
+	},
+	{
+		"id": "op.montecassino",
+		"label": "Plan:Montecassino?",
+		"description": "The broad face of the Gustav Line glowers at the soldiers and partisans come to liberate the valley. On the rocky hills, the Germans have almost every advantage: elevation, visibility, protection. To advance within the range of their artillery is death. But Montecassino is the gateway to Rome - the death of its defenders is thus non-negotiable.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"shrine.lionsmith":1,
+			"op.wolves":1
+		},
+		"xtriggers": {
+			"plan2action": "montecassino",
+		},			
+		"icon":"montecassino"
+	},
+	{
+		"id": "op.pontecorvo",
+		"label": "Plan:Pontecorvo?",
+		"description": "That wretched Austrian initially named the defensive line passing through this town after himself. Fearing for his image should it be breached, it was renamed after one of his sorry generals only a few short weeks ago. Soon he'll have to withdraw more than just his name from Italy.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"op.farm":1,
+			"side.adeptgrail":1
+		},
+		"xtriggers": {
+			"plan2action": "pontecorvo",
+		},
+		"icon":"pontecorvo"
+	},
+	{
+		"id": "op.ortucchio",
+		"label": "Plan:Ortucchio?",
+		"description": "In the region of Abruzzo, southeast of <i>il Lago Fucino</i>, Ortucchio lies as quiet as a corpse. No battle rages here. Yet, a small force of Germans is en route to the small town. Nothing good could have drawn them here, because there is nothing good in Ortucchio. Not after the Incident.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"side.ortucchio":1,
+			"side.adeptwinter":1
+		},
+		"xtriggers": {
+			"plan2action": "ortucchio",
+		},		
+		"icon":"ortucchio"
+	},
+	{
+		"id": "op.ortona",
+		"label": "Plan:Ortona?",
+		"description": "Wave after wave of Allied soldiers crashes and breaks upon a determined German defence here - 'Little Stalingrad', they're calling it on the radio. Lets see for ourselves how determined these <i>fascisti</i> really are. ",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"shrine.lionsmith":1,
+			"side.ortona":1			
+		},
+		"xtriggers": {
+			"plan2action": "ortona",
+		},		
+		"icon":"ortona"
+	},
+	{
+		"id": "op.valmontone",
+		"label": "Plan:Valmontone?",
+		"description": "An important stop, the Allies say, on the warpath to Rome - so important, in fact, that they rained bombs upon it for nearly a week. That still wasn't enough to uproot the fascist defenders. We will move in to clean up.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"shrine.lionsmith":1,
+			"side.adeptlantern":1
+		},
+		"xtriggers": {
+			"plan2action": "valmontone",
+		},			
+		"icon":"valmontone"
+	},
+	{
+		"id": "op.velletri",
+		"label": "Plan:Velletri?",
+		"description": "Anothing bracing point on the Caesar Line, crumbling now as our comrades converge on Rome. German desperation is palpable in the air. They might do something drastic to delay liberation's furious approach. ",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"side.velletri":1,
+			"op.wolves":1,
+			"side.adeptwinter":1
+		},
+		"xtriggers": {
+			"plan2action": "velletri",
+		},			
+		"icon":"velletri"
+	},
+	{
+		"id": "op.anzio",
+		"label": "Plan:Anzio?",
+		"description": "Between the marshes and the mountains, the Allies struggle to drag themselves north, to Anzio, then to Rome. The Wehrmacht's Winter Line has made it a painful process. There will be more pain before it's finally over, but with our help, we can ensure most of it will be the enemy's.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"shrine.lionsmith":1,
+			"op.farm":1
+		},
+		"xtriggers": {
+			"plan2action": "anzio",
+		},		
+		"icon":"anzio"
+	},
+	{
+		"id": "op.rome",
+		"label": "Plan:Rome?",
+		"description": "All roads, it is said, lead to Rome. Well, here is the road.",
+		"inherits":"op.warzone.b",
+		"xtriggers": {
+			"plan2action": "rome",
+		},	
+		"icon":"rome"
+	},
+	// 蔑世使徒
+    {
+		"id": "op.kaunas",
+		"label": "Plan:Kaunas?",
+		"description": "The Exile told me they had a friend in Kaunas with the Iron Wolf, years ago when they still reckoned with the Tally. 'An eater of corpses,' they told me. 'And a maker of passable pastries. I hope he is dead.'",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"warzone.haswolves":1,
+			"side.adeptwinter":1
+		},
+		"xtriggers": {
+			"plan2action": "kaunas",
+		},		
+		"icon":"kaunas"
+	},
+	{
+		"id": "op.brest",
+		"label": "Plan:Brest?",
+		"description": "Old Brest lies uneasily at the banks of the Bug River. This is where Germans turned on the Soviet Union, and bloodshed here is laced with a venom that seems undeniably personal.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"warzone.haswolves":1
+		},
+		"xtriggers": {
+			"plan2action": "brest",
+		},		
+		"icon":"brest"
+	},	
+	{
+		"id": "op.konigsberg",
+		"label": "Plan:Königsberg?",
+		"description": "News of the slaughter at Nemmersdorf has caused many in Königsberg to flee the coming of the Red Army. They're right to run.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"warzone.haswolves":1,
+			"side.konigsberg":1,
+			"op.beachcomber":1,
+			"op.farm.contemnant":1,
+			"side.adeptlantern":1,
+			"side.adeptgrail":1
+		},
+		"xtriggers": {
+			"plan2action": "konigsberg",
+		},			
+		"icon":"konigsberg"
+	},	
+	{
+		"id": "op.gdansk",
+		"label": "Plan:Gdansk?",
+		"description": "A three-sided battle erupts at Gdansk. There, the Germans, the Russians, and the Polish partisans fight one another, street to street and rooftop to rooftop. I am unsure who I'll fight once I arrive there, but I'm sure the right decision will make itself clear once I get some fresh blood on my hands.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"warzone.haswolves":1,
+			"side.adeptgrail":1
+		},
+		"xtriggers": {
+			"plan2action": "gdansk",
+		},		
+		"icon":"gdansk"
+	},
+	{
+		"id": "op.grudziadz",
+		"label": "Plan:Grudziadz?",
+		"description": "A playground for the <i>Einsatzkommandos</i> sent in to facilitate Germanization of seized Polish lands. It would be a shame to leave their blood unspilled.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"op.farm.contemnant":1,
+			"side.adeptlantern":1
+		},
+		"xtriggers": {
+			"plan2action": "grudziadz",
+		},		
+		"icon":"grudziadz"
+	},
+	{
+		"id": "op.lodz",
+		"label": "Plan:Lodz?",
+		"description": "The officials of the Reich say the that city's new, noble German name is 'Litzmannstadt,' but when I spill an enemy's blood here, they will say he died in Lodz.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"side.adeptwinter":1,
+			"side.adeptgrail":1
+		},
+		"xtriggers": {
+			"plan2action": "lodz",
+		},		
+		"icon":"lodz"
+	},
+	{
+		"id": "op.warsaw",
+		"label": "Plan:Warsaw?",
+		"description": "A campaign of total annihilation in Warsaw: punishment for the uprising in the ghetto. The Germans endeavour not merely to kill and expel the people, but to pull the city down to its very last stone. Could they do it? Strike an entire city and her people from the face of the earth? The Wolf walks on the horizon, expecting an answer.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"warzone.haswolves":1,
+			"side.warsaw":1
+		},
+		"xtriggers": {
+			"plan2action": "warsaw",
+		},		
+		"icon":"warsaw"
+	},
+	{
+		"id": "op.lublin",
+		"label": "Plan:Lublin?",
+		"description": "I remember I had relatives in Lublin, before the war. A wind tugs at my coat, and I wonder where those relatives are now. I wonder if they escaped, or were imprisoned, or were shot. I wonder if they became ashes, and if those ashes had already blown past me on a westward wind.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"warzone.haswolves":1
+		},
+		"xtriggers": {
+			"plan2action": "lublin",
+		},		
+		"icon":"lublin"
+	},
+	{
+		"id": "op.katowice",
+		"label": "Plan:Katowice?",
+		"description": "The fighting in the south outskirts has not reached Katowice proper yet, but Soviet tanks gather on the hills. By the time we get to the city, I suspect the downtown suburbs will have already been reduced to a forest of rubble and detritus.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"warzone.haswolves":1,
+			"op.farm.contemnant":1,
+			"side.adeptgrail":1
+		},
+		"xtriggers": {
+			"plan2action": "katowice",
+		},		
+		"icon":"katowice"
+	},
+	{
+		"id": "op.krakow",
+		"label": "Plan:Kraków?",
+		"description": "The Exile once reminisced to me about a man they knew in Krakow: 'Yitzchok was a smart one, and a good customer. I wonder if he was able to leave Poland before things became... <i>untenable</i> for his people.' He spoke of this Yitzchok with sympathy - but the kind of sympathy one offers a sick pet, and not a human being.",
+		"inherits":"op.warzone.a",
+		"aspects":{
+			"side.krakow":1,
+			"side.adeptwinter":1,
+			"side.adeptlantern":1
+		},
+		"xtriggers": {
+			"plan2action": "krakow",
+		},		
+		"icon":"krakow"
+	},
+	{
+		"id": "op.vienna",
+		"label": "Plan:Vienna?",
+		"description": "The White City. 'There's a Ligeian there, and she's lived there a very long time,' the Exile told me. 'The grumpiest of the seven, I always thought. But you'll want to see her, regardless. Tell her I said hello.' ",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"side.vienna":1,
+			"op.kleidouchos":1,
+			"side.adeptlantern":1,
+			"side.adeptwinter":1
+		},
+		"xtriggers": {
+			"plan2action": "vienna",
+		},		
+		"icon":"vienna"
+	},
+	{
+		"id": "op.brno",
+		"label": "Plan:Brno?",
+		"description": "Artillery pounds along the city's eastern approach. Soviets and Germans do battle in and around this jewel of Moravia, two starving dogs fighting over a shred of meat.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"warzone.haswolves":1
+		},
+		"xtriggers": {
+			"plan2action": "brno",
+		},		
+		"icon":"brno"
+	},
+	{
+		"id": "op.prague",
+		"label": "Plan:Prague?",
+		"description": "Chamberlain vainly offered Czechoslovakia up to the Reich, hoping to pacify the monster by feeding it morsels. His plan failed, as we all now know. But simmerings of resentment still burn across the country, and in Prague, especially. Someone with a match could turn this uneasy balance into a conflagration all too easily.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"warzone.haswolves":1,			
+			"side.prague":1,
+			"side.adeptgrail":1
+		},
+		"xtriggers": {
+			"plan2action": "prague",
+		},		
+		"icon":"prague"
+	},
+	{
+		"id": "op.liberec",
+		"label": "Plan:Liberec?",
+		"description": "Wretched Henlein plays governor for the Reichsgau in ailing Liberec - his reward for supporting the annexation even before Chamberlain and Daladier handed Czechoslovakia to the Austrian. Someone should have rewarded him with a bullet, instead. Better late than never.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"warzone.haswolves":1,
+			"side.liberec":1,
+			"side.adeptlantern":1,
+			"side.adeptgrail":1
+		},
+		"xtriggers": {
+			"plan2action": "liberec",
+		},		
+		"icon":"liberec"
+	},
+	{
+		"id": "op.dresden",
+		"label": "Plan:Dresden?",
+		"description": "Not so long ago, the British and American air fleet came through here, and bombed the city to nothing. What was left was consumed in the firestorm left by the Allied air raids. The stench of sulphur, smoke, and ozone drifts off Dresden's corpse for miles.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"warzone.haswolves":1,
+			"side.dresden":1,
+			"side.adeptwinter":1
+		},
+		"xtriggers": {
+			"plan2action": "dresden",
+		},		
+		"icon":"dresden"
+	},
+	{
+		"id": "op.wroclaw",
+		"label": "Plam:Wroclaw?",
+		"description": "Caught between the advance of the Red Army and the hand of winter, many of Wroclaw's civilians decided to take their chances running - and lost. The road to the city proper is littered with the bodies of the fleeing, snow gradually burying each gaunt, spiritless face.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"side.adeptgrail":1
+		},
+		"xtriggers": {
+			"plan2action": "wroclaw",
+		},		
+		"icon":"wroclaw"
+	},
+	{
+		"id": "op.poznan",
+		"label": "Plan:Poznan?",
+		"description": "That contemptuous Austrian declared Poznan to be <i>Festung:</i> a stronghold city, and not to be lost. As if his declaration could hold back the Red Army's coming - or mine.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"warzone.haswolves":1,
+			"op.farm.contemnant":1,
+			"side.adeptwinter":1
+		},
+		"xtriggers": {
+			"plan2action": "poznan",
+		},		
+		"icon":"poznan"
+	},
+	{
+		"id": "op.szczecin",
+		"label": "Plan:Szczecin?",
+		"description": "The city lies ahead, and bodies drift down the Oder River. I'll put many more in the water before I'm done in Szczecin.",
+		"inherits":"op.warzone.b",
+		"aspects":{
+			"warzone.haswolves":1,
+			"side.adeptgrail":1
+		},
+		"xtriggers": {
+			"plan2action": "szczecin",
+		},		
+		"icon":"szczecin"
+	},
+	{
+		"id": "op.berlin",
+		"label": "Plan:Berlin?",
+		"description": "The Reich's last death spasms wrack Berlin. All of us know it is over. But like starving dogs, the nations will pull and bite and gnash over who gets to devour the carcass. And I? I will have my day in Berlin, because I want to rip out the Reich's foetid heart and feel it crumple in my fist.",
+		"inherits":"op.warzone.b",
+		"xtriggers": {
+			"plan2action": "berlin",
+		},		
+		"icon":"berlin"
+	},
+]
+}

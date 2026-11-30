@@ -1,0 +1,2040 @@
+{
+"recipes": [
+    {	// 让林鸮登场
+		"id": "strix.arriving",
+        "actionId": "spit.strix.op",
+		"label": "A Strix?",
+		"startdescription": "One of the edge names is watching me. It seems to have something it wishes to say...",
+		"description": "Maybe it's worth trying to talk to it.",		
+        "effects": {
+            "strix.martial.pact": 1
+        },
+		"maxexecutions":1,
+		"warmup":30
+	},
+	{
+		"id":"wolfcycle.cycle",
+		"alt$prepend":[ 
+			{
+				"id":"strix.arriving",
+				"additional":true
+			}
+		],
+    },
+	{
+		"id":"corrivality.cycle",
+		"alt$prepend":[ 
+			{
+				"id":"strix.arriving",
+				"additional":true
+			}
+		],
+    },	
+// 和林鸮聊天，把它变成赞助人以开启功能
+    {
+		"id": "strix.patron",
+        "actionId": "communicate",
+		"label": "Sponsorship acquired?",
+		"startdescription": "“You... have potential. If you wish, I could offer you some assistance...” Strix speaks in a tongue you can understand, though clumsily. “Of course, you will need to repay me in due time. How about it?”",
+		"description": "Pleasure doing business.",
+		"requirements": {
+			"strix.martial.pact":1,
+			"contemplation":1,
+		},		
+		"mutations":[
+			{
+				"filter":"strix.martial.pact",
+				"mutate":"patron",
+				"level":1,
+				"additive":true
+			}
+		],
+		"maxexecutions":1,			
+		"warmup":30,
+		"craftable": true
+	},
+// 谈论纪念品/武器，获得5补给品/爆炸物等
+    {
+		"id": "strix.food",
+		"$priority": 999,
+        "actionId": "communicate",
+		"label": "Send some supplies?",
+		"startdescription": "“The living need energy, whether of spirit or flesh. Yes, I can certainly procure supplies for your army.”",
+		"description": "“As you wish.”",
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"memento":1
+		},
+        "effects": {
+            "provisions":5,
+			"pre.borrow":5
+			
+        },
+		"aspects":{
+			"strix.exhausted":1
+		},		
+		"warmup":10,
+		"craftable": true
+	},
+    {
+		"id": "strix.weapon",
+		"$priority": 999,
+        "actionId": "communicate",
+		"label": "Send some weapon?",
+		"startdescription": "“A great wall stands between bare hands and arms... Yes, I can certainly procure weapons for your army.”",
+		"description": "“As you wish.”",
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"weapon":1
+		},
+        "effects": {
+            "supplies.flares":1,
+			"supplies.explosives":1,
+			"supplies.apmunitions":1,
+			"pre.borrow":3
+			
+        },
+		"aspects":{
+			"strix.exhausted":1
+		},			
+		"warmup":10,
+		"craftable": true
+	},
+// 放入友军，强化4名友军4刃、铸、冬，并添加本地
+    {
+		"id": "strix.friend.up",
+		"$priority": 999,
+        "actionId": "communicate",
+		"label": "Bolster my allies?",
+		"startdescription": "“What is poison, you consume. What is nourishing, you consume as well... Yes, I can provide training for your army, but they won't last long——”\n\n[These bolstered allies will remain in local place.]",
+		"description": "“As you wish.”",
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"friend":1,
+			"local":-1,
+			"mark.worm.slain":-1,
+			"mark.worm":-1
+		},
+        "effects": {
+			"pre.borrow":"[friend]*2"
+        },
+		"slots": [
+			{
+				"id": "friend.need1",
+				"label": "Trainee Friend",
+				"required": {
+					"friend":1
+				},
+				"forbidden":{
+					"wounded":1,
+					"exhausted":1,
+					"local":1,
+					"mark.worm":1					
+				},			
+			},
+			{
+				"id": "friend.need2",
+				"label": "Trainee Friend",
+				"required": {
+					"friend":1
+				},
+				"forbidden":{
+					"wounded":1,
+					"exhausted":1,
+					"local":1,
+					"mark.worm":1					
+				},		
+			},			
+			{
+				"id": "friend.need3",
+				"label": "Trainee Friend",
+				"required": {
+					"friend":1
+				},
+				"forbidden":{
+					"wounded":1,
+					"exhausted":1,
+					"local":1,
+					"mark.worm":1						
+				},				
+			}
+		],
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"local",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"edge",
+				"level":4,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"winter",
+				"level":4,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"forge",
+				"level":4,
+				"additive":true
+			},			
+		],
+		"aspects":{
+			"strix.exhausted":1
+		},	
+		"warmup":30,
+		"craftable": true
+	},
+// 放入与本局相同侧的技艺以及不符合条件时的文本
+    {
+		"id": "strix.colonel.refuse",
+		"$priority": 999,
+        "actionId": "communicate",
+		"label": "Teach me the Colonel's skill?",
+		"startdescription": "“Some things are best done by one's own hand,man-slayer.”",		
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"op.thecolonel":1
+		},
+		"extantreqs":{
+			"obdurant.story":1
+		},		
+		"hintonly":true,
+		"craftable": false
+	},
+    {
+		"id": "strix.lionsmith.refuse",
+		"$priority": 999,
+		"$extends":["strix.colonel.refuse"],
+		"label": "Teach me the Lionsmith's skill?",
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"op.thelionsmith":1
+		},
+		"extantreqs":{
+			"proterant.story":1
+		},
+	},
+    {
+		"id": "strix.wolf.refuse",
+		"$priority": 999,
+		"$extends":["strix.colonel.refuse"],
+		"label": "Teach me the Wolf Divided's skill?",
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"op.wolfdivided":1
+		},
+		"extantreqs":{
+			"contemnant.story":1
+		},
+	},
+    {
+		"id": "strix.colonel.refuse1",
+		"$priority": 999,
+		"$extends":["strix.colonel.refuse"],
+		"startdescription": "“I know not how you came by this. Yet breadth without depth is no virtue. Hone all the skills you may grasp first, man-slayer.”\n\n[You must master three lores to learn from them.]",		
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"op.thecolonel":1
+		},
+		"extantreqs":{
+			"obdurant.story":-1,
+			"lore":-4
+		},
+	},
+    {
+		"id": "strix.lionsmith.refuse1",
+		"$priority": 999,
+		"$extends":["strix.colonel.refuse1"],
+		"label": "Teach me the Lionsmith's skill?",
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"op.thelionsmith":1
+		},
+		"extantreqs":{
+			"proterant.story":-1,
+			"lore":-4
+		},
+	},
+    {
+		"id": "strix.wolf.refuse1",
+		"$priority": 999,
+		"$extends":["strix.colonel.refuse1"],
+		"label": "Teach me the Wolf Divided's skill?",
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"op.wolfdivided":1
+		},
+		"extantreqs":{
+			"contemnant.story":-1,
+			"lore":-4
+		},
+	},	
+// 灯学徒能转换刃司辰负面影响为正面影响
+	{
+		"id": "purge.adeptlantern",
+		"aspects$add":{
+			"purge2op":1
+		}	
+	},	
+// 获得不同侧的技艺文本
+    {
+		"id": "strix.colonel.get",
+		"$priority": 999,
+        "actionId": "communicate",
+		"label": "Teach me the Colonel's skill?",
+		"startdescription": "“The Edge hours may walk a different path, but as for the skill——I should not speak further. Let me only say this:the cost is high.”",
+		"description": "“Congratulations on your graduation.”",		
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"op.thecolonel":1
+		},
+		"extantreqs":{
+			"obdurant.story":-1,
+			"lore":4
+		},
+        "effects": {
+			"op":-1,
+			"pre.borrow":7
+        },
+		"aspects":{
+			"strix.exhausted":1
+		},	
+		"internaldeck": {
+			"spec": [
+				"skill.deflect",
+				"skill.raisedead",
+				"skill.refreshally",
+			],
+			"draws":1,
+			"resetonexhaustion":false
+		},
+		"maxexecutions":3,
+		"warmup":300,
+		"craftable": true
+	},
+    {
+		"id": "strix.lionsmith.get",
+		"$priority": 999,
+		"$extends":["strix.colonel.get"],
+		"label": "Teach me the Lionsmith's skill?",	
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"op.thelionsmith":1
+		},
+		"extantreqs":{
+			"proterant.story":-1,
+			"lore":4
+		},
+		"internaldeck": {
+			"spec": [
+				"skill.swoleup.dormant",
+				"skill.intimidate.dormant",
+				"skill.refreshself",
+			],
+			"draws":1,
+			"resetonexhaustion":false
+		},
+	},
+    {
+		"id": "strix.wolf.get",
+		"$priority": 999,
+		"$extends":["strix.colonel.get"],
+		"label": "Teach me the Wolf Divided's skill?",
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"op.wolfdivided":1
+		},
+		"extantreqs":{
+			"contemnant.story":-1,
+			"lore":4
+		},
+		"internaldeck": {
+			"spec": [
+				"skill.division",
+				"skill.sustain.dormant",
+				"skill.unmake",
+			],
+			"draws":1,
+			"resetonexhaustion":false
+		},
+	},
+// 用于给林鸮添加1个性相，只可以使用带蠕虫的尸体消债
+	{
+		"id": "travelling.cycle.complete.exit",	
+		"alt$append":[
+			{
+				"id": "worm.slain.start",
+				"additional": true
+			},
+		]
+	},
+    {
+		"id": "worm.slain.start",
+        "actionId": "spit.strix.op",
+		"label": "Step Away",
+		"startdescription": "Martial Pact has left in a hurry, as if something demands its attention.",
+		"extantreqs": {
+			"mark.sucess.op":6,
+			"patron":1
+		},
+		"slots": [
+			{
+				"id": "strix.need",
+				"required": {
+					"strix.martial.pact":1,
+					"strix.martial.pact.exhausted":1
+				},
+				"greedy":true				
+			},
+		],
+		"linked":[
+			{
+				"id": "worm.slain.news"
+			}
+		],
+		"maxexecutions":1,
+		"warmup":30
+	},
+    {
+		"id": "worm.slain.news",
+		"label": "Return with news",
+		"startdescription": "Martial Pact has returned. It looks rather exhausted. It has seized my weapon. What is its purpose?",
+		"description": "“The worms have begun a full-scale invasion of this world. At the behest of the one I serve, if you are willing to hunt worms and deliver them to me, I can forgive part of your debt. Don't bother, the enchantment is free this time.”",
+		"slots": [
+			{
+				"id": "weapon.need",
+				"required": {
+					"obdurant.weapon":1,
+					"obdurant.weapon.exhausted":1,
+					"proterant.weapon":1,
+					"proterant.weapon.exhausted":1,
+					"contemnant.weapon":1,
+					"contemnant.weapon.exhausted":1
+				},
+				"greedy":true				
+			},
+		],
+		"mutations":[
+			{
+				"filter":"patron",
+				"mutate":"mark.worm.slain",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"weapon",
+				"mutate":"mark.worm.slain",
+				"level":1,
+				"additive":true
+			},			
+		],
+		"aspects":{
+			"strix.exhausted":1
+		},
+		"warmup":25
+	},
+// 蠕虫季节：场上存在6张了局/报应时开始生效，平时只有4抗争且吸到世间的蠕虫时才会转化
+	{
+		"id": "time.cycle",
+		"alt$append": [
+			{
+				"id": "worm.dormant",
+				"additional": true
+			},
+			{
+				"id": "worm.active",
+				"additional": true
+			},
+		]
+    },
+    {
+		"id": "worm.dormant",
+        "actionId": "wormtime",
+		"label": "Worms in the World",
+		"startdescription": "Here the world's skin is rotted to nothing. Things have crawled in through the wound.",
+		"requirements": {
+			"days.worm":1,
+		},
+		"extantreqs": {			
+			"mark.worm.slain":-1,
+			"strife.tracker":4,
+		},
+		"slots": [
+			{
+				"id": "mortal.need1",
+				"required": {
+					"hindrance.worms":1
+				},
+				"greedy":true				
+			},
+		],
+		"linked":[
+			{
+				"id": "worm.infect"
+			}
+		],
+		"warmup":15
+	},
+    {
+		"id": "worm.infect",
+		"requirements": {
+			"hindrance.worms":1,
+		},
+		"effects": {
+			"hindrance.worms":-1,
+		},
+		"slots": [
+			{
+				"id": "mortal.need1",
+				"required": {
+					"mortal":1
+				},
+				"forbidden":{
+					"mark.worm":1,					
+					"mark.worm.slain":1		
+				},
+				"greedy":true				
+			},
+		],
+		"mutations":[
+			{
+				"filter":"mortal",
+				"mutate":"mark.worm",
+				"level":1,
+				"additive":true
+			},
+		],
+		"warmup":15
+	},
+    {
+		"id": "worm.active",
+        "actionId": "wormtime",
+		"label": "Worm Invasion!",
+		"startdescription": "Before we knew it, worms have silently spread their infection...",
+		"requirements": {
+			"days.worm":1
+		},
+		"extantreqs": {		
+			"mark.sucess.op":6,
+			"patron":1
+		},
+		"slots": [
+			{
+				"id": "mortal.need1",
+				"required": {
+					"mortal":1
+				},
+				"forbidden":{
+					"mark.worm":1,					
+					"mark.worm.slain":1,
+					"friend":1							
+				},
+				"greedy":true				
+			},
+			{
+				"id": "mortal.need2",
+				"required": {
+					"mortal":1
+				},
+				"forbidden":{
+					"mark.worm":1,					
+					"mark.worm.slain":1,
+					"friend":1								
+				},
+				"greedy":true	
+			},			
+			{
+				"id": "mortal.need3",
+				"required": {
+					"mortal":1
+				},
+				"forbidden":{
+					"mark.worm":1,					
+					"mark.worm.slain":1,					
+				},
+				"greedy":true				
+			}
+		],
+		"mutations":[
+			{
+				"filter":"mortal",
+				"mutate":"mark.worm",
+				"level":1,
+				"additive":true
+			},
+		],
+		"warmup":30
+	},
+// 当离开时，删蠕虫的季节
+    {
+		"id": "travelling.cycle.haltverbs",
+		"haltverb$add":{
+			"wormtime":99
+		}
+	},
+    {
+		"id": "travelling.cycle.purge",
+		"haltverb$add":{
+			"wormtime":99
+		}
+	},	
+    {
+		"id": "travelling.cycle.complete.haltverbs",
+		"haltverb$add":{
+			"wormtime":99
+		}
+	},
+    {
+		"id": "travelling.cycle.complete.purge",
+		"haltverb$add":{
+			"wormtime":99
+		}
+	},
+    {
+		"id": "travel.sobibor.haltverbs",
+		"haltverb$add":{
+			"wormtime":99
+		}
+	},
+	{
+		"id": "travel.sobibor.purge",
+		"haltverb$add":{
+			"wormtime":99
+		}
+	},	
+// 谈论带蠕虫的敌军尸体，减贷款
+    {
+		"id": "strix.remnant.disdain",
+		"$priority": 999,
+        "actionId": "communicate",
+		"label": "Hand over the worm-infested to Martial Pact",
+		"startdescription": "“You have done well. I shall warn the others.”\n\n[Martial Pact now holds little interest in the Worms, <b>now</b>]",
+		"requirements": {
+			"strix.martial.pact":1,
+			"mark.worm.slain":-1,
+			"mark.worm":1,
+			"remnant":1
+		},
+		"hintonly":true,
+		"craftable": false
+	},
+    {
+		"id": "strix.remnant",
+		"$priority": 999,
+        "actionId": "communicate",
+		"label": "Hand over the worm-infested to Martial Pact",
+		"startdescription": "“You have done well. Leave the rest to me.”",
+		"description": "“Thank you for your contribution, man-slayer.”",
+		"requirements": {
+			"strix.martial.pact":1,
+			"mark.worm.slain":1,
+			"mark.worm":1,
+			"remnant":1
+		},
+		"slots": [
+			{
+				"id": "pre.borrow",
+				"required": {
+					"pre.borrow":1
+				},
+				"greedy":true				
+			},
+		],
+		"effects": {
+			"mark.worm":-99,
+			"pre.borrow":-1
+		},
+		"warmup":30,
+		"craftable": true
+	},
+// 攻击时，必须用克制蠕虫的武器才能成功
+    {
+		"id": "attackenemy.success",
+		"alt$append":[
+			{
+				"id": "worm.survived",
+			},		
+		]
+	},
+    {
+		"id": "attackenemy.success.officer",
+		"alt$prepend":[
+			{
+				"id": "worm.survived",
+			},		
+		]
+	},	
+    {
+		"id": "worm.survived",
+		"label": "The enemy still stands!",
+		"startdescription": "How frustrating——the worms' peculiar power kept our swift assault from felling them.\n\n[An assault upon the worms can only find success while a Worm Slayer stands present.]",
+		"requirements": {
+			"mark.worm":1,
+			"mark.worm.slain":-1
+		},
+		"aspects": {
+			"fatiguing": 1
+		}
+	},
+// 放入友军，强化4名友军4刃、铸、冬，并添加本地、猎蠕者/消除蠕虫感染
+    {
+		"id": "strix.friend.up1",
+		"$priority": 999,
+		"$extends":["strix.friend.up"],
+		"startdescription": "“This time I will aid you further——I will teach them how to hunt the worms.”",
+		"description": "“Go forth and hunt, man-slayer.”",
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"friend":1,
+			"local":-1,
+			"mark.worm.slain":1,
+			"mark.worm":-1
+		},
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"local",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"edge",
+				"level":4,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"winter",
+				"level":4,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"forge",
+				"level":4,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"mark.worm.slain",
+				"level":1,
+				"additive":true
+			},
+		],
+	},
+    {
+		"id": "strix.friend.heal",
+		"$priority": 999,
+        "actionId": "communicate",
+		"label": "Help my allies shake off the worms?",
+		"startdescription": "“This is troublesome business, but important all the same — so I'll give you a friend's price.”",
+		"description": "“Go forth and hunt, man-slayer.”",
+		"requirements": {
+			"strix.martial.pact":1,
+			"patron":1,
+			"friend":1,
+			"mark.worm":1,
+			"mark.worm.slain":1
+		},
+        "effects": {
+			"pre.borrow":1
+        },
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"mark.worm",
+				"level":-1,
+				"additive":true
+			}			
+		],
+		"warmup":30,
+		"craftable": true
+	},	
+// 当有蠕虫的敌军攻击时成功时，让友军感染蠕虫
+    {
+		"id": "attack.conclude",
+		"alt$append": [
+			{
+				"id": "attack.conclude.worm"
+			},
+		]
+	},
+    {
+		"id": "attack.conclude.worm",
+		"label": "No Defense!",
+		"startdescription": "The infection has spread to our allies!",
+		"requirements": {
+			"mark.worm":1
+		},
+		"aspects": {
+			"makeadditional": 1,
+			"makecasualty": 1
+		},
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"mark.worm",
+				"level":1,
+				"additive":true
+			},
+		],
+    },
+    {
+		"id": "defend.opportunity",
+		"alt$append":[
+			{
+				"id": "defend.worm.slain"
+			},		
+		],
+	},
+    {
+		"id": "defend.worm.slain",
+		"label": "Successful Counterattack!",
+		"startdescription": "We turn mature hunting techniques against these worms. Surely they will not be able to run rampant for long.",
+		"description": "The enemy is driven back, this time.",
+		"requirements": {
+			"mark.worm": 1,
+			"mark.worm.slain":"mark.worm"
+		},
+		"aspects": {
+			"fatiguing": 1,
+			"makeadditional": 1
+		},
+		"alt":[
+			{
+				"id": "producecasualty",
+				"additional": true,
+				"chance": 30,
+				"expulsion": {"limit":1,"filter": {"friend": 1}}
+			},
+			{
+			"id": "produce.strife",
+			"additional": true,
+			"chance": 65
+			}
+		],
+		"linked": [
+			{
+				"id": "foe.elusive.conceal"
+			}
+		]
+    },	
+// 吸入带蠕虫性相的敌军时，产生随机挑战
+    {
+		"id": "detectadditional.success.foe",
+		"alt$append": [
+			{
+				"id": "detectadditional.success.worm"
+			},
+		]
+	},
+    {
+		"id": "detectadditional.success.worm",
+		"label": "Threats Unforeseen!",
+		"startdescription": "A worm attempts to stymie our advance -",
+		"requirements": {
+			"foe":1,
+			"mark.worm":1
+		},
+		"effects": {
+			"mark.worm":-99
+		},
+		"internaldeck": {
+			"spec": [
+				"random.challenge.grail",
+				"random.challenge.heart",
+				"random.challenge.moth",
+				"random.challenge.lantern",
+				"random.challenge.forge",
+				"random.challenge.winter",
+				"random.challenge.knock",
+			],
+			"draws":1,
+			"shuffleAfterDraw": true
+		},
+		"linked": [
+			{
+				"id": "encounteradditional"
+			}
+		]
+    },
+	{
+		"id": "encounteradditional",
+		"alt$append": [
+			{
+				"id": "respondadditional.worm.slain"
+			},
+		]		
+	},
+    {
+		"id": "respondadditional.worm.slain",
+		"label": "Crush the worms with expertise",
+		"startdescription": "We turn mature hunting techniques against these worms. Surely they will not be able to run rampant for long.",
+		"requirements": {
+			"worm.challenge": 1,
+			"mark.worm.slain":1
+		},
+		"effects": {
+			"foe": -99,
+			"hindrance": -99
+		},
+		"linked": [
+			{
+				"id": "makethirdobstacle"
+			},
+			{
+				"id": "makesecondobstacle"
+			},
+			{
+				"id": "makefirstobstacle"
+			}
+		],
+		"alt": [
+			{
+				"id": "producecasualty",
+				"expulsion": {"limit":2,"filter":{"mark.worm.slain":1}},				
+				"additional": true
+			}
+		]
+    },
+// 灯学徒可以治疗被蠕虫感染的友军
+    {
+		"id": "adeptlantern.heal",
+        "actionId": "operate",
+		"label": "Call upon the Colonel to cleanse the worms from our ally",
+		"startdescription": "My prisoner must find the sun at dawn to perform their work, and so in the dim, early hours we drag them from their cell out into the snow. As we await the sun, I keep my hand on my service revolver.",
+		"description": "When the first rays of sun vault over the horizon, my prisoner holds their hands out to the sky. A force moves through the air. For a second, my vision is speckled with phantom stars. Then they stand, and inform me their work is done.",
+		"requirements": {
+			"friend.adeptlantern":1,
+			"friend":1,
+			"mark.worm":1,
+			"remnant":-1,
+			"foe":-1
+		},
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"mark.worm",
+				"level":-1,
+				"additive":true
+			},
+			{
+				"filter":"friend.adeptlantern",
+				"mutate":"mark.worm",
+				"level":-1,
+				"additive":true
+			}			
+		],
+		"aspects":{
+			"fatiguing":1
+		},	
+		"warmup":30,
+		"craftable": true
+	},
+// 新伤口达到3时，玩家死亡
+    {
+		"id": "time.cycle",
+		"linked$prepend": [
+			{
+				"id": "pre.glory.lustre"
+			},
+		],
+	},
+    {
+		"id": "pre.glory.lustre",
+		"label": "Overmatched by the Immortal",
+		"startdescription": "The Lustre of Glory upon me has been drawn out in full by Welland. He grows ever mightier — while I have no strength left to repay the power I once borrowed.",
+		"extantreqs": {
+			"glory.lustre":3
+		},
+		"warmup": 30,
+		"signalEndingFlavour": "Melancholy",
+		"signalMusic": "neardeath.mp3",
+		"linked": [
+			{
+				"id": "glory.lustre.deathtrigger"
+			},
+		]
+    },
+    {
+		"id": "glory.lustre.deathtrigger",
+		"label": "Overmatched by the Immortal",
+		"ending": "endgame.fail",
+    },
+// 召唤韦兰，准备还债
+    {
+		"id": "endgame.start",
+        "actionId": "long",
+		"label": "The Debt Collector Arrives",
+		"startdescription": "He is silent as a volcano poised to erupt. Without a word, he snatches the mission brief from my grasp and studies it.",
+		"extantreqs": {		
+			"patron":1
+		},
+		"effects": {
+			"welland_unknown":1
+		},
+		"slots": [
+			{
+				"id": "main.need1",
+				"required": {
+					"main":1,
+				},
+				"greedy":true				
+			},
+			{
+				"id": "main.need2",
+				"required": {
+					"main":1,
+				},
+				"greedy":true
+			},
+			{
+				"id": "main.need3",
+				"required": {
+					"main":1,
+				},
+				"greedy":true
+			},			
+		],
+		"linked": [
+			{
+				"id": "endgame.talk"
+			}
+		],
+		"warmup":30,
+		"maxexecutions":1,
+		"craftable": true
+	},
+    {
+		"id": "endgame.talk",
+		"label": "The Immortals Hold Counsel...",
+		"startdescription": "The moment he laid eyes on Strix, he strode forth to greet it. After a few exchanged words, they nodded to one another — an accord, it seemed, had been struck. The immortal walked toward me, and spoke.",
+		"slots": [
+			{
+				"id": "patron.need1",
+				"required": {
+					"patron":1,
+				},
+				"greedy":true				
+			},		
+		],
+		"effects": {
+			"pre.borrow":21
+		},
+		"aspects":{
+			"revealidentity.op":1,
+			"careeradvancement":1
+		},
+        "alt": [
+            {
+                "id": "defend.subject.out",
+				"additional":true,
+				"expulsion": {"limit":22,"filter": {"pre.borrow":1,"patron":1}}
+            }
+		],		
+		"linked": [
+			{
+				"id": "endgame.ready"
+			}
+		],
+		"warmup":30
+	},
+    {
+		"id": "defend.subject.out",
+		"actionId":"longout",
+		"label": "Gain, or loss?",
+		"startdescription": "Gain and loss are one, as though unchanged",		
+		"aspects":{
+			"fatiguing":1,
+			"killfriend":1,
+			"killmortal":1
+		},
+		"warmup":5
+    },		
+    {
+		"id": "endgame.ready",
+		"label": "The Forge Long?",
+		"startdescription": "“Well met, young one. You may call me Welland. I serve the Forge of Days, so there is no need for such wariness.” He paused, and when he spoke again, his voice carried an authority that brooked no dissent. “I trust you have already surmised the purpose of my coming. That you have come this far is heartening — but to hold fast a seat in the House is no easy matter. I have already reached an accord with Martial Pact. Your task has changed, <b>soldier</b>. If you cannot even receive my fist, then I fear we cannot permit you to dwell among the Named——”",
+		"linked": [
+			{
+				"id": "endgame.draw"
+			}
+		],
+		"playAudioTrack":"wilhelmtheme.mp3",
+		"warmup":60
+	},
+// 抽牌+吸预借→识别→行动→成功/失败→抽牌+吸预借
+    {
+		"id": "endgame.draw",
+		"label": "Welland Gathers His Strength",
+		"startdescription": "“I have seldom fought since I was wounded over two decades ago. The power you lend me shall aid my recovery. Now help me with some rehabilitative exercise.”",
+		"internaldeck": {
+			"spec": [
+				"long.tactic.edge",
+				"long.tactic.combo",
+				"long.tactic.monster",
+				"long.tactic.obstacle",
+				"long.tactic.exhausted",
+				"long.tactic.2lore",
+				"long.tactic.feint",
+			],
+			"draws":1,
+			"resetonexhaustion": true
+		},
+		"slots": [
+			{
+				"id": "pre.borrow.need1",
+				"required": {
+					"pre.borrow":1,
+				},
+				"greedy":true				
+			},
+			{
+				"id": "pre.borrow.need2",
+				"required": {
+					"pre.borrow":1,
+				},
+				"greedy":true
+			},
+			{
+				"id": "pre.borrow.need3",
+				"required": {
+					"pre.borrow":1,
+				},
+				"greedy":true
+			},			
+		],		
+		"linked": [
+			{
+				"id": "tactic.2lore"
+			},
+			{
+				"id": "tactic.exhausted"
+			},
+			{
+				"id": "tactic.monster"
+			},			
+			{
+				"id": "tactic.defend.op"
+			},			
+			{
+				"id": "tactic.obstacle.draw"
+			},			
+			{
+				"id": "endgame.win"
+			},
+		],
+		"warmup":5
+	},
+// 防御放置
+	{
+		"id": "tactic.defend.op",
+		"requirements": {
+			"pre.borrow":1,
+			"long.tactic.obstacle":-1,
+			"long.tactic.2lore":-1,
+			"long.tactic.exhausted":-1,
+			"long.tactic.monster":-1,
+		},
+		"slots": [
+			{
+				"id": "defend.need1",
+				"required":{
+					"edge":1,
+					"winter":1,
+					"heart":1,
+					"grail":1,
+					"moth":1,
+					"lantern":1,
+					"forge":1,
+					"knock":1
+				},				
+				"forbidden":{
+					"exhausted":1,
+					"wounded":1,
+					"damaged":1,
+					"foe":1,					
+				},				
+			},
+			{
+				"id": "defend.need2",
+				"required":{
+					"edge":1,
+					"winter":1,
+					"heart":1,
+					"grail":1,
+					"moth":1,
+					"lantern":1,
+					"forge":1,
+					"knock":1
+				},	
+				"forbidden":{
+					"exhausted":1,
+					"wounded":1,
+					"damaged":1,
+					"foe":1,					
+				},				
+			},
+			{
+				"id": "defend.need3",
+				"required":{
+					"edge":1,
+					"winter":1,
+					"heart":1,
+					"grail":1,
+					"moth":1,
+					"lantern":1,
+					"forge":1,
+					"knock":1
+				},	
+				"forbidden":{
+					"exhausted":1,
+					"wounded":1,
+					"damaged":1,
+					"foe":1,					
+				},				
+			},			
+		],
+        "alt": [
+			{
+				"id": "defend.tactic.skill.deflect"
+			},
+			{
+                "id": "defend.edge.op",
+            },			
+			{
+                "id": "defend.tactic.edge.failure",
+            },
+			{
+                "id": "defend.edgelantern.op",
+            },			
+			{
+                "id": "defend.edgeforge.op",
+            },			
+			{
+                "id": "defend.edgewinter.op",
+            },
+			{
+                "id": "defend.tactic.feint.failure",
+            },
+			{
+                "id": "defend.grail.op",
+            },			
+			{
+                "id": "defend.heart.op",
+            },			
+			{
+                "id": "defend.moth.op",
+            },			
+			{
+                "id": "defend.lantern.op",
+            },			
+			{
+                "id": "defend.forge.op",
+            },			
+			{
+                "id": "defend.winter.op",
+            },			
+			{
+                "id": "defend.knock.op",
+            },			
+			{
+                "id": "defend.tactic.feint.extra.failure",
+            },
+			{
+				"id":"defend.tactic.combo.success",
+			},			
+			{
+				"id":"defend.tactic.combo.failure",
+			},			
+		],
+		// 这里就不用linked了，能跑就行（暂时）
+		"warmup":15
+	},
+// 不侵守御
+	{
+		"id": "defend.tactic.skill.deflect",
+		"$priority": 1,
+		"label": "A Hard-Won Defense!",
+		"startdescription": "Even as I poured out every effort, this mortal frame proved a burden in the end. Fortune favored me — I held to the last.",
+		"requirements": {
+			"mark.long.tactic":1,
+			"skill.deflect":1,
+		},
+		"effects": {
+			"pre.borrow": -3,
+			"mark.long.tactic":-1,
+			"worm.challenge":-1
+		},
+        "alt": [
+            {
+                "id": "defend.subject.out",
+				"additional":true,
+				"expulsion": {"limit":99,"filter": {"exhausted":1,"lore":1,"knock":1,"edge":1,"winter":1,"heart":1,"grail":1,"moth":1,"lantern":1,"forge":1}}
+            }
+		],		
+		"linked":[
+			{
+				"id": "endgame.draw"
+			}
+		],
+	},
+// 50刃成功/失败防御，可以看作基本模板
+	{
+		"id": "defend.tactic.edge.failure",
+		"label": "The Hammer's Reforging!",
+		"startdescription": "“Heed, soldier! The strength you borrowed must now be repaid...”Under the influence of the tide of war, Welland clenches his fist, knuckles cracking like iron drawn from the forge. With a thunderous crack, the blow flies true — aimed squarely at my vital point——",
+		"requirements": {
+			"pre.borrow":1,
+			"long.tactic.edge":1
+		},
+		"effects": {
+			"pre.borrow": -3,
+			"mark.long.tactic":-1,
+			"glory.lustre":1
+		},
+        "alt": [
+            {
+                "id": "defend.subject.out",
+				"additional":true,
+				"expulsion": {"limit":99,"filter": {"pre.borrow":1,"glory.lustre":1,"exhausted":1,"lore":1,"knock":1,"edge":1,"winter":1,"heart":1,"grail":1,"moth":1,"lantern":1,"forge":1}}
+            }
+		],		
+		"linked":[
+			{
+				"id": "endgame.draw"
+			}
+		],
+	},
+	{
+		"id": "defend.edge.op",
+		"label": "Might Against Might!",
+		"startdescription": "I answer with pure strength — blow after blow — until he regathers his stance.",
+		"requirements": {
+			"needsedge":1,
+			"edge":"needsedge",
+			"pre.borrow":1,
+			"long.tactic.edge":1
+		},
+		"effects": {
+			"pre.borrow": -3,
+			"mark.long.tactic":-1
+		},
+        "alt": [
+            {
+                "id": "defend.subject.out",
+				"additional":true,
+				"expulsion": {"limit":99,"filter": {"exhausted":1,"lore":1,"knock":1,"edge":1,"winter":1,"heart":1,"grail":1,"moth":1,"lantern":1,"forge":1}}
+            }
+		],		
+		"linked":[
+			{
+				"id": "endgame.draw"
+			}
+		],
+	},
+// 12铸刃/冬刃/灯刃成功/失败，以及成功后50%回击
+	{
+		"id": "defend.tactic.feint.failure",
+		"$extends":["defend.tactic.edge.failure"],
+		"label": "Rally...",
+		"startdescription": "Three terrible old wounds surface upon Welland's body. Hampered by them, he stays his assault — if we were to strike while the moment lasts...\n\n[This may consume additional Pre-borrow.]",
+		"requirements": {
+			"pre.borrow":1,
+			"long.tactic.feint":1
+		},
+		"effects": {
+			"pre.borrow":3,
+			"mark.long.tactic":-1
+		},
+	},
+	{
+		"id": "defend.edgelantern.op",
+		"label": "Strategy of the Wise",
+		"startdescription": "The Colonel always strikes in the wisest manner — and so do I.",
+		"requirements": {
+			"needsedgelantern":1,
+			"edge":"needsedgelantern",
+			"lantern":"needsedgelantern",
+			"pre.borrow":1,
+			"long.tactic.feint":1
+		},		
+		"effects":{
+			"mark.long.tactic":-1
+		},	
+		"internaldeck": {
+			"spec": [
+				"random.challenge.grail",
+				"random.challenge.heart",
+				"random.challenge.moth",
+				"random.challenge.forge",
+				"random.challenge.winter",
+				"random.challenge.knock",
+			],
+			"draws":1,
+			"shuffleAfterDraw": true
+		},
+        "alt": [
+            {
+                "id": "defend.subject.out",
+				"additional":true,
+				"expulsion": {"limit":99,"filter": {"exhausted":1,"lore":1,"knock":1,"edge":1,"winter":1,"heart":1,"grail":1,"moth":1,"lantern":1,"forge":1}}
+            }
+		],		
+		"linked":[
+			{
+				"id": "feint.cancel",
+				"chance":50
+			},
+			{
+				"id": "feint.extra",
+			}			
+		],
+	},
+	{
+		"id": "defend.edgeforge.op",
+		"$extends":["defend.edgelantern.op"],
+		"label": "Strategy of the Bold Onslaught",
+		"startdescription": "The Lionsmith always attacks with utmost violence — and so do I.",
+		"requirements": {
+			"needsedgeforge":1,
+			"edge":"needsedgeforge",
+			"forge":"needsedgeforge",
+			"pre.borrow":1,
+			"long.tactic.feint":1
+		},
+	},
+	{
+		"id": "defend.edgewinter.op",
+		"$extends":["defend.edgelantern.op"],
+		"label": "Strategy of Silence",
+		"startdescription": "The Wolf always attacks with utmost finality — and so do I.",	
+		"requirements": {
+			"needsedgewinter":1,
+			"edge":"needsedgewinter",
+			"winter":"needsedgewinter",
+			"pre.borrow":1,
+			"long.tactic.feint":1
+		},
+	},
+	{
+		"id": "feint.cancel",
+		"label": "Success!",
+		"startdescription": "I have dealt Welland a wound — yet it seems he has used this chance to reshape himself more fully.",			
+		"slots": [
+			{
+				"id": "pre.borrow.need1",
+				"required": {
+					"pre.borrow":1,
+				},
+				"greedy":true				
+			},
+			{
+				"id": "pre.borrow.need2",
+				"required": {
+					"pre.borrow":1,
+				},
+				"greedy":true
+			},
+			{
+				"id": "pre.borrow.need3",
+				"required": {
+					"pre.borrow":1,
+				},
+				"greedy":true
+			},			
+		],		
+		"effects": {
+			"worm.challenge": -1,
+			"pre.borrow":-6
+		},	
+		"linked":[
+			{
+				"id": "endgame.draw"
+			}		
+		],
+		"warmup":1
+	},
+	{
+		"id": "feint.extra",
+		"label": "A disguise — the whole time!",
+		"startdescription": "The Lionsmith is not without wisdom. Now, let me show you how a forge long would use his tools——",		
+		"effects": {
+			"pre.borrow":-2,
+			"long.tactic.extra":1
+		},
+		"aspects": {
+			"tacticadditional":1,
+		},	
+		"linked":[
+			{
+				"id": "tactic.defend.op"
+			}		
+		],
+		"warmup":1
+	},
+// 纯性相攻击，复用防御措施
+	{
+		"id": "defend.tactic.feint.extra.failure",
+		"$extends":["defend.tactic.edge.failure"],
+		"requirements": {
+			"pre.borrow":1,
+			"long.tactic.extra":1
+		},
+		"effects": {
+			"pre.borrow":-3,
+			"mark.long.tactic":-1,
+			"worm.challenge":-1,
+			"glory.lustre":1
+		},
+	},
+	{
+		"id": "defend.grail.op",
+		"$extends":["defend.edge.op"],
+		"label": "Crimson Tactics",
+		"startdescription": "I offer satiety to stand against.",	
+		"requirements": {
+			"needsgrail":1,
+			"grail":"needsgrail",
+			"pre.borrow":1,
+		},		
+		"effects": {
+			"pre.borrow": -3,
+			"mark.long.tactic":-1,
+			"worm.challenge":-1,
+		},
+	},
+	{
+		"id": "defend.heart.op",
+		"$extends":["defend.grail.op"],
+		"label": "Throbbing Tactic",
+		"startdescription": "I bring vitality to stand against.",	
+		"requirements": {
+			"needsheart":1,
+			"heart":"needsheart",
+			"pre.borrow":1,
+		},
+	},
+	{
+		"id": "defend.moth.op",
+		"$extends":["defend.grail.op"],
+		"label": "Deceptive Tactics",
+		"startdescription": "I guide bewilderment to stand against.",	
+		"requirements": {
+			"needsmoth":1,
+			"moth":"needsmoth",
+			"pre.borrow":1,
+		},
+	},
+	{
+		"id": "defend.lantern.op",
+		"$extends":["defend.grail.op"],
+		"label": "Luminous Tactics",
+		"startdescription": "I beseech radiance to stand against.",	
+		"requirements": {
+			"needslantern":1,
+			"lantern":"needslantern",
+			"pre.borrow":1,
+		},
+	},
+	{
+		"id": "defend.forge.op",
+		"$extends":["defend.grail.op"],
+		"label": "Casting Tactics",
+		"startdescription": "I forge flame to stand against.",	
+		"requirements": {
+			"needsforge":1,
+			"forge":"needsforge",
+			"pre.borrow":1,
+		},
+	},
+	{
+		"id": "defend.winter.op",
+		"$extends":["defend.grail.op"],
+		"label": "Hush Tactics",
+		"startdescription": "I summon snowstorm to stand against.",	
+		"requirements": {
+			"needswinter":1,
+			"winter":"needswinter",
+			"pre.borrow":1,
+		},
+	},
+	{
+		"id": "defend.knock.op",
+		"$extends":["defend.grail.op"],
+		"label": "Unveiling Tactics",
+		"startdescription": "I fashion gateways to stand against.",	
+		"requirements": {
+			"needsknock":1,
+			"knock":"needsknock",
+			"pre.borrow":1,
+		},
+	},
+	{
+		"id": "tactic.obstacle.draw",
+		"requirements": {
+			"pre.borrow":1,
+			"long.tactic.obstacle":1,
+		},
+		"internaldeck": {
+			"spec": [
+				"random.challenge.grail",
+				"random.challenge.heart",
+				"random.challenge.moth",
+				"random.challenge.lantern",
+				"random.challenge.winter",
+				"random.challenge.knock",
+			],
+			"draws":1,
+			"shuffleAfterDraw": true
+		},		
+		"linked":[
+			{
+				"id": "tactic.obstacle.defend.op"
+			}
+		],		
+		"warmup":1	
+	},	
+	{
+		"id": "tactic.obstacle.defend.op",
+		"label": "Alchemical Armament!",
+		"startdescription": "Welland draws an unstable phial from his side and hurls it toward me. The dubious concoction shifts rapidly. I can only hold back its unfathomable power for a moment, and in that instant I glimpse its label — 'Gesamtkunstwerk'.",			
+		"slots": [
+			{
+				"id": "defend.need1",
+				"required":{
+					"edge":1,
+					"winter":1,
+					"heart":1,
+					"grail":1,
+					"moth":1,
+					"lantern":1,
+					"forge":1,
+					"knock":1
+				},				
+				"forbidden":{
+					"exhausted":1,
+					"wounded":1,
+					"damaged":1,
+					"foe":1,					
+				},				
+			},
+			{
+				"id": "defend.need2",
+				"required":{
+					"edge":1,
+					"winter":1,
+					"heart":1,
+					"grail":1,
+					"moth":1,
+					"lantern":1,
+					"forge":1,
+					"knock":1
+				},	
+				"forbidden":{
+					"exhausted":1,
+					"wounded":1,
+					"damaged":1,
+					"foe":1,					
+				},
+				"consumes":true					
+			},
+			{
+				"id": "defend.need3",
+				"required":{
+					"edge":1,
+					"winter":1,
+					"heart":1,
+					"grail":1,
+					"moth":1,
+					"lantern":1,
+					"forge":1,
+					"knock":1
+				},	
+				"forbidden":{
+					"exhausted":1,
+					"wounded":1,
+					"damaged":1,
+					"foe":1,
+				},
+				"consumes":true					
+			},			
+		],
+        "alt": [
+			{
+				"id": "defend.tactic.skill.deflect"
+			},
+			{
+                "id": "defend.grail.op",
+            },			
+			{
+                "id": "defend.heart.op",
+            },			
+			{
+                "id": "defend.moth.op",
+            },			
+			{
+                "id": "defend.lantern.op",
+            },			
+			{
+                "id": "defend.forge.op",
+            },			
+			{
+                "id": "defend.winter.op",
+            },			
+			{
+                "id": "defend.knock.op",
+            },
+		], // 这里不写成linked很奇怪就会很像先烧牌再判断阈值是否满足
+		"linked":[	
+			{
+                "id": "defend.tactic.obstacle.failure",
+            },
+		],		
+		"warmup":14
+	},
+	{
+		"id": "defend.tactic.obstacle.failure",
+		"$extends":["defend.tactic.feint.extra.failure"],
+		"requirements": {
+			"pre.borrow":1,
+			"long.tactic.obstacle":1
+		},
+	},	
+// 疲倦3个技艺
+	{
+		"id": "tactic.2lore",
+		"label": "The Lion's Roar!",
+		"startdescription": "Welland draws a deep breath, his chest burning like a lava. The roar tears from his throat; my body stiffens in the shockwave, fear flooding my mind — and even the skills I have mastered slip away from my grasp——",
+		"requirements": {
+			"pre.borrow":1,
+			"long.tactic.2lore":1
+		},
+		"effects": {
+			"pre.borrow": -3,
+			"mark.long.tactic":-1
+		},
+		"slots": [
+			{
+				"id": "lore.need1",
+				"required": {
+					"lore":1,
+				},
+				"forbidden":{
+					"exhausted":1,
+					"mark.new.skill1":1,
+					"mark.new.skill2":1
+				},
+				"greedy":true				
+			},
+			{
+				"id": "lore.need2",
+				"required": {
+					"lore":1,
+				},
+				"forbidden":{
+					"exhausted":1,
+					"mark.new.skill1":1,
+					"mark.new.skill2":1
+				},
+				"greedy":true
+			},
+			{
+				"id": "lore.need3",
+				"required": {
+					"lore":1,
+				},
+				"forbidden":{
+					"exhausted":1,
+					"mark.new.skill1":1,
+					"mark.new.skill2":1
+				},
+				"greedy":true
+			},			
+		],
+        "alt": [
+            {
+                "id": "defend.subject.out",
+				"additional":true,
+				"expulsion": {"limit":3,"filter": {"exhausted":1,"lore":1,"knock":1,"edge":1,"winter":1,"heart":1,"grail":1,"moth":1,"lantern":1,"forge":1}}
+            }
+		],		
+		"linked":[
+			{
+				"id": "endgame.draw"
+			}
+		],		
+		"warmup":15
+	},
+// 疲倦所有友军和3个武器
+	{
+		"id": "tactic.exhausted",
+		"label": "Sound of the Shattered Host!",
+		"startdescription": "The Lion-Smith is not unskilled in melody, only his expression differs. As Welland draws full breath and looses a sustained roar upon my host, and my troops are worn to combat impotence beneath the soundwave, I grasp this truth deeply.",
+		"requirements": {
+			"pre.borrow":1,
+			"long.tactic.exhausted":1
+		},
+		"effects": {
+			"pre.borrow": -3,
+			"mark.long.tactic":-1
+		},
+		"slots": [
+			{
+				"id": "weapon.need1",
+				"required": {
+					"weapon":1,
+				},
+				"forbidden":{
+					"exhausted":1
+				},
+				"greedy":true				
+			},
+			{
+				"id": "pre.borrow.need2",
+				"required": {
+					"weapon":1,
+				},
+				"forbidden":{
+					"exhausted":1
+				},
+				"greedy":true
+			},
+			{
+				"id": "pre.borrow.need3",
+				"required": {
+					"weapon":1,
+				},
+				"forbidden":{
+					"exhausted":1
+				},
+				"greedy":true
+			},			
+		],
+        "alt": [
+            {
+                "id": "defend.subject.out",
+				"additional":true,
+				"expulsion": {"limit":3,"filter": {"weapon":1,"exhausted":1,"lore":1,"knock":1,"edge":1,"winter":1,"heart":1,"grail":1,"moth":1,"lantern":1,"forge":1}}
+            }
+		],			
+		"xpans":{
+			"vioce.scare":1
+		},	
+		"linked":[
+			{
+				"id": "endgame.draw"
+			}
+		],		
+		"warmup":15
+	},
+// 抽取2个狮子匠的怪物攻击
+	{
+		"id": "tactic.monster",
+		"label": "Monster Forging!",
+		"startdescription": "Welland is crafting monsters. He requires corpses, yet such things are hardly scarce upon the battlefield.",		
+		"requirements": {
+			"pre.borrow":1,
+			"long.tactic.monster":1,
+		},
+		"effects": {
+			"pre.borrow": -3,
+			"mark.long.tactic":-1
+		},		
+		"internaldeck": {
+			"spec": [
+				"foe.labhite.airborne",
+				"foe.spathiurus",
+				"foe.spathiurus",
+				"foe.hesukhine",
+				"foe.hesukhine",
+				"foe.skaptodon",
+			],
+			"draws":2,
+			"shuffleAfterDraw": true
+		},	
+		"linked":[
+			{
+				"id": "tactic.monster.out"
+			}
+		],		
+		"warmup":14	
+	},
+	{
+		"id": "tactic.monster.out",	// 纯防止怪物不弹出，希望有用吧
+        "alt": [
+            {
+                "id": "monster.out1",
+				"additional":true,
+				"expulsion": {"limit":4,"filter": {"foe":1}}
+            },
+		],		
+		"linked":[
+			{
+				"id": "endgame.draw"
+			}
+		],		
+		"warmup":1	
+	},	
+	{
+		"id": "monster.out1",
+        "actionId": "monsterout",
+		"label": "Lurking",
+		"startdescription": "Welland’s crafted monster seeks the optimal angle to strike.",
+		"effects":{
+			"decision.enemy.attack":1
+		},
+        "alt": [            
+			{
+                "id": "monster.out2",
+				"additional":true,
+				"expulsion": {"limit":1,"filter": {"foe":1}}
+            }
+		],		
+		"linked":[
+			{
+				"id": "defend.opportunity"
+			}
+		],		
+		"warmup":10	
+	},
+	{
+		"id": "monster.out2",
+		"$extends":["monster.out1"],
+        "alt": [],			
+		"warmup":1	
+	},
+// 连续攻击3次，每次都会获得新阈值
+	{
+		"id": "defend.tactic.combo.failure",
+		"label": "Chain Onslaught!",
+		"startdescription": "“One’s own strength may turn against oneself — most of all for Edge-Long. Bear this always in mind.” Welland repeats these words, and hurls a “plain and unremarkable” fist toward me.",
+		"requirements": {
+			"pre.borrow":1,
+			"long.tactic.combo":1
+		},
+		"effects": {
+			"pre.borrow": -3,
+			"mark.long.tactic":-1,
+			"glory.lustre":1
+		},
+        "alt": [
+            {
+                "id": "defend.subject.out",
+				"additional":true,
+				"expulsion": {"limit":99,"filter": {"glory.lustre":1,"exhausted":1,"lore":1,"knock":1,"edge":1,"winter":1,"heart":1,"grail":1,"moth":1,"lantern":1,"forge":1}}
+            }
+		],		
+		"linked":[
+			{
+				"id": "endgame.draw"
+			}
+		],
+	},
+	{
+		"id": "defend.tactic.combo.success",
+		"label": "Parry?",
+		"startdescription": "o block this blow is simple enough, yet Welland’s momentum surges ever stronger. His fists quicken — when will this nightmare end?",
+		"requirements": {
+			"pre.borrow":1,
+			"long.tactic.combo":1,
+			"edge":"needsedge"
+		},
+		"effects": {
+			"pre.borrow":-1,
+		},		
+		"mutations":[
+			{
+				"filter":"long.tactic.combo",
+				"mutate":"needsedge",
+				"level":"max([edge]-[needsedge],2)",
+				"additive":true
+			}
+		],        
+		"alt": [
+            {
+                "id": "defend.subject.out",
+				"additional":true,
+				"expulsion": {"limit":99,"filter": {"exhausted":1,"lore":1,"knock":1,"edge":1,"winter":1,"heart":1,"grail":1,"moth":1,"lantern":1,"forge":1}}
+            }
+		],
+		"linked":[			
+			{
+				"id": "tactic.defend.op"
+			},
+			{
+				"id":"tactic.combo.end"
+			}
+		],
+	},
+	{
+		"id": "tactic.combo.end",
+		"label": "Reprieve",
+		"startdescription": "Welland’s motions slow. He leaps backward to safe ground and gathers his strength anew; this wave of assault has at last concluded.",
+		"requirements": {
+			"pre.borrow":-1,
+		},
+		"effects": {
+			"mark.long.tactic":-1
+		},
+        "alt": [
+            {
+                "id": "defend.subject.out",
+				"additional":true,
+				"expulsion": {"limit":99,"filter": {"exhausted":1,"lore":1,"knock":1,"edge":1,"winter":1,"heart":1,"grail":1,"moth":1,"lantern":1,"forge":1}}
+            }
+		],		
+		"linked":[
+			{
+				"id": "endgame.draw"
+			},
+		],
+		"warmup":10	
+	},
+// 没有负债后结束
+	{
+		"id": "endgame.win",
+		"label": "The Endgame Ends!",
+		"startdescription": "Welland gestures for me to halt hostilities. Deprived of sustenance from the power I lent him, his body trembles briefly with weakness, yet he stands upright and salutes me. “I suspect you have realised: my strength is not what it once was. I am the deadliest foe you shall face, and I have felled men far greater than you. The higher one climbs, the sharper the peril. Stay ever vigilant, Man-slayer.”",
+		"description":"A rare smile crosses his face. He produces a brief confirming the task is done. “Yet today merits celebration. If you have gathered all that is needed to forge your legacy, you shall gain a new rival — or ally. I cannot witness that hour. My wounds demand tending. I shall take my leave, Man-slayer.”",
+		"requirements": {
+			"pre.borrow":-1
+		},
+		"effects": {
+			"mark.long.tactic":-1,
+			"welland.op":-1
+		},
+		"xpans":{
+			"endgamewin":1
+		},
+		"playAudioTrack":"nearvictory.mp3",
+		"warmup":30	
+	},
+// 针对毁灭摧毁敌军指挥官提醒
+    {
+		"id": "use.unmake.foe",
+		"startdescription": "A shadow falls across my soul, and hatred deeper and older than my own moves through me - through my veins and into my hands, burning. I reach out for my enemy -\n[<b>Do not use against unique named foes; this will cause a save crash!</b>]",
+	},
+	]
+}

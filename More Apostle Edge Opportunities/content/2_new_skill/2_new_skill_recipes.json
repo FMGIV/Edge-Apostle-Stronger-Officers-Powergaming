@@ -1,0 +1,579 @@
+{
+"recipes": [
+    {	// Use the Long mark to unlock recipes
+		"id": "corrivality.new.skill.start",
+        "actionId": "abandon",
+		"label": "Develop the Skill of Edge",
+		"startdescription": "I have proven my strength to the Hours of Edge, and I am permitted to discover my own skill of Edge.",
+		"description": "I am not ready yet.",
+		"requirements": {
+			"strife.tracker":1
+		},
+		"extantreqs": {
+			"mark.new.skill1":-1,
+			"contemnant.story":-1
+		},		
+		"slots": [
+			{
+				"id": "new.skill.container",
+				"label": "Vessel",
+				"description": "This skill will strengthen the self, so I must provide something I have mastered.",
+				"required": {
+					"debilitation.leg.colonel": 1,
+					"proterant.fragmentedgeg":1	
+				},
+				"greedy":true
+			}
+		],
+		"alt":[
+			{
+				"id":"new.skill.obdurant"
+			},
+			{
+				"id":"new.skill.proterant"
+			}		
+		],
+		"warmup": 30,
+		"craftable": true
+	},
+    {
+		"id": "wolf.new.skill.start",
+        "actionId": "abandon",
+		"label": "Destruction, Destruction, Destruction!",
+		"startdescription": "The Wolf has lost patience with my oaths; now It will destroy me. If I manage to survive, I will gain the power to destroy my foes.\n\n[This action is extremely dangerous, proceed with caution.]",
+		"requirements": {
+			"antithesis":1
+		},
+		"extantreqs": {
+			"mark.new.skill2":-1,
+			"contemnant.story":1
+		},			
+		"slots": [
+			{
+				"id": "new.skill.container.wolf",
+				"label": "Vessel",
+				"description": "This skill will strengthen the self, so I must provide something I have mastered.",
+				"required": {
+					"skill.sustain.dormant": 1,
+					"skill.sustain.active":1
+				},
+				"greedy":true
+			}
+		],
+		"linked":[
+			{
+				"id":"new.skill.contemnant"
+			}	
+		],
+		"warmup": 30,
+		"craftable": true
+	},	
+// When the intention and content are correct, add new aspects to the corresponding content.
+    {
+		"id": "new.skill.obdurant",
+		"label": "Secret of the Tribune of Scars",
+		"startdescription": "The Colonel fights the Lionsmith with scars, yet the Lionsmith's power is not something ordinary scars can withstand. This means the Colonel may have a way to enhance scars' abilities. Recalling that He is also called the Tribune of Scars... I might choose the deepest scar to bear this heavy responsibility.",
+		"description": "The Colonel permits me to do this; I can extract scars from allies for my own use, my allies will regain their combat ability and become stronger.",
+		"requirements": {
+			"debilitation.leg.colonel":1
+		},
+		"extantreqs": {
+			"obdurant.story":1
+		},
+		"mutations":[
+			{
+				"filter":"debilitation.leg.colonel",
+				"mutate":"mark.new.skill1",
+				"level":1,
+				"additive":true
+			}
+		],
+		"warmup": 30
+	},
+    {
+		"id": "new.skill.proterant",
+		"label": "Secret of the Golden General",
+		"startdescription": "The Lionsmith creates monsters to fight the Colonel, yet the Colonel's cunning is not something ordinary monsters can overcome. This means the Lionsmith has another purpose in creating these creatures. Recalling that He is also called the God of Unceasing Strengthening... I might use strife to enhance my understanding of Edge.",
+		"description": "The Lionsmith permits me to do this; I can extract the power of reforging and destruction from each activation of the forge of strife, for myself and for friends.",
+		"requirements": {
+			"proterant.fragmentedgeg":1
+		},
+		"extantreqs": {
+			"proterant.story":1
+		},
+		"mutations":[
+			{
+				"filter":"proterant.fragmentedgeg",
+				"mutate":"mark.new.skill1",
+				"level":1,
+				"additive":true
+			}
+		],		
+		"warmup": 30
+	},	
+    {
+		"id": "new.skill.contemnant",
+		"label": "Gift of the Wolf",
+		"startdescription": "The Wolf hates all, so Its gifts are filled with pain. But if I survive, pain will no longer be my enemy.",
+		"description": "Now, begin to destroy everything.",
+		"effects": {
+			"debilitation.generic":7,
+			"trauma":7,
+			"op.wolfdivided":1
+		},
+		"mutations":[
+			{
+				"filter":"skill.sustain.dormant",
+				"mutate":"mark.new.skill2",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"skill.sustain.active",
+				"mutate":"mark.new.skill2",
+				"level":1,
+				"additive":true
+			}			
+		],		
+		"warmup": 30
+	},
+// Skill of Obdurant: restore allies, then strengthen both.
+    {
+		"id": "obdurant.skill.heal.wounded",
+        "actionId": "abandon",
+		"label": "Ingest Mortal Scars",
+		"startdescription": "I need experience, and he needs to be rid of pain; we hit it off.",
+		"requirements": {
+			"mark.new.skill1":1,
+			"wounded":1
+		},
+		"internaldeck": {
+			"spec": [
+				"strife.fragment.knock",
+				"strife.fragment.heart",
+				"strife.fragment.grail",
+				"strife.fragment.moth",
+				"strife.fragment.lantern",
+				"strife.fragment.forge",
+				"strife.fragment.winter"			
+			],
+			"draws": 1,
+			"shuffleAfterDraw": true
+		},
+		"aspects":{
+			"restorehealth":1
+		},			
+		"linked":[
+			{
+				"id":"obdurant.skill.heal"
+			}
+		],	
+		"warmup": 15,
+		"craftable": true
+	},
+    {
+		"id": "obdurant.skill.heal.damaged",
+		"$extends":["obdurant.skill.heal.wounded"],
+		"label": "Ingest Mechanical Damage",
+		"startdescription": "I need experience, and the machine needs iron replenishment; we hit it off.",
+		"requirements": {
+			"mark.new.skill1":1,
+			"damaged":1
+		},
+		"craftable": true		
+	},
+    {
+		"id": "obdurant.skill.heal",
+        "actionId": "abandon",
+		"label": "Extraction Complete",
+		"startdescription": "Tidy up a little, then continue.",
+		"alt":[
+			{
+				"id":"update.knock",
+			},
+			{
+				"id":"update.heart",
+			},	
+			{
+				"id":"update.grail",
+			},
+			{
+				"id":"update.moth",
+			},
+			{
+				"id":"update.lantern",
+			},
+			{
+				"id":"update.forge",
+			},
+			{
+				"id":"update.winter"
+			},			
+		],	
+		"warmup": 15
+	},
+// Use Strife Fragments to upgrade allies/lore, also used for Proterant.
+    {
+		"id": "update.knock",
+		"label": "Ingest Knock Power from Strife",
+		"startdescription": "The Colonel became impervious to wounds with the help of the Mother of Ants, while the Lionsmith abandoned the mundane and embarked on the path of ascension... Perhaps Edge has never been far from the Horned-Axe.",
+		"requirements": {
+			"strife.fragment.knock":1
+		},
+		"effects":{
+			"strife.fragment.knock":-1			
+		},		
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"knock",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"knock",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"edge",	
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"edge",
+				"level":1,
+				"additive":true
+			}				
+		],		
+		"warmup": 30
+	},
+    {
+		"id": "update.heart",
+		"label": "Ingest Heart Power from Strife",
+		"startdescription": "War is as unsettling as the Ring-Yew, and also inspires strange ideas; as you see, technology develops most rapidly during war.",
+		"requirements": {
+			"strife.fragment.heart":1
+		},
+		"effects":{
+			"strife.fragment.heart":-1			
+		},		
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"heart",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"heart",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"edge",	
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"edge",
+				"level":1,
+				"additive":true
+			}				
+		],		
+		"warmup": 30
+	},
+    {
+		"id": "update.grail",
+		"label": "Ingest Grail Power from Strife",
+		"startdescription": "War is an extension of politics, and politics is an extension of desire; the Red Grail is fond of politics.",
+		"requirements": {
+			"strife.fragment.grail":1
+		},
+		"effects":{
+			"strife.fragment.grail":-1			
+		},
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"grail",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"grail",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"edge",	
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"edge",
+				"level":1,
+				"additive":true
+			}				
+		],		
+		"warmup": 30
+	},	
+    {
+		"id": "update.moth",
+		"label": "Ingest Moth Power from Strife",
+		"startdescription": "War is most changeable, and in change, we transform like moths into better selves.",
+		"requirements": {
+			"strife.fragment.moth":1
+		},
+		"effects":{
+			"strife.fragment.moth":-1			
+		},
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"moth",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"moth",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"edge",	
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"edge",
+				"level":1,
+				"additive":true
+			}				
+		],		
+		"warmup": 30
+	},
+    {
+		"id": "update.lantern",
+		"label": "Ingest Lantern Power from Strife",
+		"startdescription": "The Colonel is wise and calm; the Divided Wolf is the scar of that deceased god of light—the Glory guides us!",
+		"requirements": {
+			"strife.fragment.lantern":1
+		},
+		"effects":{
+			"strife.fragment.lantern":-1			
+		},
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"lantern",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"lantern",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"edge",	
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"edge",
+				"level":1,
+				"additive":true
+			}				
+		],		
+		"warmup": 30
+	},
+    {
+		"id": "update.forge",
+		"label": "Ingest Forge Power from Strife",
+		"startdescription": "The Lionsmith and the Forge of Days strengthen themselves through constant reshaping; mastering this path may even allow one to strive for the future Steel God.",
+		"requirements": {
+			"strife.fragment.forge":1
+		},
+		"effects": {
+			"strife.fragment.forge":-1
+		},		
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"forge",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"forge",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"edge",	
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"edge",
+				"level":1,
+				"additive":true
+			}				
+		],		
+		"warmup": 30
+	},
+    {
+		"id": "update.winter",
+		"label": "Ingest Winter Power from Strife",
+		"startdescription": "War lacks not death, scars, and remembrance; the Hours associated with Winter have their hands full.",
+		"requirements": {
+			"strife.fragment.winter":1
+		},
+		"effects":{
+			"strife.fragment.winter":-1			
+		},
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"winter",	
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"winter",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"friend",
+				"mutate":"edge",	
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"mark.new.skill1",
+				"mutate":"edge",
+				"level":1,
+				"additive":true
+			}			
+		],		
+		"warmup": 30
+	},
+// Skill of Proterant: strengthen self/allies through fragments.
+    {
+		"id": "proterant.skill.friend.reinforce",
+		"$priority": 999,
+        "actionId": "abandon",
+		"label": "Strengthen a Friend",
+		"startdescription": "I bestow this power upon my followers; may they bring me more strife.",
+		"requirements": {
+			"strife.fragment":1,
+			"friend":1,
+			"wounded":-1,
+			"damaged":-1
+		},
+		"extantreqs": {
+			"proterant.story":1
+		},			
+		"alt":[
+			{
+				"id":"update.knock",
+			},
+			{
+				"id":"update.heart",
+			},	
+			{
+				"id":"update.grail",
+			},
+			{
+				"id":"update.moth",
+			},
+			{
+				"id":"update.lantern",
+			},
+			{
+				"id":"update.forge",
+			},
+			{
+				"id":"update.winter"
+			},			
+		],
+		"warmup": 30,
+		"craftable": true
+	},
+    {
+		"id": "proterant.skill.myself.reinforce",
+		"$priority": 999,
+		"$extends":["proterant.skill.friend.reinforce"],
+		"label": "Strengthen Myself",
+		"startdescription": "I use this power to enhance my understanding of Edge; I will grow stronger with each battle.",
+		"requirements": {
+			"strife.fragment":1,
+			"proterant.fragmentedgeg":1
+		}	
+	},	
+// Obtain Strife Fragments in Proterant apostle.
+    {
+		"id": "produce.strife",
+		"linked$append": [
+			{
+				"id": "strife.fragment.get",
+			}
+		]
+    },
+    {
+		"id": "strife.fragment.get",
+		"extantreqs": {
+			"proterant.story":1,
+			"mark.new.skill1":1
+		},
+		"internaldeck": {
+			"spec": [
+				"strife.fragment.knock",
+				"strife.fragment.heart",
+				"strife.fragment.grail",
+				"strife.fragment.moth",
+				"strife.fragment.lantern",
+				"strife.fragment.forge",
+				"strife.fragment.winter"			
+			],
+			"draws": 1,
+			"shuffleAfterDraw":true
+		},
+		"warmup": 10	
+    },
+// Skill of Contemnant: no longer die from trauma.
+    {
+		"id": "pre.trauma",
+		"extantreqs$add": {
+			"mark.new.skill2":-1
+		}
+    },
+    {
+		"id": "shellshocktrigger.contemnant",
+		"extantreqs$add": {
+			"mark.new.skill2":-1
+		}
+    },	
+	]
+}

@@ -1,0 +1,952 @@
+{
+    "recipes": [
+		{	// 给出一个slots,允许放东西
+            "id": "time.first.obdurant",
+            "label": "Meditation before departure",
+            "actionid": "time.exile",
+			"startdescription": "Thought draws desire, actions cast thought. Am I fated to attract certain edge?\n\n[Lay forth your memento or weapon to decide which immortal shall set eyes upon you, or…close your eyes and submit to fate.]",     
+			"slots": [
+                {
+                    "id": "choice.obdurant",
+                    "label": "My choice",
+					"required": {
+                        "memento": 1,
+                        "weapon": 1,
+						"contemplation":1
+                    },
+                    "description": "Forged by the past, forging the future."
+                }
+            ],
+			"internaldeck": {},
+            "alt": [
+				{
+                    "id": "mystique.all"
+                },
+				{
+                    "id": "mystique.wilhelm"
+                },
+                {
+                    "id": "mystique.sergei"			
+                },
+				{
+					"id":"mystique.all.obdurant"			
+				}
+			],
+			"linked":[
+                {
+                    "id": "long.random.obdurant"
+                }				
+            ],
+            "warmup": 30
+        },
+        {
+            "id": "time.first.proterant",
+			"$extends":["time.first.obdurant"],
+			"extantreqs": {
+				"proterant.story": 1
+			},
+            "alt": [
+				{
+                    "id": "mystique.all"
+                },			
+				{
+                    "id": "mystique.camilla"
+                },
+                {
+                    "id": "mystique.sergei"
+                },
+				{
+					"id":"mystique.all.proterant"
+				}
+			],
+			"linked":[
+                {
+                    "id": "long.random.proterant"
+                }				
+            ],
+        },
+        {
+            "id": "time.first.contemnant",
+			"$extends":["time.first.obdurant"],
+			"startdescription": "The enemy of my enemy is my friend. Could the individual mentioned by the exile be of assistance to me?\n\n[Lay forth your memento or weapon to decide which immortal shall set eyes upon you, or…close your eyes and submit to fate.]",
+			"extantreqs": {
+				"contemnant.story": 1
+			},
+            "alt": [
+				{
+                    "id": "mystique.all"
+                },
+				{
+                    "id": "mystique.friend.cross"
+                },
+                {
+                    "id": "mystique.friend.sergei"
+                },
+				{
+					"id":"mystique.all.contemnant"
+				}
+			],
+			"linked":[
+                {
+                    "id": "long.random.contemnant"
+                }				
+            ],
+        },
+		// 放入不同内容后文本变化
+        {
+            "id": "mystique.wilhelm",
+            "label": "The exile once spoke of...",
+			"startdescription": "“He marches to the front with unbridled laughter; all who block his path fall like ripe grain. He names himself the Warmaker.”",
+            "requirements": {
+                "memento": 1
+            },
+            "alt": [
+                {
+                    "id": "subject.out",
+					"additional":true,
+					"expulsion": {"limit": 1,"filter": {"memento":1,"weapon":1,"contemplation":1}}
+                }
+            ],
+            "linked": [
+                {
+                    "id": "coming.wilhelm"
+                }
+            ]
+        },
+		{
+            "id": "mystique.camilla",
+			"$extends":["mystique.wilhelm"],
+			"startdescription": "“She leads her troops with ruthless command to conquer the strong with the weak; living and dead alike are mere pawns to her. She is hailed as the Continental.”",
+            "linked": [
+                {
+                    "id": "coming.camilla"
+                }
+            ]
+        },
+        {
+            "id": "mystique.sergei",
+			"$extends":["mystique.wilhelm"],
+			"startdescription": "“It wages endless slaughter all alone; no soul knows where it came from nor where it roams. Survivors dub it the Iron-Eater.”",
+            "requirements": {
+                "weapon": 1
+            },
+			"linked": [
+                {
+					"id":"coming.sergei"
+				}
+			]
+        },
+        {
+            "id": "mystique.friend.cross",
+			"$extends":["mystique.wilhelm"],
+            "label": "I have heard the exile mention…",
+			"startdescription": "“The Shell-kind strides across history, appearing and vanishing unseen. By the will of the Horned-Axe, she hunts the Blood of the Earth; We name her Gyrvaengr.”",
+            "linked": [
+                {
+                    "id": "coming.friend.cross"
+                }
+            ]
+        },
+        {
+            "id": "mystique.friend.sergei",
+			"$extends":["mystique.friend.cross"],
+			"startdescription": "“The Old Wolf hunts mighty foes, slaying without restraint. Scorned by the Wolf Divided, it lingers on in frail survival; men once called it the Iron-Eater.”",
+            "requirements": {
+                "weapon": 1
+            },
+            "linked": [
+                {
+                    "id": "coming.friend.sergei"
+                }
+            ]
+        },	
+		        {
+            "id": "mystique.all.obdurant",
+			"$extends":["mystique.friend.cross"],
+			"startdescription": "“Two formidable Edge Longs are rampaging across the battlefield, known as the Warmaker and the Iron-Eater.”",
+            "requirements": {
+                "contemplation": 1
+            },
+            "linked": [
+                {
+                    "id": "coming.all.obdurant"
+                }
+            ]
+        },
+        {
+            "id": "mystique.all.proterant",
+			"$extends":["mystique.all.obdurant"],
+			"startdescription": "“Two formidable Edge Longs are rampaging across the battlefield, known as the Continental and the Iron-Eater.”",
+            "linked": [
+                {
+                    "id": "coming.all.proterant"
+                }
+            ]
+        },
+        {
+            "id": "mystique.all.contemnant",
+			"$extends":["mystique.all.obdurant"],
+			"startdescription": "“Two formidable Edge Longs are rampaging across the battlefield, known as the Gyrvaengr and the Iron-Eater.”",
+            "linked": [
+                {
+                    "id": "coming.all.contemnant"
+                }
+            ]
+        },
+        {
+            "id": "mystique.all",
+			"$extends":["mystique.all.obdurant"],
+			"startdescription": "“I can sense something amiss with history. Perhaps we will receive special visitors.”",
+			"requirements": {
+                "betrayer.used.map": 1
+            },
+            "linked": [
+                {
+                    "id": "coming.all"
+                }
+            ]
+        },
+// 弹出物品&随机抽取
+        {
+            "id": "subject.out",
+			"actionId":"spit.edge.op",
+            "label": "Thoughts sink",
+			"startdescription": "Easy to know, hard to act; much thought profits nothing.",
+			"warmup":10
+        },
+		{
+			"id": "long.random.obdurant",
+			"label": "Whatever",
+			"startdescription": "Fate shall guide our paths to cross.",
+			"extantreqs": {
+				"obdurant.story": 1
+			},
+			"internaldeck": {
+				"spec": [
+					"draw.wilhelm",
+					"draw.sergei"
+				],
+				"draws": 1,
+				"resetonexhaustion": true
+			},
+			"linked": [
+				{
+					"id": "time.draw"
+				}
+			],
+			"warmup": 30
+		},
+		{
+			"id": "long.random.proterant",
+			"$extends":["long.random.obdurant"],
+			"extantreqs": {
+				"proterant.story": 1
+			},
+			"internaldeck": {
+				"spec": [
+					"draw.camilla",
+					"draw.sergei"
+				],
+				"draws": 1,
+				"resetonexhaustion": true
+			},
+		},
+		{
+			"id": "long.random.contemnant",
+			"$extends":["long.random.obdurant"],
+			"extantreqs": {
+				"contemnant.story": 1
+			},
+			"internaldeck": {
+				"spec": [
+					"runmarker.cross",
+					"runmarker.sergei"
+				],
+				"draws": 1,
+				"resetonexhaustion": true
+			},
+		},
+// 抽取/获得卡牌
+        {
+            "id": "coming.wilhelm",
+            "label": "Press forward",
+			"startdescription": "Rebellion’s aura rages, rough roads await.",
+			"effects": {
+                "draw.wilhelm": 1		
+            },			
+            "linked": [
+                {
+                    "id": "time.draw"
+                }
+            ],
+			"warmup":30
+        },
+		{
+            "id": "coming.camilla",
+			"$extends":["coming.wilhelm"],
+			"startdescription": "Vigilance’s aura rages, rough roads await.",
+			"effects": {
+                "draw.camilla": 1		
+            },
+        },
+		{
+            "id": "coming.sergei",
+			"$extends":["coming.wilhelm"],
+			"startdescription":"Tyranny’s aura rages, rough roads await.",
+			"effects": {
+                "draw.sergei": 1
+            },		
+        },
+        {
+            "id": "coming.friend.cross",
+			"$extends":["coming.wilhelm"],
+			"startdescription": "The exile and his foe bear the Blood of the Earth. This shall rouse her interest. I must seek her out.",
+			"effects": {
+                "runmarker.cross": 1
+            },
+        },
+        {
+            "id": "coming.friend.sergei",
+			"$extends":["coming.wilhelm"],
+			"startdescription": "The exile and Dufur are foes without peer. This shall stir his interest. I must seek him out.",
+			"effects": {
+                "runmarker.sergei": 1
+            },			
+        },
+// 全部获取
+        {
+            "id": "coming.all.obdurant",
+			"$extends":["coming.wilhelm"],
+            "label": "Fate is fickle",
+			"startdescription": "They may arrive in my region at the same time, <b>I am praying</b>",
+			"effects": {
+				"draw.wilhelm": 1,
+                "draw.sergei": 1
+            },			
+        },
+        {
+            "id": "coming.all.proterant",
+			"$extends":["coming.all.obdurant"],
+			"effects": {
+				"draw.camilla": 1,
+                "draw.sergei": 1
+            },			
+        },		
+        {
+            "id": "coming.all.contemnant",
+			"$extends":["coming.all.obdurant"],
+            "label": "Unite all I can",
+			"startdescription": "I need the power of my future enemies to confront this present calamity — <b>regardless of their origins</b>.",
+			"effects": {
+				"runmarker.cross": 1,
+                "runmarker.sergei": 1
+            },			
+        },		
+        {
+            "id": "coming.all",
+			"$extends":["coming.all.obdurant"],
+            "label": "Despair",
+			"startdescription": "“As I grasp this map, I often <b>dream</b> of my other selves across histories. This gives me premonition that the Edge-Long will, in <b>all manner of forms</b>, partake in every slaughterous feast upon which the Hours cast their gaze — <b>within every history</b>.”",
+			"effects": {
+				"draw.wilhelm": 1,
+				"draw.camilla": 1,
+                "draw.sergei":1,
+				"enf.op":1,
+                "runmarker.cross":1
+            },			
+        },
+// 改写长生者的到来逻辑
+        {
+            "id": "long.arrival.wilhelm.router",
+			"extantreqs$add":{
+				"mark.musvashir":-1,
+				"blocker.wilhelmandcamilla":-1,
+				"friend.camilla":-1
+			}				
+        },
+        {
+            "id": "long.arrival.camilla.router",
+			"extantreqs$add":{
+				"mark.musvashir":-1,
+				"blocker.wilhelmandcamilla":-1,
+				"friend.wilhelm":-1
+			}				
+        },
+        {
+            "id": "long.arrival.sergei.router",
+			"extantreqs$add":{
+				"mark.surrender":-1,
+			}				
+        },
+// 防止其余长生者在场时放致死洞见出食铁者的线
+		{
+			"id": "sergei.usedinsight",
+			"requirements$add": {
+				"sergei": 1
+			},
+		},
+// 食铁者在场时其余长生者攻击也是致残，改一下
+		{
+			"id": "edgelong.turnwounds",
+			"extantreqs$remove":["foe.sergei"],
+			"requirements$add":{
+				"foe.sergei":1
+			},
+		},
+// 长生者信物只能触发一个，改一下条件
+		{
+			"id": "hint.summon.friend.immortal.alreadyhere",
+			"extantreqs$remove":["friend.immortal"],
+			"extantreqs$add": {
+				"friend.immortal.sergei":1
+			}
+		},
+		{
+			"id": "hint.summon.friend.immortal.cross.alreadyhere",
+			"actionid": "abandon",
+			"label": "Summon the assistance of a mighty ally?",
+			"startdescription": "Why? They're already here.",
+			"requirements": {
+				"uses.remaining": 1
+			},
+			"extantreqs": {
+				"friend.immortal.cross":1
+			},
+			"craftable": false,
+			"hintonly": true
+		},
+		{
+			"id": "summon.friend.immortal.sergei",
+			"extantreqs$remove":["friend.immortal","friend.immortal.blocker"],
+			"extantreqs$add": {
+				"friend.immortal.sergei": -1,
+				"weapon.sergei":-1,
+				"weapon.sergei.exhausted":-1
+			}
+		},
+		{
+			"id": "summon.friend.immortal.cross",
+			"extantreqs$remove":["friend.immortal","friend.immortal.blocker"],
+			"extantreqs$add": {
+				"friend.immortal.cross": -1,
+				"weapon.cross":-1,
+				"weapon.cross.exhausted":-1
+			}
+		},
+// 当放入背叛者旧地图时，启用新的配方来调出
+// 狼e和杜弗尔采用新方式弹出
+    {
+		"id": "long.arrival.exile.op",
+		"$extends":["long.arrival.exile"],
+		"actionid": "long.enf",
+		"requirements": {
+			"enf.op":1
+		},
+		"extantreqs": {
+			"strife.tracker": 7,
+			"lake.here": -1,
+			"long.blocker": -1,
+			"exile":-1,
+			"memento.exile":-1
+		},		
+		"effects": {
+			"exile": 1,
+			"draw.exile":1
+		},
+		"aspects":{
+			"exile":1
+		}
+    },
+    {
+		"id": "long.arrival.duffoure.op",
+		"$extends":["long.arrival.duffoure"],
+		"actionid": "long.enf",
+		"requirements": {
+			"enf.op":1
+		},
+		"extantreqs": {
+			"strife.tracker": 7,
+			"lake.here": -1,
+			"long.blocker": -1,
+			"duffoure":-1,
+			"memento.exile":-1
+		},		
+		"effects": {
+			"duffoure": 1,
+			"draw.duffoure":1
+		},
+		"aspects":{
+			"duffoure":1
+		}
+    },	
+    {
+		"id": "time.cycle",
+		"alt$append": [
+			{
+				"id": "long.arrival.exile.op",
+				"additional": true,
+				"chance": 40
+			},
+			{
+				"id": "long.arrival.duffoure.op",
+				"additional": true,
+				"chance": 40
+			},			
+		]
+    },
+    {
+		"id": "long.arrival.contemnant.router",
+		"extantreqs$add": {
+			"enf.op":-1,
+			"memento.exile":-1
+		},
+    },
+// 开启双长生战时，需要是杜弗尔或狼e才行
+    {
+		"id": "contemnant.usechallenge",
+		"requirements$add": {
+			"mark.eof":1,
+		}
+	},
+// 写新的判断条件，让杜弗尔或狼e在场时能自动切为决战
+    {
+		"id": "summonfoe.musicstart.op",
+		"$extends":["summonfoe.musicstart"],
+		"actionid":{},
+		"requirements":{
+			"duffoure":1
+		},
+		"extantreqs": {
+			"longwound.exile": 1
+		},
+		"effects$remove":["duffoure"],	
+		"linked": [
+			{
+				"id": "summonfoe"
+			}
+		],
+    },
+    {
+		"id": "summonfoe",
+		"actionid":{},
+    },
+    {
+		"id": "summonexile.musicstart.op",
+		"$extends":["summonexile.musicstart"],
+		"actionid":{},
+		"requirements":{
+			"exile":1
+		},
+		"extantreqs": {
+			"longwound.foe": 1
+		},
+		"effects$remove":["exile"],	
+		"linked": [
+			{
+				"id": "summonexile"
+			}
+		],
+    },
+    {
+		"id": "summonexile",
+		"actionid":{},
+    },
+    {
+		"id": "edgelong.cycle",
+		"linked$prepend": [
+			{
+				"id": "summonfoe.musicstart.op",
+			},
+			{
+				"id": "summonexile.musicstart.op",
+			},
+		]			
+    },
+// 坚毅/破军的狮鼠之斗意图仍只能按原先的来
+    {
+		"id": "long.arrival.camilla.first",
+		"extantreqs$add": {
+			"proterant.story":1
+		},
+    },
+    {
+		"id": "long.arrival.wilhelm.first",
+		"extantreqs$add": {
+			"obdurant.story":1
+		},
+    },
+// 蔑世由于要采取抽卡机制，因此	
+// 当友善大陆之敌/战争制造者在场时，消除二者的攻击
+    {
+		"id": "ob.success",
+		"linked$append": [
+			{
+				"id": "ob.success.long"
+			},
+		]
+    },
+    {
+		"id": "ob.success.long",
+		"label":"Truce",
+		"startdescription":"This Edge Long has stayed its slaughter for a time. I have at last a chance to speak with its, <b>perhaps</b>",
+		"description":"I ought to decide what to say quickly",
+		"extantreqs": {
+			"enf.op":1
+		},
+		"requirements":{
+			"mark.woc":1
+		},
+		"deleteverb":{
+			"long.camilla":1,
+			"long.wilhelm":1
+		},
+		"warmup":10
+    },
+// 当击败食铁者时，给号角
+    {
+		"id": "get.sergei.horn.op",
+		"label":"Final Charge",
+		"startdescription":"“The wolf understands winter, and so we both know death will not claim me today.” His eyes rest on me, yet as though beholding someone else. “Your burdens are many, <b>little wolf</b>. Let me stand with you one final time—When you stand ready to battle that pair, I will make contact on your behalf.”",
+		"description":"The Iron-Eater’s touch brings agony — and then the agony fades. He sinks back against the tree, still and motionless once more. “I clung to life for as long as I could. But I died long ago, on the day I slew that boy. My dear boy…” The Long One’s countenance darkens. “May the wolf claim you for its own. May you, and him, and all the rest live long enough to witness the end of things. May that end wound you.” The Iron-Eater says no more. His eyes grow vacant. The breath in his chest grows shallow. As I turn to leave, I think I hear him weeping.",
+		"extantreqs$add": {
+			"contemnant.story":1,
+			"enf.op":1
+		},
+		"effects":{
+			"sergei.horn":1
+		},
+		"warmup":30
+    },
+    {
+		"id": "communicate.defeated.sergei",
+		"linked$append": [
+			{
+				"id": "get.sergei.horn.op"
+			}
+		]
+    },
+// 蔑世和食铁者聊意图，开启狮鼠之斗转轮
+    {
+		"id": "communicate.memento",
+		"$priority": 999,
+		"actionid":"communicate",
+		"label":"I'm Ready",
+		"startdescription":"“The Wolf is at war with all things, so your choice is rightly made. The soilders of the Blind One and of the Dwarf General set great store by their rites — wherefore I counsel you to go alone to the meeting and challenge,” the Iron-Eater held my gaze for a long while in silence, then broke into a sudden grin. “But we are <b>wolves</b> — that should turn two against two.”",
+		"description":"He departed.",
+		"extantreqs":{
+			"enf.op":1
+		},		
+		"requirements":{
+			"friend.sergei":1,
+			"contemnant.story":1
+		},
+		"effects":{
+			"friend.sergei":-1
+		},
+		"alt$append": [
+			{
+				"id": "sergei.contact",
+				"additional": true
+			},
+		],
+		"craftable":true,
+		"maxexecutions":1,
+		"warmup":30
+    },
+    {
+		"id": "sergei.contact",
+		"actionid": "sendingletter",
+		"label": "My Intent Is Being Conveyed",
+		"startdescription": "The tidings that I would challenge the Warmaker and the Continent are being borne by the Iron-Eater's hand — alas, I am too weak; were I not, I should kill them all.",
+		"alt": [
+			{
+				"id": "produce.letterfromsergei",
+				"additional": true
+			}
+		],
+		"linked": [
+			{
+				"id": "duel.countdown.wac.op"
+			}
+		],
+		"warmup":300
+    },
+    {
+		"id": "produce.letterfromsergei",
+		"$extends":["produce.letterfromcamilla"],
+		"startdescription": "When it is stillest night, a wolf finds me alone on the camp perimeter. It offers me a crisp, pale envelope in one of its taloned hands -",
+		"effects": {
+			"letter.fromsergei":1
+		},
+	},		
+    {
+		"id": "duel.countdown.wac.op",
+		"$extends":["duel.countdown"],
+		"linked":[
+			{
+				"id": "duel.countdown.wac.success.op"
+			},		
+			{
+				"id": "duel.countdown.punishment"
+			}
+		]
+    },
+    {
+		"id": "duel.countdown.wac.success.op",
+		"$extends":["duel.countdown.success.stopverbs"],
+		"description": "From the west, an approaching pair of silhouettes becomes visible in the distance. From the north, Iron-Eater also approaches.",
+		"extantreqs": {
+			"friend": -1,
+			"wasteland":1
+		},
+		"effects":{
+			"duel.wilhelm":1,
+			"duel.camilla.proterant":1,
+			"friend.sergei":1
+		},
+		"linked":[]
+    },
+    {
+		"id": "communicate.duel.sergei",
+		"$priority": 999,
+		"actionid": "communicate",
+		"label": "Mouse and Lion",
+		"startdescription":"The Warmaker and the Continent stand across from me; the Iron-Eater stands at my side. “As wolves encircle their prey,” the Iron-Eater began hoarsely, “and as the hunter hunts the wolves — beneath the gaze of the Hour of Strife, in the name of the Wolf, I shall aid the one who comes after in battle, until the obstructer bleeds. The side first wounded shall meet its fall. Let both duelists make ready. On guard——”",
+		"description": "'Begin!'",
+		"extantreqs":{
+			"enf.op":1,
+			"duel.wilhelm":1,
+			"duel.camilla.proterant":1
+		},		
+		"requirements":{
+			"friend.sergei":1,
+		},
+		"alt": [
+			{
+				"id": "duelling.pre",
+				"additional": true
+			},
+			{
+				"id": "duelling.pre.proterant",
+				"additional": true
+			}			
+		],
+		"craftable":true,
+		"maxexecutions":1,
+		"warmup":5
+    },
+// 重构造成伤害或受伤的代码，避免重复
+    {
+		"id": "operate.strike.edgelong.success.complete",
+		"extantreqs$add":{
+			"contemnant.story":-1
+		}
+	},
+    {
+		"id": "operate.strike.edgelong.success.complete.proterant",
+		"extantreqs$add":{
+			"contemnant.story":-1
+		}
+	},
+    {
+		"id": "operate.strike.edgelong.success.complete.op",
+		"$extends":["operate.strike.edgelong.success.complete"],
+		"startdescription": "A gush of crimson blood burst forth — from which of them? I saw only a form reeling backward.",
+		"extantreqs":{
+			"contemnant.story":1
+		},		
+		"haltverb": {
+			"long.wilhelm": 99,
+			"long.camilla":99,
+			"scandal": 99,
+			"spit.moth": 99
+		},
+		"linked": [
+			{
+				"id": "duelwon.mutatewound.op"
+			}
+		],
+    },
+    {
+		"id": "duelwon.mutatewound.op",
+		"label": "The Blood of an Immortal Opponent",
+		"startdescription":"We gave battle with all our strength. At moments, the Warmaker and the Continent would seize the chance to thwart each other, and so too the Iron-Eater and I. For a single fleeting instant I wearied of this wild dance — and in that very instant, I beheld the opening——",
+		"description":"That moment was as lightning — brief and blinding. Steel clashed once more, and then came the rending of flesh. Slowly, all drew a deep breath. But when we met one another's gaze, my weapon ran red, and theirs did not. The Iron-Eater touched his side — there was no blood, and so it was proven that I had won. The Continent and the Warmaker wore dark countenances; they bestowed their mark upon me in haste, then fell once more to their own strife, receding from us with every pace.",
+		"slots": [
+			{
+				"id": "needslong1",
+				"label": "The Continent",
+				"required": {
+					"duel.camilla.proterant": 1
+				},
+				"greedy": true
+			},
+			{
+				"id": "needslong2",
+				"label": "The Warmaker",
+				"required": {
+					"duel.wilhelm": 1
+				},
+				"greedy": true
+			},			
+		],
+		"effects":{
+			"duel.wilhelm":-1,
+			"duel.camilla.proterant":-1,
+			"mark.musvashir":1
+		},
+		"warmup": 30
+    },	
+    {
+		"id": "operate.strike.edgelong.success",
+		"linked$append": [
+			{
+				"id": "operate.strike.edgelong.success.complete.op"
+			}
+		]
+    },	
+    {
+		"id": "operate.strike.edgelong.success.proterant",
+		"linked$append": [
+			{
+				"id": "operate.strike.edgelong.success.complete.op"
+			}
+		]
+    },
+    {
+		"id": "duelling.wounded",
+		"haltverb$add": {
+			"long.camilla":99
+		},
+		"purge$add": {
+			"duel.camilla.proterant":1,
+			"friend.sergei": 1
+		}
+    },
+    {
+		"id": "duelling.wounded.proterant",
+		"haltverb$add": {
+			"long.wilhelm":99
+		},
+		"purge$add": {
+			"duel.wilhelm":1,
+			"friend.sergei": 1
+		}
+    },
+// 给所有需要删长生者的位置补父子
+    {
+		"id": "travelling.cycle.haltverbs",
+		"haltverb$add":{
+			"long.enf":99
+		}
+	},
+    {
+		"id": "travelling.cycle.purge",
+		"deleteverb$add":{
+			"long.enf":99
+		}
+	},	
+    {
+		"id": "travelling.cycle.complete.haltverbs",
+		"haltverb$add":{
+			"long.enf":99
+		}
+	},
+    {
+		"id": "travelling.cycle.complete.purge",
+		"deleteverb$add":{
+			"long.enf":99
+		}
+	},
+    {
+		"id": "travel.sobibor.haltverbs",
+		"haltverb$add":{
+			"long.enf":99
+		}
+	},
+	{
+		"id": "travel.sobibor.purge",
+		"deleteverb$add":{
+			"long.enf":99
+		}
+	},
+    {
+		"id": "kill.exileandfoe",
+		"extantreqs":{
+			"enf.op":-1
+		}	
+	},
+    {
+		"id": "kill.exileandfoe.op",
+		"$extends":["kill.exileandfoe"],
+		"extantreqs":{
+			"enf.op":1
+		},		
+		"haltverb$remove":["long.camilla"],
+		"haltverb$add":{
+			"long.enf":99
+		}		
+	},
+// 蔑世使徒打赢食铁者后筹划离开
+    {
+		"id": "newwarzone.wasteland.ironeater.sectora.contemnant",
+		"actionid": "communicate",
+		"label": "Chart a course back to the front?",
+		"startdescription": "Time to get away from all this lonely country.",
+		"description": "Here's somewhere.",
+		"extantreqs": {
+			"contemnant.story": 1
+		},
+		"requirements": {
+			"wasteland.ironeater.here": 1,
+			"sector.a": 1
+		},
+		"deckeffects": {
+			"warzones.sector.a.germany": 1
+		},
+		"linked": [
+			{
+				"id": "newwarzone.distantdraw.a.contemnant"
+			}
+		],
+		"craftable": true,
+		"warmup": 30
+    },
+    {
+		"id": "newwarzone.wasteland.ironeater.sectorb.contemnant",
+		"actionid": "communicate",
+		"label": "Chart a course back to the front?",
+		"startdescription": "Time to get away from all this lonely country.",
+		"description": "Here's somewhere.",
+		"extantreqs": {
+			"contemnant.story": 1
+		},
+		"requirements": {
+			"wasteland.ironeater.here": 1,
+			"sector.b": 1
+		},
+		"deckeffects": {
+			"warzones.sector.b.germany": 1
+		},
+		"linked": [
+			{
+				"id": "newwarzone.distantdraw.b.contemnant"
+			}
+		],
+		"craftable": true,
+		"warmup": 30
+    },
+    {
+		"id": "newwarzone.wasteland.ironeater.sectora",
+		"extantreqs$add": {
+			"obdurant.story": 1
+		},
+	},
+    {
+		"id": "newwarzone.wasteland.ironeater.sectorb",
+		"extantreqs$add": {
+			"obdurant.story": 1
+		},
+	}	
+    ]
+}
