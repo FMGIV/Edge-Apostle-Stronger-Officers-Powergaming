@@ -1,0 +1,122 @@
+{
+"recipes": [
+    {
+	"id": "abandon.produce.aatanks",
+	"actionid": "abandon",
+	"label": "尝试制造一个可对空的笨重的机械化单位",
+	"startdescription": "敌军很快就会攻占这里，并将军队伸向天空。我们需要一个能转移的对空单位，而我很确信这些防空炮已经没人要了。\n\n[这将消耗投入的全部人力和资源]",
+	"description": "完工。",
+	"requirements": {
+	    "loc.antiairgun": 1,
+	    "friend.tanks": 1,
+	    "friend.engineers": 1,
+	    "provisions": 2
+	},
+	"effects": {
+		"loc.antiairgun": -1,
+	    "friend.tanks": -1,
+	    "friend.engineers": -1,
+		"friend.aatanks": 1
+	},
+	"warmup": 120,
+	"craftable": true
+    },
+    {
+	"id": "abandon.produce.tankhunter",
+	"actionid": "abandon",
+	"label": "尝试制造一个可穿甲的笨重的机械化单位",
+	"startdescription": "敌军的装甲部队正势不可挡地开向祖国的腹地，我们需要相当的，实用的，对策性的反坦克武器。\n\n[这将消耗投入的全部人力和资源]",
+	"description": "完工。",
+	"requirements": {
+	    "supplies.apmunitions": 1,
+	    "friend.tanks": 1,
+	    "friend.engineers": 1,
+	    "provisions": 2
+	},
+	"effects": {
+		"supplies.apmunitions": -1,
+	    "friend.tanks": -1,
+	    "friend.engineers": -1,
+		"friend.tankhunter_1": 1
+	},
+	"warmup": 90,
+	"craftable": true
+    },
+    {
+	"id": "abandon.ap.tankhunter",
+	"actionid": "abandon",
+	"label": "为反坦克炮装弹",
+	"startdescription": "提升火力。",
+	"description": "完工。",
+	"requirements": {
+	    "supplies.apmunitions": 1,
+	    "friendtankhunter": 1
+	},
+	"effects": {
+		"supplies.apmunitions": -1
+	},
+	"aspects": {
+	    "upap": 1
+	},
+	"linked": [
+		{
+			"id": "abandon.ap.tankhunter"
+		}
+	],
+	"warmup": 5,
+	"craftable": true
+    },
+
+    {
+	"id": "abandon.produce.aatanks.hint",
+	"actionid": "abandon",
+	"label": "尝试制造一个可对空的笨重的机械化单位？",
+	"startdescription": "敌军很快就会攻占这里，并将军队伸向天空。我们需要一个能转移的对空单位，而我很确信这些防空炮已经没人要了。\n\n[这将消耗投入的全部人力和资源]",
+	"description": "完工。",
+	"requirements": {
+	    "loc.antiairgun": 1
+	},
+	"hintonly": true
+    },
+    {
+	"id": "abandon.produce.tankhunter.hint",
+	"actionid": "abandon",
+	"label": "尝试制造一个可穿甲的笨重的机械化单位？",
+	"startdescription": "敌军的装甲部队正势不可挡地开向祖国的腹地，我们需要相当的，实用的，对策性的反坦克武器。\n\n[这将消耗投入的全部人力和资源]",
+	"description": "完工。",
+	"requirements": {
+	    "supplies.apmunitions": 1,
+		"friendtankhunter": -1
+	},
+	"hintonly": true
+    },
+    {
+	"id": "abandon.ally",
+	"requirements$add": {
+	    "loc.antiairgun": -1,
+	    "supplies.apmunitions": -1
+	}
+    },
+    {
+      "id": "abandon.attacker",
+      "actionid": "abandon",
+      "label": "替换为强击机联队",
+      "startdescription": "转而侧重于近地支援任务。",
+      "description": "完成。",
+    },
+    {
+      "id": "operate.attacker.foe",
+      "actionid": "communicate",
+      "label": "对敌军发动空中突袭",
+      "startdescription": "对敌军发起空中突袭来削弱他们。",
+      "description": "完成。",
+    },
+    {
+      "id": "operate.attacker.ally",
+      "actionid": "communicate",
+      "label": "向友军提供空中支援",
+      "startdescription": "向友军提供空中支援来准备突袭。",
+      "description": "完成。",
+    },
+]
+}

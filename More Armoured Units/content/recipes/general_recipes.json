@@ -1,0 +1,201 @@
+{
+  "recipes": [
+    {
+      "id": "abandon.produce.aatanks",
+      "actionid": "abandon",
+      "label": "Attempt to produce a bulky mechanized unit capable of anti-air",
+      "startdescription": "The enemy will soon take this place and extend their forces to the skies. We need a mobile anti-air unit, and I'm quite sure these anti-air guns are no longer wanted.\n\n[This will consume all manpower and resources invested]",
+      "description": "Completed.",
+      "extantreqs": {
+        "obdurant.story": 1
+      },
+      "requirements": {
+        "loc.antiairgun": 1,
+        "friend.tanks": 1,
+        "friend.engineers": 1,
+        "provisions": 2
+      },
+      "effects": {
+        "loc.antiairgun": -1,
+        "friend.tanks": -1,
+        "friend.engineers": -1,
+        "friend.aatanks": 1
+      },
+      "warmup": 120,
+      "$priority": 3,
+      "craftable": true
+    },
+    {
+      "id": "abandon.produce.tankhunter",
+      "actionid": "abandon",
+      "label": "Attempt to produce a bulky mechanized unit capable of armor-piercing",
+      "startdescription": "The enemy's armored forces are advancing unstoppably into the heartland. We need a comparable, practical, countermeasure anti-tank weapon.\n\n[This will consume all manpower and resources invested]",
+      "description": "Completed.",
+      "extantreqs": {
+        "obdurant.story": 1
+      },
+      "requirements": {
+        "supplies.apmunitions": 1,
+        "friend.tanks": 1,
+        "friend.engineers": 1,
+        "provisions": 2
+      },
+      "effects": {
+        "supplies.apmunitions": -1,
+        "friend.tanks": -1,
+        "friend.engineers": -1,
+        "friend.tankhunter_1": 1
+      },
+      "warmup": 90,
+      "$priority": 3,
+      "craftable": true
+    },
+    {
+      "id": "abandon.ap.tankhunter",
+      "actionid": "abandon",
+      "label": "Load the anti-tank gun",
+      "startdescription": "Increase firepower.",
+      "description": "Completed.",
+      "extantreqs": {
+        "obdurant.story": 1
+      },
+      "requirements": {
+        "supplies.apmunitions": 1,
+        "friendtankhunter": 1
+      },
+      "effects": {
+        "supplies.apmunitions": -1
+      },
+      "aspects": {
+        "upap": 1
+      },
+      "linked": [
+        {
+          "id": "abandon.ap.tankhunter"
+        }
+      ],
+      "warmup": 5,
+      "$priority": 3,
+      "craftable": true
+    },
+    {
+      "id": "abandon.produce.aatanks.hint",
+      "actionid": "abandon",
+      "label": "Attempt to produce a bulky mechanized unit capable of anti-air?",
+      "startdescription": "The enemy will soon take this place and extend their forces to the skies. We need a mobile anti-air unit, and I'm quite sure these anti-air guns are no longer wanted.\n\n[This will consume all manpower and resources invested]",
+      "description": "Completed.",
+      "extantreqs": {
+        "obdurant.story": 1
+      },
+      "requirements": {
+        "loc.antiairgun": 1
+      },
+      "$priority": 3,
+      "hintonly": true
+    },
+    {
+      "id": "abandon.produce.tankhunter.hint",
+      "actionid": "abandon",
+      "label": "Attempt to produce a bulky mechanized unit capable of armor-piercing?",
+      "startdescription": "The enemy's armored forces are advancing unstoppably into the heartland. We need a comparable, practical, countermeasure anti-tank weapon.\n\n[This will consume all manpower and resources invested]",
+      "description": "Completed.",
+      "extantreqs": {
+        "obdurant.story": 1
+      },
+      "requirements": {
+        "supplies.apmunitions": 1,
+        "friendtankhunter": -1
+      },
+      "hintonly": true
+    },
+    {
+      "id": "abandon.ally",
+      "requirements$add": {
+        "loc.antiairgun": -1,
+        "supplies.apmunitions": -1
+      }
+    },
+    {
+      "id": "attackenemy.ap.overwhelm",
+      "$priority": 3,
+    },
+    {
+      "id": "abandon.attacker",
+      "actionid": "abandon",
+      "label": "Replace the bombers",
+      "startdescription": "Turning to Close Air Support Mission.",
+      "description": "Completed.",
+      "extantreqs": {
+        "obdurant.story": 1
+      },
+      "requirements": {
+        "friend.bombers": 1,
+        "supplies.flares": 1,
+	"supplies.explosives": 1,
+        "Provisions": 1,
+      },
+      "effects": {
+        "friend.bombers": -1,
+        "supplies.flares": -1,
+	"supplies.explosives": -1,
+        "Provisions": -1,
+        "friend.attacker": 1,
+      },
+      "warmup": 60,
+      "craftable": true,
+      "$priority": 3,
+    },
+    {
+      "id": "operate.attacker.foe",
+      "actionid": "communicate",
+      "label": "Launch an Aerial Assault on the Enemy.",
+      "startdescription": "Launch an aerial raid on the enemy to weaken them.",
+      "description": "Completed.",
+      "requirements": {
+        "attacker": 1,
+        "foe": 1,
+	"foe.hidden": -1,
+	"provisions": 1,
+      },
+      "extantreqs": {
+        "germanflying": -1,
+      },
+      "effects": {
+        "provisions": -1,
+      },
+      "aspects": {
+        "fatiguing_attacker": 1,
+        "weaken": 1,
+      },
+      "warmup": 15,
+      "craftable": true,
+      "$priority": 3,
+    },
+    {
+      "id": "operate.attacker.ally",
+      "$depends": [ "3713855248" ],
+      "actionid": "communicate",
+      "label": "Provide Air Support to Support Allies.",
+      "startdescription": "Provide air support to assist friendly forces in preparing for a surprise attack.",
+      "description": "Completed.",
+      "requirements": {
+        "attacker": 1,
+        "friend": 2,
+	"provisions": 1,
+      },
+      "extantreqs": {
+        "germanflying": -1
+      },
+      "effects": {
+        "provisions": -1,
+      },
+      "aspects": {
+        "fatiguing_attacker": 1,
+        "adv_soviet": 1,
+      },
+      "warmup": 15,
+      "craftable": true,
+      "$priority": 3,
+    },
+  ]
+}

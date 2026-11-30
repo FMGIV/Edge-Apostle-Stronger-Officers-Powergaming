@@ -1,0 +1,464 @@
+{
+  "elements": [
+    {
+      "id": "loc.antiairgun",
+      "slots$prepend": [
+        {
+          "id": "needsenemy1.a",
+          "label": "Armor",
+          "actionId": "abandon",
+          "required": {
+            "friend.tanks": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "infrastructure": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "friend.weakened": 1
+          }
+        },
+        {
+          "id": "needsenemy2.a",
+          "label": "Engineers",
+          "actionId": "abandon",
+          "required": {
+            "friend.engineers": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "infrastructure": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "friend.weakened": 1
+          }
+        },
+        {
+          "id": "provisions.a",
+          "label": "Provisions",
+          "actionId": "abandon",
+          "required": {
+            "provisions": 1
+          },
+          "consumes": true
+        },
+        {
+          "id": "provisions2.a",
+          "label": "Provisions",
+          "actionId": "abandon",
+          "required": {
+            "provisions": 1
+          },
+          "consumes": true
+        }
+      ]
+    },
+    {
+      "id": "supplies.explosives",
+      "slots$prepend": [
+        {
+          "id": "needsupply.a",
+          "label": "Supply",
+          "actionId": "abandon",
+          "required": {
+            "supplies.flares": 1
+          },
+		"consumes": true,
+        },
+        {
+          "id": "needsupply.b",
+          "label": "Pilots",
+          "actionId": "abandon",
+          "required": {
+            "friend.bombers": 1
+          },
+		"consumes": true,
+        },
+        {
+          "id": "needsupply.c",
+          "label": "Supply",
+          "actionId": "abandon",
+          "required": {
+            "Provisions": 1
+          },
+		"consumes": true,
+        },
+      ],
+    },
+    {
+      "id": "supplies.apmunitions",
+      "slots$prepend": [
+        {
+          "id": "needsenemy1.a",
+          "label": "Armor",
+          "actionId": "abandon",
+          "required": {
+            "friend.tanks": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "infrastructure": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "friend.weakened": 1
+          }
+        },
+        {
+          "id": "needsenemy2.a",
+          "label": "Engineers",
+          "actionId": "abandon",
+          "required": {
+            "friend.engineers": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "infrastructure": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "friend.weakened": 1
+          }
+        },
+        {
+          "id": "provisions.a",
+          "label": "Provisions",
+          "actionId": "abandon",
+          "required": {
+            "provisions": 1
+          },
+          "consumes": true
+        },
+        {
+          "id": "provisions2.a",
+          "label": "Provisions",
+          "actionId": "abandon",
+          "required": {
+            "provisions": 1
+          },
+          "consumes": true
+        }
+      ]
+    },
+    {
+      "id": "friend.aatanks",
+      "label": "Anti-Air Tanks",
+      "description": "The anti-aircraft gun forcibly installed on the tank chassis, although barely passable and requiring extensive maintenance, is effective. ",
+      "aspects": {
+        "friend": 1,
+        "mortal": 1,
+        "forcesize": 12,
+        "edge": 8,
+        "ap": 1,
+        "anti_air_friendly": 1,
+        "mechanized_forces.friend": 1
+      },
+      "xtriggers": {
+        "fatiguing": "friend.aatanks.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.aatanks.damaged",
+	"makeweaken": "friend.aatanks.weaken",
+	"makeafraid": "friend.aatanks.afraid",
+	"adv_soviet": "friend.aatanks.ins",
+      }
+    },
+    {
+      "id": "friend.aatanks.exhausted",
+      "label": "Anti-Air Tanks (Exhausted)",
+      "description": "The anti-aircraft gun forcibly installed on the tank chassis, although barely passable and requiring extensive maintenance, is effective. ",
+      "aspects": {
+        "friend": 1,
+        "mortal": 1,
+        "forcesize": 12,
+        "mechanized_forces.friend": 1,
+        "exhausted": 1
+      },
+      "xtriggers": {
+        "fatiguing": "friend.aatanks.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.aatanks.damaged",
+	"makeweaken": "friend.aatanks.weaken.exhausted",
+	"makeafraid": "friend.aatanks.afraid.exhausted",
+      },
+      "lifetime": 320,
+      "decayTo": "friend.aatanks",
+      "icon": "friend.aatanks",
+      "resaturate": true
+    },
+    {
+      "id": "friend.aatanks.damaged",
+      "label": "Anti-Air Tanks (Damaged)",
+      "description": "[Use Engineers to initiate repairs for this Ally.]",
+      "aspects": {
+        "friend": 1,
+        "mortal": 1,
+        "forcesize": 12,
+        "mechanized_forces.friend": 1,
+        "damaged": 1
+      },
+      "xtriggers": {
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.corpses",
+        "restorehealth": "friend.aatanks",
+	"makeweaken": "friend.aatanks.weaken.damaged",
+	"makeafraid": "friend.aatanks.afraid.damaged",
+      }
+    },
+    {
+      "id": "friendtankhunter",
+      "label": "TankHunters",
+      "isAspect": true,
+      "isHidden": true
+    },
+    {
+      "id": "upap",
+      "label": "Reload",
+      "isAspect": true,
+      "isHidden": true
+    },
+    {
+      "id": "friend.tankhunter_1",
+      "label": "TankHunters",
+      "description": "Equipped with specialized anti‑tank guns and ammunition, specifically designed to penetrate hard objects. [Can load more ap‑munitions]",
+      "aspects": {
+        "friend": 1,
+        "mortal": 1,
+        "forcesize": 6,
+        "mechanized_forces.friend": 1,
+        "ap": 1,
+        "edge": 6,
+        "forge": 4,
+        "knock": 4,
+        "friendtankhunter": 1
+      },
+      "icon": "friend.tankhunter",
+      "xtriggers": {
+        "fatiguing": "friend.tankhunter.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.tankhunter.damaged",
+        "upap": "friend.tankhunter_2",
+	"makeweaken": "friend.tankhunter_1.weaken",
+	"makeafraid": "friend.tankhunter_1.afraid",
+      },
+      "slots": [
+        {
+          "id": "needsenemy1.a",
+          "label": "Reload",
+          "actionId": "abandon",
+          "required": {
+            "supplies.apmunitions": 1
+          }
+        },
+        {
+          "id": "needsenemy2.a",
+          "label": "Reload",
+          "actionId": "abandon",
+          "required": {
+            "supplies.apmunitions": 1
+          }
+        }
+      ],
+      "lifetime": 160,
+      "decayTo": "friend.tankhunter_2",
+    },
+    {
+      "id": "friend.tankhunter_2",
+      "label": "TankHunters",
+      "description": "Equipped with specialized anti‑tank guns and ammunition, specifically designed to penetrate hard objects. [Can load much more ap‑munitions]",
+      "aspects": {
+        "friend": 1,
+        "mortal": 1,
+        "forcesize": 6,
+        "mechanized_forces.friend": 1,
+        "ap": 2,
+        "edge": 12,
+        "forge": 6,
+        "knock": 6,
+        "friendtankhunter": 1
+      },
+      "icon": "friend.tankhunter",
+      "xtriggers": {
+        "fatiguing": "friend.tankhunter.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.tankhunter.damaged",
+        "upap": "friend.tankhunter_3",
+	"makeweaken": "friend.tankhunter_2.weaken",
+	"makeafraid": "friend.tankhunter_2.afraid",
+	"adv_soviet": "friend.tankhunter_2.ins",
+      },
+      "slots": [
+        {
+          "id": "needsenemy1.a",
+          "label": "Reload",
+          "actionId": "abandon",
+          "required": {
+            "supplies.apmunitions": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "friend.tankhunter_3",
+      "label": "TankHunters (Prepared)",
+      "description": "Equipped with specialized anti‑tank guns and ammunition, specifically designed to penetrate hard objects. [Loading completed]",
+      "aspects": {
+        "friend": 1,
+        "mortal": 1,
+        "forcesize": 6,
+        "mechanized_forces.friend": 1,
+        "ap": 3,
+        "edge": 18,
+        "forge": 8,
+        "knock": 8,
+        "friendtankhunter": 1
+      },
+      "icon": "friend.tankhunter",
+      "xtriggers": {
+        "fatiguing": "friend.tankhunter.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.tankhunter.damaged",
+	"makeweaken": "friend.tankhunter_3.weaken",
+	"makeafraid": "friend.tankhunter_3.afraid",
+	"adv_soviet": "friend.tankhunter_3.ins",
+      }
+    },
+    {
+      "id": "friend.tankhunter.exhausted",
+      "label": "TankHunters (Exhausted)",
+      "description": "Equipped with specialized anti‑tank guns and ammunition, specifically designed to penetrate hard objects. [Need to load ap‑munitions to prepare]",
+      "aspects": {
+        "friend": 1,
+        "mortal": 1,
+        "forcesize": 6,
+        "mechanized_forces.friend": 1,
+        "exhausted": 1
+      },
+      "xtriggers": {
+        "fatiguing": "friend.tankhunter.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.tankhunter.damaged",
+	"makeweaken": "friend.tankhunter.weaken.exhausted",
+	"makeafraid": "friend.tankhunter.afraid.exhausted",
+      },
+      "lifetime": 160,
+      "decayTo": "friend.tankhunter_1",
+      "icon": "friend.tankhunter",
+      "resaturate": true
+    },
+    {
+      "id": "friend.tankhunter.damaged",
+      "label": "TankHunters (Damaged)",
+      "description": "[Use Engineers to initiate repairs for this Ally.]",
+      "aspects": {
+        "friend": 1,
+        "mortal": 1,
+        "forcesize": 6,
+        "mechanized_forces.friend": 1,
+        "damaged": 1
+      },
+      "xtriggers": {
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.corpses",
+        "restorehealth": "friend.tankhunter_1",
+	"makeweaken": "friend.tankhunter.weaken.damaged",
+	"makeafraid": "friend.tankhunter.afraid.damaged",
+      },
+    },
+    {
+      "id": "friend.attacker",
+      "label": "Ally Attacker Squadron",
+      "description": "Friends in the sky - a welcome sight.[You can use this unit to weaken the enemy or enhance friendly forces]",
+      "aspects": {
+        "friend": 1,
+        "mortal": 1,
+        "forcesize": 6,
+        "edge": 8,
+	"lantern":4,
+        "ap": 1,
+        "friend.aerial": 1,
+        "mechanized_forces.friend": 1,
+	"attacker":1,
+      },
+      "xtriggers": {
+        "fatiguing": "friend.attacker.exhausted",
+        "fatiguing_attacker": "friend.attacker.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.attacker.damaged",
+	"makeweaken": "friend.attacker.weaken",
+	"makeafraid": "friend.attacker.afraid",
+	"adv_soviet": "friend.attacker.ins",
+      },
+      "slots": [
+        {
+          "id": "aim",
+          "label": "Aim",
+          "actionId": "communicate",
+          "required": {
+		"friend": 1,
+		"foe": 1,
+          }
+        },
+        {
+          "id": "fuel",
+          "label": "Fuel",
+          "actionId": "communicate",
+          "required": {
+            "provisions": 1,
+          },
+          "consumes": true,
+        },
+      ],
+    },
+    {
+      "id": "friend.attacker.exhausted",
+      "label": "Ally Attacker Squadron (Exhausted)",
+      "description": "Friends in the sky - a welcome sight.[You can use this unit to weaken the enemy or enhance friendly forces]",
+      "aspects": {
+        "friend": 1,
+        "mortal": 1,
+        "forcesize": 6,
+        "mechanized_forces.friend": 1,
+        "exhausted": 1,
+      },
+      "xtriggers": {
+        "fatiguing": "friend.attacker.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.attacker.damaged",
+	"makeweaken": "friend.attacker.weaken.exhausted",
+	"makeafraid": "friend.attacker.afraid.exhausted",
+      },
+      "lifetime": 120,
+      "decayTo": "friend.attacker",
+      "icon": "friend.attacker",
+      "resaturate": true
+    },
+    {
+      "id": "friend.attacker.damaged",
+      "label": "Ally Attacker Squadron (Damaged)",
+      "description": "[Use Engineers to initiate repairs for this Ally.]",
+      "aspects": {
+        "friend": 1,
+        "mortal": 1,
+        "forcesize": 6,
+        "mechanized_forces.friend": 1,
+        "damaged": 1
+      },
+      "xtriggers": {
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.corpses",
+        "restorehealth": "friend.attacker",
+	"makeweaken": "friend.attacker.weaken.damaged",
+	"makeafraid": "friend.attacker.afraid.damaged",
+      },
+    },
+  ],
+},
