@@ -1,0 +1,282 @@
+{
+    "recipes": [
+        {
+        "id": "defend.opportunity",
+        "alt$append": [
+            {			
+            "id": "defend.feline"
+            }
+        ]
+        },
+        {
+        "id": "defend.feline",
+        "$extends" : ["defend.aerial"],
+        "label": "Lure Away 'Kitty'",
+        "startdescription": "Fortunately, catnip works on any feline. We place a jar of catnip on the ground, and while it is distracted, we slowly withdraw from the scene…",
+        "requirements": {
+            "supplies.catnip": "feline",
+            "feline": 1
+            }
+        },
+        {
+        "id": "encounteradditional",
+        "alt$append": [
+            {
+                "id": "respondadditional.feline"
+            }
+        ]
+        },
+        {
+        "id": "respondadditional.feline",
+        "$extends": ["respondadditional.aerial"],
+        "label": "Lure Away 'Kitty'",
+        "startdescription": "Fortunately, catnip works on any feline. We slowly lure them away from our path, as far as possible…",
+        "requirements": {
+            "supplies.catnip": "feline",
+            "feline": 1
+        }
+        },
+        {
+        "id": "encounternative",
+        "alt$append": [
+            {
+                "id": "respondnative.feline"
+            }
+        ]
+        },
+        {
+        "id": "respondnative.feline",
+        "$extends": ["respondnative.special"],
+        "label": "Lure Away 'Kitty'",
+        "startdescription": "Fortunately, catnip works on any feline. We slowly lure them away from our path, as far as possible…",
+        "requirements": {
+            "supplies.catnip": "feline",
+            "feline": 1
+        }
+        },
+
+        {
+        "id": "ob.success",
+        "linked$prepend": [
+            {
+            "id": "ob.success.catnip"
+            }
+        ]
+        },
+        {
+        "id": "ob.success.catnip",
+        "label": "Victory!",
+        "startdescription": "The gunfire falls silent. Our enemies dissipate in the wind. I cautiously declare the battle over.",
+        "description": "Thus, we have achieved victory.",
+        "requirements": {
+            "catnip.complete": 1
+        },
+        "effects": {
+            "supplies.premiumcatnip": 2
+        },
+        "internaldeck": {
+            "spec": [
+            "supplies.premiumcatnip",
+            "supplies.premiumcatnip",
+            "supplies.premiumcatnip",
+            "husk",
+            "husk",
+            "husk"
+            ],
+            "draws": 2,
+            "resetonexhaustion": true
+        }
+        },
+        {
+        "id": "abandon.supplies.catnip.hint",
+        "actionId": "abandon",
+        "label": "Use catnip?",
+        "startdescription": "Surely this will keep those restless little ones calm for a while.",
+        "requirements": {
+            "supplies.catnip": 1,
+            "friend.cats": -1
+        },
+        "hintonly": true
+        },
+        {
+        "id": "abandon.supplies.catnip",
+        "actionId": "abandon",
+        "label": "Use catnip",
+        "startdescription": "Surely this will keep those restless little ones calm for a while.",
+        "requirements": {
+            "supplies.catnip": 1,
+            "friend.cats": 1
+        },
+        "mutations": [
+          {
+            "filter": "friend.cats",
+            "mutate": "friend.compliant",
+            "level": 1
+          }
+        ],
+        "effects": {
+            "supplies.catnip": -99
+        },
+        "$priority": 3,
+        "craftable": true,
+        "warmup": 10
+        },
+        
+        {
+        "id": "abandon.supplies.catnip.rebelled.startup",
+        "actionId": "abandon",
+        "label": "Use catnip",
+        "startdescription": "If we can take a shortcut, why resort to force?",
+        "requirements": {
+            "supplies.catnip": "feline",
+            "rebelled": 1,
+            "foe": 1,
+            "feline": 1
+        },
+        "aspects": {
+            "recruiting": 1
+        },
+        "mutations": [
+          {
+            "filter": "friend",
+            "mutate": "rebelled",
+            "level": 0
+          },
+          {
+            "filter": "foe",
+            "mutate": "rebelled",
+            "level": 0
+          }
+        ],
+        "effects": {
+            "supplies.catnip": -99
+        },
+        "linked": [
+            {
+                "id": "abandon.supplies.catnip.rebelled.end"
+            }
+        ],
+        "$priority": 5,
+        "craftable": true,
+        "warmup": 30
+        },
+        {
+        "id": "abandon.supplies.catnip.rebelled.end",
+        "actionId": "abandon",
+        "label": "Use catnip",
+        "startdescription": "The little one lies lazily on the grass; I rub its upturned belly. Good.",
+        "aspects": {
+            "restorehealth": 1
+        }
+        },
+        
+        {
+        "id": "visit.shrinelionsmith.catname.startup",
+        "actionid": "mobilize",
+        "label": "Seek aid at the Shrine of Copper",
+        "startdescription": "A creation of the Lionsmith is wounded. I carefully place it upon the altar to pray for its safety. Some Named One of the Lionsmith might offer me assistance—provided I bring a suitable offering.",
+        "description": "The shrine remains silent. No Named One notices me.",
+        "requirements": {
+            "shrinelionsmith": 1,
+            "friend.cats.wounded": 1,
+            "grail": 1,
+            "winter": 1,
+            "contemplation": -1,
+            "promise": -1
+        },
+        "extantreqs": {
+            "chain": -1,
+            "friendcatname": -1
+        },
+        "linked": [
+            {
+            "id": "visit.shrinelionsmith.catname.cycle"
+            }
+        ],
+        "craftable": true
+        },
+        {
+        "id": "visit.shrinelionsmith.catname.cycle",
+        "label": "Seek aid at the Shrine of Copper",
+        "startdescription": "A creation of the Lionsmith is wounded. I carefully place it upon the altar to pray for its safety. Some Named One of the Lionsmith might offer me assistance—provided I bring a suitable offering.",
+        "slots": [
+            {
+            "id": "needsoffering",
+            "label": "Offering",
+            "required": {
+                "supplies.catnip": 1
+            }
+            }
+        ],
+        "alt": [
+            {
+            "id": "visit.shrinelionsmith.catname.success.complete"
+            },
+            {
+            "id": "visit.shrinelionsmith.catname.success"
+            }
+        ],
+        "linked": [
+            {
+            "id": "visit.shrinelionsmith.catname.failure"
+            }
+        ],
+        "warmup": 30
+        },
+        {
+        "id": "visit.shrinelionsmith.catname.success.complete",
+        "label": "Golden Aid",
+        "startdescription": "The air inside the shrine grows scorching. My vision seems to melt, and soon all I see is gold. Something has arrived.",
+        "description": "I can hear the proud, mincing footsteps of the Named One 'Cow Cat' as it passes through the gate to help me. 'Meow~' it tells me. 'Meow~'",
+        "requirements": {
+            "supplies.catnip": 1,
+            "progression": 6
+        },
+        "aspects": {
+            "refresh": 1
+        },
+        "achievements": [
+            "achievements.catname"
+        ],
+        "effects": {
+	        "shrinelionsmith": -99,
+            "friend.catname.moth": 1,
+            "supplies.catnip": -99
+        },
+        "maxexecutions": 1
+        },
+        {
+        "id": "visit.shrinelionsmith.catname.success",
+        "label": "Golden Revelation",
+        "startdescription": "The air inside the shrine grows scorching. My vision seems to melt, and soon all I see is gold. Something is about to arrive. I need more.",
+        "requirements": {
+            "supplies.catnip": 1
+        },
+        "effects": {
+            "progression": "supplies.catnip"
+        },
+        "linked": [
+            {
+                "id": "visit.shrinelionsmith.catname.success.cycle"
+            }
+        ]
+        },
+        {
+        "id": "visit.shrinelionsmith.catname.success.cycle",
+        "label": "Golden Revelation",
+        "effects": {
+            "supplies.catnip": -99
+        },
+        "linked": [
+            {
+                "id": "visit.shrinelionsmith.catname.cycle"
+            }
+        ]
+        },
+        {
+        "id": "visit.shrinelionsmith.catname.failure",
+        "label": "Seek aid at the Shrine of Copper",
+        "startdescription": "The shrine remains silent. No Named One notices me."
+        }
+    ]
+}

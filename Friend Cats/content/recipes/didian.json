@@ -1,0 +1,104 @@
+{
+    "recipes": [
+    {
+	"id": "constructions.a.craftcat",
+	"effects": {
+	    "friend.cats": 1,
+	    "friend": -99,
+	    "influence": -99
+	}
+    },
+    
+    {
+	"id": "produce.cats",
+	"actionid": "produce.cats",
+	"label": "Cat's Action",
+	"startdescription": "Cats are lively creatures; no one knows what this little one might do.",
+	"warmup": 10,
+    "tablereqs": {
+        "friend.cats": 1
+    },
+    "slots": [
+        {
+            "id": "needsfriend",
+            "label": "Cats",
+            "required": {
+                "friend.cats": 1
+            },
+            "forbidden": {
+                "exhausted": 1
+            },
+            "greedy": true
+        }
+    ],
+	"linked": [
+	    {
+		"id": "produce.cats.bad",
+        "chance": 30
+	    },
+	    {
+		"id": "produce.cats.good"
+	    }
+	]
+    },
+    {
+	"id": "produce.cats.good",
+	"label": "Cat's Action",
+	"startdescription": "Cats are lively creatures; no one knows what this little one might do.",
+    "description": "@#mem.joy|We spent a happy time with the cat.#mem.unexpected|The cat unexpectedly brought us its little prey!#mem.revelation|We gained some insights from the cat's behavior...#mem.calm|Seeing the cat still stretching as usual, we felt calmer.#op.cat|It seems it has found a new friend in this place.#op.ruins|We followed the cat to a ruin.#op.sewers|We followed the cat to a sewer.#op.highplace|We followed the cat to a high place.@",
+    "mutations": [
+          {
+            "filter": "friend.cats",
+            "mutate": "friend.compliant",
+            "level": 0
+          }
+    ],
+    "internaldeck": {
+        "spec": [
+        "mem.joy",
+        "mem.unexpected",
+        "mem.revelation",
+        "mem.calm",
+        "op.cat",
+        "op.ruins",
+        "op.sewers",
+        "op.highplace"
+        ],
+        "draws": 1,
+        "defaultcard": "mem.joy",
+        "resetonexhaustion": true
+    }
+    },
+    {
+	"id": "produce.cats.bad",
+	"label": "Cat's Action",
+	"startdescription": "Oh no, the cat has gotten into our barracks!",
+    "description": "It's caught! Let me teach you a lesson, you little rascal who steals fish cans!",
+    "requirements": {
+        "friend.compliant": -1
+    },
+    "achievements": [
+        "achievements.badcat"
+    ],
+    "mutations": [
+          {
+            "filter": "friend.cats",
+            "mutate": "friend.compliant",
+            "level": 0
+          }
+    ],
+    "slots": [
+	    {
+		"id": "needsfriend",
+		"label": "Supplies",
+		"required": {
+		    "provisions": 1
+		},
+        "consumes": true,
+		"greedy": true
+	    }
+	],
+    "warmup": 10
+    }
+    ]
+    }
