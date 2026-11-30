@@ -1,0 +1,381 @@
+{
+    "recipes": [
+        {
+        "id": "respondnative.edgeforge",
+        "linked$prepend": [
+            {
+            "id": "ob.success.trucks"
+            }
+        ]
+        },
+        {
+        "id": "ob.success.trucks",
+        "label": "Victory?",
+        "startdescription": "The roadblock stops the truck, but not the iron fist. The door flies open; the first one to jump down splashes mud with his boots, the stock of his MP40 already against his shoulder. They come fast—faster than my second bullet.",
+        "requirements": {
+            "kkl.finish.complete": -1,
+            "side.diying.kkl": 1,
+            "progression": 3
+        },
+        "effects": {
+            "progression": -1,
+            "kkl.finish.complete": 1
+        },
+        "achievements": [
+            "achievements.trucks"
+        ],
+        "warmup": 10,
+        "internaldeck": {
+            "spec": [
+            "foe.infantry",
+            "foe.infantry",
+            "foe.kommando",
+            "foe.manhunters",
+            "foe.manhunters",
+            "foe.tanks",
+            "foe.tanks"
+            ],
+            "draws": 1,
+            "defaultcard": "foe.infantry",
+            "resetonexhaustion": true
+        },
+        "linked": [
+            {
+                "id": "ob.success.trucks.pre"
+            }
+        ]
+        },
+        {
+        "id": "ob.success.trucks.pre",
+        "label": "Victory?",
+        "startdescription": "The roadblock stops the truck, but not the iron fist. The door flies open; the first one to jump down splashes mud with his boots, the stock of his MP40 already against his shoulder. They come fast—faster than my second bullet.",
+        "aspects": {
+            "takeadditional": 1
+        },
+        "linked": [
+            {
+                "id": "ob.success.trucks.foe"
+            }
+        ]
+        },
+        {
+        "id": "ob.success.trucks.foe",
+        "label": "Adversity",
+        "startdescription": "@#foe.infantry|After the truck stops, the canvas at the rear is neatly rolled up. Twelve infantry in grey-green uniforms file out, moving mechanically and proficiently—they don't even glance your way, first lining up by the book, counting heads, then calmly working the bolts. As if the attack were just a note of 'fifteen-minute delay' in their daily patrol schedule.#foe.kommando|The door is blown off. The first one out wears no helmet, his face smeared with olive-green camouflage, an SMG slung across his chest but unused—in his left hand, a combat knife held in a reverse grip, in his right, a smoke grenade tossed out. Three more follow close behind, flanking you with alternating cover—they don't speak or shout; the crunch of glass under their boots is louder than their breathing.#foe.manhunters|The truck hasn't even been turned off; the engine idles like a still-beating heart. The passenger door slides open silently; a gloved hand reaches out and grips the top edge, then the whole figure slides to the ground like a shadow—he wears dark-spotted camouflage, a precision rifle with a suppressor slung on his back, a coil of wire and a few small listening devices at his waist.\nHis first move after getting out isn't to raise his weapon, but to look down at the footprints on the ground, rub the dirt between his fingers, then tilt his head slightly toward your hiding spot.\nTwo more come down behind him, fanning out, their steps light as if strolling, yet every footfall lands on a node of your escape route.\nThey're in no hurry to kill you—they want to 'bring you back'.#foe.tanks|You blow the roadblock; the truck lurches to a halt. But just as you prepare to move forward, a heavier engine rumble comes from behind the truck—it's a Panzer IV that had been using the truck as cover. It crushes a ruined wall beside the road, its turret slowly turning toward you, a white lightning bolt insignia painted on its side.\nThe tank commander pops open the hatch, leans out halfway, peers through his binoculars in your direction, then gives you a thumbs-up—not praise, but 'I see you.' Right behind it, two armored cars emerge, their roof-mounted machine guns already aimed at your escape route.\nThe supply truck is a target, but its escorting 'shield' is anything but.@",
+        "slots": [
+            {
+            "id": "needssomething",
+            "label": "Response?",
+            "required": {
+                "edge": 1,
+                "winter": 1,
+                "heart": 1,
+                "grail": 1,
+                "moth": 1,
+                "lantern": 1,
+                "forge": 1,
+                "knock": 1
+            },
+            "forbidden": {
+                "exhausted": 1
+            }
+            }
+        ],
+        "linked": [
+            {
+            "id": "encounternative.lucky",
+            "chance": 30
+            },
+            {
+            "id": "encounternative.failure"
+            }
+        ],
+        "alt": [
+            {
+            "id": "respondnative.special"
+            },
+            {
+            "id": "respondnative.ap"
+            },
+            {
+            "id": "respondnative.edge"
+            },
+            {
+            "id": "respondnative.forge"
+            },
+            {
+            "id": "respondnative.edgelantern"
+            },
+            {
+            "id": "respondnative.edgewinter"
+            },
+            {
+            "id": "respondnative.edgeforge"
+            }
+        ],
+        "warmup": 30
+        },
+
+        {
+        "id": "ob.success",
+        "linked$prepend": [
+            {
+            "id": "ob.success.diying.kkl"
+            }
+        ]
+        },
+        {
+        "id": "ob.success.diying.kkl",
+        "label": "A Victory!",
+        "startdescription": "The guns are falling silent. Our enemies have scattered to the wind. With caution, I slowly begin to register that the battle is over.",
+        "description": "And so we are victorious.",
+        "requirements": {
+            "diying.kkl.complete": 1
+        },
+        "effects": {
+            "provisions": 4
+        },
+        "internaldeck": {
+            "spec": [
+            "provisions",
+            "provisions",
+            "provisions",
+            "husk",
+            "husk",
+            "husk"
+            ],
+            "draws": 2,
+            "resetonexhaustion": true
+        }
+        },
+        
+        {
+        "id": "recon.bialystok.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.vilna.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.minsk.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.vitebsk.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.orsha.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.smolensk.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.vyazma.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.rzhev.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.bryansk.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.kyiv.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.kursk.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.livny.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.voronezh.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.kharkov.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.uman.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.odessa.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.perekop.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.izyum.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.stalingrad.scouts",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.bialystok",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.vilna",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.minsk",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.vitebsk",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.orsha",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.smolensk",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.vyazma",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.rzhev",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.bryansk",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.kyiv",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.kursk",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.livny",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.voronezh",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.kharkov",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.uman",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.odessa",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.perekop",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.izyum",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        },
+        {
+        "id": "recon.stalingrad",
+        "internaldeck$dictEdit": { 
+            "spec$prepend" : [ "side.diying.kkl" ]
+        }
+        }
+    ]
+    }

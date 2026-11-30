@@ -1,0 +1,91 @@
+{
+ "elements": [
+    {
+        "id": "side.diying.kkl",
+        "label": "Side Objective: Enemy Supply Convoy",
+        "description": "A convoy transporting supplies is stranded behind our frontlines. If we act immediately, we will be able to seize those supplies for ourselves. [An opportunity to acquire supplies.]",
+        "inherits": "side.template",
+        "xtriggers": {
+            "careeradvancement": [
+            {
+                "id": "diying.kkl.complete"
+            }
+            ],
+            "opx.progress0": [
+            {
+                "id": "hindrance.fortifications",
+                "morpheffect": "spawn"
+            }
+            ],
+            "opx.progress1": [
+            {
+                "id": "foe.sniper",
+                "morpheffect": "spawn"
+            }
+            ],
+            "opx.progress2": [
+            {
+                "id": "foe.trucks",
+                "morpheffect": "spawn"
+            }
+            ]
+        },
+        "lifetime": 300
+    },
+    {
+	"id": "kkl.finish.complete",
+	"label": "Enemy Supply Convoy",
+	"lifetime": 1,
+	"isHidden": true
+    },
+    {
+	"id": "diying.kkl.complete",
+	"label": "Enemy Supply Convoy",
+	"lifetime": 1,
+	"isHidden": true
+    },
+    {
+	"id": "foe.trucks",
+	"label": "Enemy Supply Truck",
+	"description": "It carries the enemy's tomorrow, and my mission is to leave that tomorrow stranded on the road.",
+	"inherits": "foe.template",
+	"aspects": {
+	    "mortal": 1,
+	    "needsedgeforge": 4,
+	    "german": 1
+	},
+	"xtriggers": {
+	    "refresh": "foe.trucks",
+	    "killgerman": "husk",
+	    "killfoe": "husk",
+	    "killmortal": "husk",
+	    "takeadditional": [
+		{
+		    "id": "needsedgeforge",
+		    "morpheffect": "mutate",
+		    "level": -2
+		}
+	    ],
+	    "makeadditional": [
+		{
+		    "id": "needsedgeforge",
+		    "morpheffect": "mutate",
+		    "level": 2
+		}
+	    ],
+	    "weaken": [
+		{
+		    "id": "weakened",
+		    "morpheffect": "mutate",
+		    "level": 1
+		},
+		{
+		    "id": "needsedgeforge",
+		    "morpheffect": "mutate",
+		    "level": -2
+		}
+	    ]
+	}
+}
+ ]   
+}
