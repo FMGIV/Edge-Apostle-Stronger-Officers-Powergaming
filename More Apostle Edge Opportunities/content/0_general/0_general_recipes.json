@@ -1,0 +1,172 @@
+{
+"recipes": [
+    {	/* 5、6	*/	// 当离开时，删蠕虫的季节
+		"id": "travelling.cycle.haltverbs",
+		"haltverb$add":{
+			"wormtime":99
+		}
+	},
+    {
+		"id": "travelling.cycle.purge",
+		"haltverb$add":{
+			"wormtime":99
+		}
+	},	
+    {
+		"id": "travelling.cycle.complete.haltverbs",
+		"haltverb$add":{
+			"wormtime":99
+		}
+	},
+    {
+		"id": "travelling.cycle.complete.purge",
+		"haltverb$add":{
+			"wormtime":99
+		}
+	},
+    {
+		"id": "travel.sobibor.haltverbs",
+		"haltverb$add":{
+			"wormtime":99
+		}
+	},
+	{
+		"id": "travel.sobibor.purge",
+		"haltverb$add":{
+			"wormtime":99
+		}
+	},
+// 攻击时，必须用克制蠕虫的武器才能成功
+    {
+		"id": "attackenemy.success",
+		"alt$append":[
+			{
+				"id": "worm.survived",
+			},		
+		]
+	},
+    {
+		"id": "attackenemy.success.officer",
+		"alt$prepend":[
+			{
+				"id": "worm.survived",
+			},		
+		]
+	},	
+    {
+		"id": "worm.survived",
+		"label": "The enemy still stands!",
+		"startdescription": "How frustrating——the worms' peculiar power kept our swift assault from felling them.\n\n[An assault upon the worms can only find success while a Worm Slayer stands present.]",
+		"requirements": {
+			"mark.worm":1,
+			"mark.worm.slain":-1
+		},
+		"aspects": {
+			"fatiguing": 1
+		}
+	},
+
+    {
+		"id": "attack.conclude",
+		"alt$append": [
+			{
+				"id": "attack.conclude.worm"
+			},
+		]
+	},
+    {
+		"id": "attack.conclude.worm",
+		"label": "No Defense!",
+		"startdescription": "The infection has spread to our allies!",
+		"requirements": {
+			"mark.worm":1
+		},
+		"aspects": {
+			"makeadditional": 1,
+			"makecasualty": 1
+		},
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"mark.worm",
+				"level":1,
+				"additive":true
+			},
+		],
+    },
+    {
+		"id": "defend.opportunity",
+		"alt$append":[
+			{
+				"id": "defend.worm.slain"
+			},		
+		],
+	},
+    {
+		"id": "defend.worm.slain",
+		"label": "Successful Counterattack!",
+		"startdescription": "We turn mature hunting techniques against these worms. Surely they will not be able to run rampant for long.",
+		"description": "The enemy is driven back, this time.",
+		"requirements": {
+			"mark.worm": 1,
+			"mark.worm.slain":"mark.worm"
+		},
+		"aspects": {
+			"fatiguing": 1,
+			"makeadditional": 1
+		},
+		"alt":[
+			{
+				"id": "producecasualty",
+				"additional": true,
+				"chance": 30,
+				"expulsion": {"limit":1,"filter": {"friend": 1}}
+			},
+			{
+			"id": "produce.strife",
+			"additional": true,
+			"chance": 65
+			}
+		],
+		"linked": [
+			{
+				"id": "foe.elusive.conceal"
+			}
+		]
+    },
+// 灯学徒可以治疗被蠕虫感染的友军
+    {
+		"id": "adeptlantern.heal",
+        "actionId": "operate",
+		"label": "Call upon the Colonel to cleanse the worms from our ally",
+		"startdescription": "My prisoner must find the sun at dawn to perform their work, and so in the dim, early hours we drag them from their cell out into the snow. As we await the sun, I keep my hand on my service revolver.",
+		"description": "When the first rays of sun vault over the horizon, my prisoner holds their hands out to the sky. A force moves through the air. For a second, my vision is speckled with phantom stars. Then they stand, and inform me their work is done.",
+		"requirements": {
+			"friend.adeptlantern":1,
+			"friend":1,
+			"mark.worm":1,
+			"remnant":-1,
+			"foe":-1
+		},
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"mark.worm",
+				"level":-1,
+				"additive":true
+			},
+			{
+				"filter":"friend.adeptlantern",
+				"mutate":"mark.worm",
+				"level":-1,
+				"additive":true
+			}			
+		],
+		"aspects":{
+			"fatiguing":1
+		},	
+		"warmup":30,
+		"craftable": true
+	},	
+	]
+}

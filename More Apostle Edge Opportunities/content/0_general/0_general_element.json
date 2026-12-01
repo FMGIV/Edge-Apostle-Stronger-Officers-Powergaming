@@ -1,0 +1,65 @@
+{
+"elements": [
+	{	/* 1、3	*/
+		"id": "betrayer.used.map",
+		"label": "Betrayer's <b>old</b> map",
+		"description": "Relics of an Exile. It once marked seven Marches, now charting Nazi deployments. I may exploit its contents.\n\n[Grants opportunities to reach each theatre of war.]",
+		"aspects": {
+			"tool": 1,
+			"memento":1,
+			"legacyplotitem":1
+		},
+		"icon":"tool.betrayersmap",
+		"unique": true
+    },
+/* 5、6	*/	
+// 蠕虫&猎蠕者性相
+    {
+		"id": "mark.worm",
+		"label": "Worm",
+		"description": "They delved below to survive. Now they seek to drag more beings down with them.[It can be dispelled, or slain by special weapons.]",
+		"isAspect":true,
+		"icon": "mark.worm"
+    },
+    {
+		"id": "mark.worm.slain",
+		"label": "Worm Slayer",
+		"description": "Only those who wield it can pose a direct threat to the worms.",
+		"isAspect":true,
+		"icon": "mark.worm.slain"
+    },
+// 为原有蠕虫武器添加性相
+    {
+		"id": "weapon.wormnail",
+		"aspects$add": {
+			"mark.worm.slain": 1,
+		},
+	},
+    {
+		"id": "weapon.club",
+		"aspects$add": {
+			"mark.worm.slain": 1,
+		},
+	},	
+    {
+		"id": "weapon.trenchaxe",
+		"aspects$add": {
+			"mark.worm.slain": 1,
+		},
+	},
+// 灯学徒的框可以放蠕虫（但不是敌军）
+	{
+		"id": "friend.adeptlantern",
+		"slots$listEdit": {
+             "0$dictedit":{
+                "required$add":{
+                    "mark.worm":1
+				},
+				"forbidden":{
+					"foe":1
+				}		 
+             }
+		}
+	},	
+	]
+}

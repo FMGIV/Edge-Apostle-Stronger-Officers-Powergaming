@@ -1,5 +1,101 @@
 {
 "elements": [
-
+    {	// 坚毅：在不可得见之湖可以见到蠕虫西尔维娅,获得守夜虫
+		"id":"sylvia2worm",
+		"isAspect":true,
+		"isHidden":true
+	},
+	{	
+		"id": "sylvia.worm",
+		"label": "Sylvia",
+		"description": "A woman who vanishes from sight the moment I blink. What’s the deal with that glowing eye of hers? Why is she here? Nothing is clear.",
+		"aspects": {
+			"friend": 1,
+			"moth":10,
+			"legacyplotitem":1
+	    },
+		"xtriggers": {
+			"fatiguing": "sylvia.worm.exhausted",
+			"killmortal": "sylvia.worm.exhausted",
+			"killfriend": "sylvia.worm.exhausted",
+			"makecasualty": "sylvia.worm.exhausted",
+			"sylvia2worm":"worm.tool"
+		}
+	},
+    {
+		"id": "sylvia.worm.exhausted",
+		"label": "Sylvia（Tired）",
+		"description": "Even though there was nothing here that could serve as cover, she still vanished from my sight. She promised me that she would return here before long.",
+		"aspects": {
+			"friend": 1,
+			"exhausted":1,
+			"named.local":1
+	    },
+		"xtriggers": {
+			"fatiguing": "sylvia.worm.exhausted",
+			"killmortal": "sylvia.worm.exhausted",
+			"killfriend": "sylvia.worm.exhausted",
+			"makecasualty": "sylvia.worm.exhausted",
+			"refresh": "sylvia.worm"
+		},
+		"lifetime": 180,
+		"decayTo": "sylvia.worm",
+		"icon": "sylvia.worm",
+		"resaturate": true
+	},
+    /*{
+		"id": "lake.vision",
+		"xtriggers$dictEdit": {
+			"arriving$append":[
+				{
+					"id": "sylvia.worm",
+					"morpheffect": "spawn",
+					"level": 1
+				}
+			]
+		},
+	},*/
+    {
+		"id": "worm.tool",
+		"label": "A jar of Worms",
+		"description": "<b>Very dangerous</b>—even the Hours might fall victim to it.",
+		"aspects": {
+			"tool":1,
+			"contemplation":1,
+			"poison":3,
+			"moth":4,
+			"winter":4,
+			"legacyplotitem":1
+	    },
+		"slots":{
+			"id": "subject",
+            "label": "Subject",
+            "description": "A topic of conversation",
+			"actionid":"abandon",
+			"required": {
+				"foe":1,
+				"friend":1,
+				"remnant":1,
+				"damage.body":1,
+				"lore":1
+			}				
+		},
+		"icon":"ingredientwinterf"
+	},
+// 蠕虫行者/蠕虫印记性相
+    {
+		"id":"worm.walker",
+		"label": "Worm-Walker",
+		"description": "Still worms dwelling within a human. The difference is that, for the time being, both the worms and the human answer to my command.",
+		"isAspect":true
+	},
+    {
+		"id":"mark.worm.walker",
+		"label": "Worm Mark",
+		"description": "To gain the recognition of Nowhere, you must collect at least five.",
+		"icon":"worm.walker",
+		"isAspect":true
+	},
+	
 	]
 }

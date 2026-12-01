@@ -1,5 +1,209 @@
 {
 "recipes": [
+    { // 和西尔维娅谈话，击败妮妮亚梅
+		"id": "talk.sylvia.worm.prompt",
+		"$priority": 999,
+		"actionid": "communicate",
+		"label": "The strange woman?",
+		"startdescription": "“I knew I was right—wartime is never short of those fit for the Colonel, I am Sylvia, currently helping my mentor look for sacrifices,” she cleared her throat. “ I had intended to obtain that broken sword, but now it seems rather unrealistic. The snake in the lake has blocked my way. If you are willing to quiet it and help me leave, I will give you my help. It is up to you, man-slayer.”\n\n[To speak with her further, you must drive off Niniame.]",	
+		"requirements": {
+			"sylvia.worm":1
+		},
+		"extantreqs": {
+			"niniame.reviving": -1
+		},		
+		"hintonly":true,
+		"craftable": false
+	},
+	{
+		"id": "communicate.namedally.intro",
+		"requirements$add": {
+			"sylvia.worm":-1
+		},		
+	},
+    {
+		"id": "talk.sylvia.worm",
+		"$priority": 999,
+		"actionid": "communicate",
+		"label": "Help Sylvia leave.",
+		"startdescription": "“Truly a kind soul,” Sylvia smiled and closed one eye. “I rarely keep my promises, but this time is different... Perhaps you could come along with us? Up to your, man-slayer.”",
+		"description": "In the instant a flake of snow fell, my sight was blinded. The next moment she had vanished, leaving behind only a jar of dying larvae and a buzzing in my mind: “You have already helped the Worms; those people will not let you off. Why not go further?After all, even the Colonel was once defeated by us.”",	
+		"requirements": {
+			"sylvia.worm":1
+		},
+		"extantreqs": {
+			"niniame.reviving":1
+		},		
+		"mutations":[
+			{
+				"filter":"sylvia.worm",
+				"mutate":"local",
+				"level":-1,
+				"additive":true
+			}
+		],
+		"aspects": {
+			"sylvia2worm":1
+	    },		
+		"craftable": true,
+		"warmup":30
+	},
+// 守夜虫功能
+    {
+		"id": "worm.get",
+		"actionid": "abandon",
+		"label": "Extract Worms from a Corpse",
+		"startdescription": "This jar of worms will teach the newcomers how to mind their manners—and then it will serve my purposes",
+		"description": "Done.",	
+		"requirements": {
+			"worm.tool":1,
+			"remnant":1,
+			"mark.worm":1
+		},
+		"mutations":[
+			{
+				"filter":"remnant",
+				"mutate":"mark.worm",
+				"level":-1,
+				"additive":true
+			},
+			{
+				"filter":"worm.tool",
+				"mutate":"poison",
+				"level":1,
+				"additive":true
+			},
+		],		
+		"craftable": true,
+		"warmup":15
+	},
+    {
+		"id": "friend.getworm",
+		"$priority": 999,
+		"actionid": "abandon",
+		"label": "Let the Worms Take Residence in My Ally",
+		"startdescription": "Under my guidance, the soldier will enter into a friendly symbiosis with the worms. But what I haven't told is that this is temporary—one day, the worms will devour it.",
+		"description": "Done.",	
+		"requirements": {
+			"worm.tool":1,
+			"poison":1,
+			"friend":1
+		},
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"worm.walker",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"worm.tool",
+				"mutate":"poison",
+				"level":-1,
+				"additive":true
+			},
+		],		
+		"craftable": true,
+		"warmup":15
+	},
+    {
+		"id": "skill.getworm",
+		"$priority": 999,
+		"actionid": "abandon",
+		"label": "Defile the Colonel's Knowledge?",
+		"startdescription": "The worms' knowledge will become one with the Colonel's knowledge. When I use them, the cause of Nowhere shall grow ever greater.\n\n[This may prevent you from becoming the Colonel's pawn.]",
+		"description": "Done.",	
+		"requirements": {
+			"worm.tool":1,
+			"poison":1
+		},
+		"grandreqs":{
+			"[lore]||[ascend.check]":1
+		},
+		"mutations":[
+			{
+				"filter":"lore",
+				"mutate":"mark.worm.walker",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"worm.tool",
+				"mutate":"poison",
+				"level":-1,
+				"additive":true
+			},
+			{
+				"filter":"ascend.check",
+				"mutate":"mark.worm.walker",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"ascend.check",
+				"mutate":"ascend.check",
+				"level":-1,
+				"additive":true
+			},
+			{
+				"filter":"debilitation",
+				"mutate":"legacyplotitem",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"debilitation",
+				"mutate":"damage.body",
+				"level":-1,
+				"additive":true
+			}			
+		],		
+		"craftable": true,
+		"warmup":15
+	},
+// 适配：上校3技艺的加强
+// 补丁：湖里也可以感染友军
+    {
+		"id": "hint.abandon.ally.lake",
+		"requirements$add":{
+			"worm.tool":-1
+		},
+	},
 
+// 补丁：蠕虫季节不吸蠕虫行者
+    {
+		"id": "worm.infect",
+		"slots": [
+			{
+				"id": "mortal.need1",
+				"forbidden$add":{
+					"worm.walker":1	
+				}			
+			}
+		]
+	},
+    {
+		"id": "worm.active",
+		"slots": [
+			{
+				"id": "mortal.need1",
+				"forbidden$add":{
+					"worm.walker":1	
+				}			
+			},
+			{
+				"id": "mortal.need2",
+				"forbidden$add":{
+					"worm.walker":1	
+				}	
+			},			
+			{
+				"id": "mortal.need3",
+				"forbidden$add":{
+					"worm.walker":1	
+				}				
+			}
+		]
+	},
 	]
 }
