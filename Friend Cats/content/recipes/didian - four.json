@@ -1,0 +1,215 @@
+{
+    "recipes": [
+        {
+        "id": "reunite.cats",
+        "actionid": "spit.forge.cats",
+        "label": "Encounter",
+        "startdescription": "The Name revealed an expression of unexpected delight upon seeing his adorable colleague. Then the adorable Name jumped onto Judas's shoulder; it will leave for now.",
+        "extantreqs": {
+            "friendcatname": 1
+        },
+        "slots": [
+            {
+                "id": "needscats",
+                "label": "\"Cow Cat\"",
+                "required": {
+                    "friend.catname.moth": 1,
+                    "friendcatname": 1
+                },
+                "greedy": true
+            }
+        ],
+        "effects": {
+            "friendcatname": -99
+        },
+        "mutations": [
+            {
+                "filter": "friend.maccabee",
+                "mutate": "token.cowcat",
+                "level": 1
+            }
+        ],
+        "linked": [
+            {
+                "id": "reunite.cats"
+            }
+        ],
+        "warmup": 10
+        },
+        
+        {
+        "id": "speak.maccabee",
+        "alt$prepend": [
+            {
+            "id": "speak.maccabee.success.cat"
+            }
+        ]
+        },
+        {
+        "id": "speak.maccabee.success.cat",
+        "$extends": ["speak.maccabee.success"],
+        "requirements$add": {
+            "token.cowcat": 1
+        },
+        "effects$add": {
+            "token.cowcat": 1
+        },
+        "alt": [
+            {
+            "id": "contacting.warmaker.maccabee",
+            "additional": true,
+            "expulsion": {
+                "filter": {
+                    "token.cowcat": 1
+                },
+                "limit": 1
+            }
+            }
+        ]
+        },
+
+        {
+        "id": "contacting.warmaker.maccabee",
+        "alt": [
+            {
+            "id": "produce.letterfromwilhelm",
+            "additional": true,
+            "expulsion": {
+                "filter": {
+                    "token.cowcat": 1
+                },
+                "limit": 1
+            }
+            }
+        ]
+        },
+        {
+        "id": "produce.letterfromwilhelm",
+        "actionid": "exclaim.sh",
+        "warmup": 10,
+        "effects": {
+            "letter.fromwilhelm": 1
+        },
+        "furthermore": [
+                {
+                    "mutations": [
+                        {
+                            "filter": "letter.fromwilhelm",
+                            "mutate": "token.cowcat",
+                            "level": "token.cowcat"
+                        }
+                    ]
+                }
+            ]
+        },
+
+        {
+        "id": "duel.countdown.success.stopverbs.proterant",
+        "alt": [
+            {
+                "id": "duel.cats",
+                "additional": true
+            }
+        ]
+        },
+        {
+        "id": "duel.cats",
+        "actionid": "spit.moth.cats",
+        "label": "Audience?",
+        "startdescription": "I see \"Cow Cat\" arriving at the ritual site along with everyone else—",
+        "extantreqs": {
+            "token.cowcat": 1
+        },
+        "effects": {
+            "friend.catname.duel": 1
+        },
+        "warmup": 5
+        },
+
+        {
+        "id": "communicate.duel.cats",
+        "actionid": "communicate",
+        "label": "Seek advice from Cow Cat",
+        "startdescription": "I lower my head to seek advice from Cow Cat. \"Meow~\" it says, patting my shoulder with its paw. I feel some kind of power surge forth, and I feel refreshed and at ease~",
+        "requirements": {
+            "friend.catname.duel": 1
+        },
+        "effects": {
+            "friend.catname.duel": -99,
+            "mem.joy": 1,
+            "mem.revelation": 1,
+            "mem.rage": 1
+        },
+        "warmup": 10,
+        "craftable": true
+        },
+
+        {
+        "id": "duelwon.mutatewound.proterant",
+        "alt": [
+            {
+            "id": "mutatewound.duel.cats",
+            "additional": true
+            }
+        ]
+        },
+        {
+        "id": "mutatewound.duel.cats",
+        "actionid": "spit.moth.cats",
+        "label": "Victory",
+        "startdescription": "I see \"Cow Cat\" celebrating my victory by spinning its tail. It jumps up and pats my shoulder in approval; I know it will continue to help me.",
+        "extantreqs": {
+            "token.cowcat": 1
+        },
+        "effects": {
+            "friend.catname.moth": 1
+        },
+        "warmup": 15,
+        "furthermore": [
+        {
+            "target": "~/tabletop",
+            "mutations": [
+                {
+                    "filter": "token.cowcat",
+                    "mutate": "token.cowcat",
+                    "level": 0,
+                    "VFX": "CardBurn"
+                }
+            ]
+        }
+        ]
+        },
+        {
+        "id": "duelling.wounded.proterant",
+        "alt": [
+            {
+            "id": "wounded.duel.cats",
+            "additional": true
+            }
+        ]
+        },
+        {
+        "id": "wounded.duel.cats",
+        "actionid": "spit.moth.cats",
+        "label": "Disgrace",
+        "startdescription": "Almost at the same moment I was struck by the immortal's attack, Cow Cat vanished from my sight. I know it will not return.\n\n[You will no longer be able to receive Cow Cat's help.]",
+        "extantreqs": {
+            "token.cowcat": 1
+        },
+        "warmup": 15,
+        "furthermore": [
+        {
+            "target": "~/tabletop",
+            "mutations": [
+                {
+                    "filter": "token.cowcat",
+                    "mutate": "token.cowcat",
+                    "level": 0,
+                    "VFX": "CardBurn"
+                }
+            ]
+        }
+        ]
+        }
+    ]
+}
