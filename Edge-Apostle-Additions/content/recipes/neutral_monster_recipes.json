@@ -514,7 +514,12 @@
                     "mutate": "monster.victim",
                     "level": -1
                 }
-    ]
+    ],
+	"linked": [  
+		{
+		"id": "attackenemy.failure.kommando.retaliatory.versusmonster"
+	    }
+	] 
     },
 	
     {
@@ -648,23 +653,11 @@
 	"$extends" : ["enemy.doubleattack.1.startup.againstsoviets"],
 	"extantreqs": {},
 	"tablereqs": {},
-	"slots": [
-	    {
-		"id": "needsenemy",
-		"label": "Enemy",
-		"required": {
-		    "german": 1
-		},
-		"forbidden": {},
-		"greedy": true
-	    }
-	],
 	"linked": [
 	    {
 		"id": "enemy.targetothers"
 	    },
-	],
-	"warmup": 10
+	]
     },
 	
     {
@@ -821,6 +814,36 @@
                     "level": -1
                 }
     ]
+    },
+	
+    {
+	"id": "attackenemy.failure.kommando.retaliatory.versusmonster",
+	"$extends" : ["attackenemy.failure.kommando.retaliatory"],
+	"warmup" : 5,
+	"inductions": [
+	    {
+		"id": "kommando.counterattack.monster"
+	    }
+	]
+    },
+	
+    {
+	"id": "kommando.counterattack.monster",
+	"$extends" : ["enemy.targetothers.startup"],
+	"slots": [
+	    {
+		"id": "needsenemy",
+		"label": "Enemy",
+		"required": {
+		    "kommando.retaliatory": 1
+		},
+		"forbidden": {
+		    "remnant": 1
+		},
+		"greedy": true
+	    },
+	],
+	"warmup": 10
     }
 	
 ]
