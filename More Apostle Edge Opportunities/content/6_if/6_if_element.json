@@ -58,7 +58,7 @@
     {
 		"id": "worm.tool",
 		"label": "A jar of Worms",
-		"description": "<b>Very dangerous</b>—even the Hours might fall victim to it.",
+		"description": "<b>Very dangerous</b>—even the Hours might fall victim to it. What troubles me is that even if I abandon it, it will still return to my side.",
 		"aspects": {
 			"tool":1,
 			"contemplation":1,
@@ -96,6 +96,75 @@
 		"icon":"worm.walker",
 		"isAspect":true
 	},
-	
+    {
+		"id":"mark.player.win",
+		"isAspect":true,
+		"isHidden":true
+	},
+    {
+		"id":"mark.worm.win",
+		"isAspect":true,
+		"isHidden":true
+	},
+// 蠕虫爆发
+    {
+		"id":"killfoe.worm",
+		"isAspect":true,
+		"isHidden":true
+	},
+    {
+		"id":"mark.worm",
+		"xtriggers$add":{
+			"killfoe.worm":[{
+				"id": "killfoe",
+				"morpheffect": "trigger",
+                "level":1
+            }],
+		}
+	},
+    {
+		"id":"skill.deflect.exhausted",
+		"aspects$add": {
+			"legacyplotitem":1
+	    },		
+		"slots$prepend": [
+			{
+				"id": "worm.need1",
+				"actionid":"abandon",
+				"label": "Worm",
+				"required": {
+					"mark.worm":1,
+					"poison":1
+				},
+				"forbidden":{
+					"foe":1
+				}
+			},
+			{
+				"id": "worm.need2",
+				"actionid":"abandon",
+				"label": "Worm",
+				"required": {
+					"mark.worm":1,
+					"poison":1
+				},
+				"forbidden":{
+					"foe":1
+				}		
+			},			
+			{
+				"id": "worm.need3",
+				"actionid":"abandon",
+				"label": "Worm",
+				"required": {
+					"mark.worm":1,
+					"poison":1
+				},
+				"forbidden":{
+					"foe":1
+				}		
+			}
+		],
+	},		
 	]
 }

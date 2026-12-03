@@ -27,7 +27,7 @@
 		"actionid": "communicate",
 		"label": "Help Sylvia leave.",
 		"startdescription": "“Truly a kind soul,” Sylvia smiled and closed one eye. “I rarely keep my promises, but this time is different... Perhaps you could come along with us? Up to your, man-slayer.”",
-		"description": "In the instant a flake of snow fell, my sight was blinded. The next moment she had vanished, leaving behind only a jar of dying larvae and a buzzing in my mind: “You have already helped the Worms; those people will not let you off. Why not go further?After all, even the Colonel was once defeated by us.”",	
+		"description": "In the instant a flake of snow fell, my sight was blinded. The next moment she had vanished, leaving behind only a jar of dying larvae and a buzzing in my mind: “You have already helped the worm; those people will not let you off. Perhaps you can go further? Even if the worms are the common enemy of the world, their power is not.”",	
 		"requirements": {
 			"sylvia.worm":1
 		},
@@ -50,7 +50,7 @@
 	},
 // 守夜虫功能
     {
-		"id": "worm.get",
+		"id": "tool.getworm",
 		"actionid": "abandon",
 		"label": "Extract Worms from a Corpse",
 		"startdescription": "This jar of worms will teach the newcomers how to mind their manners—and then it will serve my purposes",
@@ -70,7 +70,7 @@
 			{
 				"filter":"worm.tool",
 				"mutate":"poison",
-				"level":1,
+				"level":2,
 				"additive":true
 			},
 		],		
@@ -87,7 +87,8 @@
 		"requirements": {
 			"worm.tool":1,
 			"poison":1,
-			"friend":1
+			"friend":1,
+			"mark.worm":-1
 		},
 		"mutations":[
 			{
@@ -107,15 +108,48 @@
 		"warmup":15
 	},
     {
+		"id": "foe.getworm",
+		"$priority": 999,
+		"actionid": "abandon",
+		"label": "Let the Worms Take Residence in My Enemy",
+		"startdescription": "I let the worms cling to my enemy without his noticing. This will make him harder to deal with, but in my eyes he has become more fragile.",
+		"description": "Done.",	
+		"requirements": {
+			"worm.tool":1,
+			"poison":1,
+			"foe":1,
+			"mortal":1,
+			"mark.worm":-1
+		},
+		"mutations":[
+			{
+				"filter":"foe",
+				"mutate":"mark.worm",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"worm.tool",
+				"mutate":"poison",
+				"level":-1,
+				"additive":true
+			},
+		],		
+		"craftable": true,
+		"warmup":15
+	},	
+    {
 		"id": "skill.getworm",
 		"$priority": 999,
 		"actionid": "abandon",
 		"label": "Defile the Colonel's Knowledge?",
-		"startdescription": "The worms' knowledge will become one with the Colonel's knowledge. When I use them, the cause of Nowhere shall grow ever greater.\n\n[This may prevent you from becoming the Colonel's pawn.]",
+		"startdescription": "The worms' knowledge will become one with the Colonel's. When I use them, the cause of Nowhere shall grow ever greater.\n\n[This may prevent you from becoming the Colonel's pawn.]",
 		"description": "Done.",	
 		"requirements": {
 			"worm.tool":1,
-			"poison":1
+			"poison":1,
+			"mark.worm.walker":-1,
+			"exhausted":-1
 		},
 		"grandreqs":{
 			"[lore]||[ascend.check]":1
@@ -134,18 +168,6 @@
 				"additive":true
 			},
 			{
-				"filter":"ascend.check",
-				"mutate":"mark.worm.walker",
-				"level":1,
-				"additive":true
-			},
-			{
-				"filter":"ascend.check",
-				"mutate":"ascend.check",
-				"level":-1,
-				"additive":true
-			},
-			{
 				"filter":"debilitation",
 				"mutate":"legacyplotitem",
 				"level":1,
@@ -157,12 +179,301 @@
 				"level":-1,
 				"additive":true
 			}			
-		],		
+		],
+        "linked": [
+			{
+				"id": "worm.control"
+            }
+        ],		
 		"craftable": true,
 		"warmup":15
 	},
-// 适配：上校3技艺的加强
-// 补丁：湖里也可以感染友军
+    {
+		"id": "worm.control",
+		"label": "The Worms' Backlash!",
+		"startdescription": "To the worms, the talents and knowledge I possess are too tempting. This has caused a small rebellion among them. If I don't do something, it may have consequences for the future.\n\n[You need to provide the corresponding Aspect to suppress the worms. As the number of times increases, the Aspect requirement will also rise.]",
+		"description": "They have calmed down for now. Hopefully no hidden dangers have been left behind.",	
+		"requirements": {
+			"ascend.check":1
+		},
+		"slots": [
+            {
+                "id": "worm.defend",
+                "label": "My choice",
+                "description": "The way to deal with Worms in the World—neither the Colonel nor the worms themselves know"
+            }
+        ],		
+		"mutations":[
+			{
+				"filter":"ascend.check",
+				"mutate":"mark.worm.walker",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"ascend.check",
+				"mutate":"mark.worm.win",
+				"level":"mark.worm.walker",
+				"additive":true
+			},			
+			{
+				"filter":"ascend.check",
+				"mutate":"ascend.check",
+				"level":-1,
+				"additive":true
+			}			
+		],
+        "alt": [
+			{
+				"id": "worm.control.defeated"
+            }
+        ],
+		"warmup":15
+	},
+    {
+		"id": "worm.control.defeated",
+		"label": "Suppress the Worms",
+		"startdescription": "These worms gradually go limp, drained of strength. I think they will not resist again.",
+		"description": "These worms gradually go limp, drained of strength. I think they will not resist again.",
+		"grandreqs":{
+			"heart":"1+[~/extant:mark.worm.walker]*2"
+		},	
+		"mutations":[
+			{
+				"filter":"ascend.check",
+				"mutate":"mark.worm.walker",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"ascend.check",
+				"mutate":"mark.player.win",
+				"level":"mark.worm.walker",
+				"additive":true
+			},
+			{
+				"filter":"ascend.check",
+				"mutate":"ascend.check",
+				"level":-1,
+				"additive":true
+			}			
+		],
+		"warmup":15
+	},	
+// 上校3技艺的加强
+    {
+		"id": "worm.active.strong",
+        "actionId": "wormtime",
+		"label": "Worm Invasion!",
+		"startdescription": "The corpses scrambled to their feet, and amid the din they raised, the worms quietly infected the enemy forces.",
+		"requirements": {
+			"mark.worm.walker":1
+		},
+		"slots": [
+			{
+				"id": "foe.need1",
+				"required": {
+					"foe":1
+				},
+				"forbidden":{
+					"mark.worm":1,					
+					"mark.worm.slain":1,
+					"worm.walker":1							
+				},
+				"greedy":true				
+			},
+			{
+				"id": "foe.need2",
+				"required": {
+					"foe":1
+				},
+				"forbidden":{
+					"mark.worm":1,					
+					"mark.worm.slain":1,
+					"worm.walker":1							
+				},
+				"greedy":true	
+			},			
+			{
+				"id": "foe.need3",
+				"required": {
+					"foe":1
+				},
+				"forbidden":{
+					"mark.worm":1,					
+					"mark.worm.slain":1,
+					"worm.walker":1							
+				},
+				"greedy":true				
+			}
+		],
+		"mutations":[
+			{
+				"filter":"mark.worm",
+				"mutate":"mark.worm",
+				"level":-1,
+				"additive":true
+			},		
+			{
+				"filter":"foe",
+				"mutate":"mark.worm",
+				"level":1,
+				"additive":true
+			},
+		],
+		"linked":[
+			{
+				"id":"worm.active.strong.next",
+				"chance":40			
+			}
+		],
+		"warmup":10
+	},
+    {
+		"id": "abandon.skill.raisedead",
+        "alt$prepend": [
+			{
+				"id": "worm.active.strong",
+				"additional":true
+            }
+        ],
+	},
+    {
+		"id": "worm.active.strong.next",
+		"slots": [
+			{
+				"id": "foe.need1",
+				"required": {
+					"foe":1
+				},
+				"forbidden":{
+					"mark.worm":1,					
+					"mark.worm.slain":1,
+					"worm.walker":1							
+				},
+				"greedy":true				
+			},
+			{
+				"id": "foe.need2",
+				"required": {
+					"foe":1
+				},
+				"forbidden":{
+					"mark.worm":1,					
+					"mark.worm.slain":1,
+					"worm.walker":1							
+				},
+				"greedy":true	
+			},			
+			{
+				"id": "foe.need3",
+				"required": {
+					"foe":1
+				},
+				"forbidden":{
+					"mark.worm":1,					
+					"mark.worm.slain":1,
+					"worm.walker":1							
+				},
+				"greedy":true				
+			}
+		],
+		"mutations":[
+			{
+				"filter":"mark.worm",
+				"mutate":"mark.worm",
+				"level":-1,
+				"additive":true
+			},		
+			{
+				"filter":"foe",
+				"mutate":"mark.worm",
+				"level":1,
+				"additive":true
+			},
+		],
+		"linked":[
+			{
+				"id":"worm.active.strong.next",
+				"chance":40			
+			}
+		],
+		"warmup":10
+	},	
+    {
+		"id": "worm.attack",
+		"label": "Worm Outbreak!",
+		"startdescription": "My forces are inspired, charging bravely onto the battlefield, and the worms too feel the time has come—time to devour their hosts.",
+		"description": "“Enjoy the fruits of the victory we bring you, man-slayer.”",
+		"requirements": {
+			"mark.worm.walker":1
+		},		
+		"xpans": { 
+			"killfoe.worm": 1 
+		},
+		"warmup":5
+	},	
+    {
+		"id": "abandon.skill.refreshexhausted",
+        "linked$prepend": [
+			{
+				"id": "worm.attack"
+            }
+        ],
+    },
+    {
+		"id": "skill.deflect.recover",
+		"actionid":"abandon",
+		"label": "Command the Worms to Restore My Body",
+		"startdescription": "The worms' vitality is so tenacious that even the Hours are astonished. With their help, I will soon be able to perform this skill again.\n\n[three portions of worms or poison are needed.]",
+		"description": "My bones crunch and crack, and my flesh writhes in a slick, sticky manner. I doubt I will ever get used to this sensation, no matter how many times it happens.",
+		"requirements":{
+			"skill.deflect.exhausted":1,
+			"mark.worm.walker":1
+		},
+		"craftable": false,
+		"hintonly":true
+    },
+    {
+		"id": "skill.deflect.recover.worm",
+		"$extends":["skill.deflect.recover"],
+		"requirements":{
+			"skill.deflect.exhausted":1,
+			"mark.worm.walker":1,
+			"mark.worm":3
+		},	
+		"effects":{
+			"mark.worm":-3,
+			"trauma":2
+		},
+		"aspects":{
+			"refresh":1
+		},
+		"craftable": true,
+		"hintonly":false,
+		"warmup":1
+    },
+    {
+		"id": "skill.deflect.recover.poison",
+		"$extends":["skill.deflect.recover.worm"],
+		"requirements":{
+			"skill.deflect.exhausted":1,
+			"mark.worm.walker":1,
+			"poison":3
+		},
+		"effects":{
+			"trauma":1
+		},		
+		"mutations":[
+			{
+				"filter":"worm.tool",
+				"mutate":"poison",
+				"level":-3,
+				"additive":true
+			}
+		]
+    },	
+// 湖里也可以感染友军
     {
 		"id": "hint.abandon.ally.lake",
 		"requirements$add":{
@@ -170,40 +481,26 @@
 		},
 	},
 
-// 补丁：蠕虫季节不吸蠕虫行者
+// 蠕虫季节不吸蠕虫行者
     {
 		"id": "worm.infect",
-		"slots": [
-			{
-				"id": "mortal.need1",
+		"slots$listEdit":{
+			"0$dictedit":{
 				"forbidden$add":{
 					"worm.walker":1	
 				}			
 			}
-		]
+		}
 	},
     {
 		"id": "worm.active",
-		"slots": [
-			{
-				"id": "mortal.need1",
-				"forbidden$add":{
-					"worm.walker":1	
-				}			
-			},
-			{
-				"id": "mortal.need2",
-				"forbidden$add":{
-					"worm.walker":1	
-				}	
-			},			
-			{
-				"id": "mortal.need3",
+		"slots$listEdit":{		
+			"2$dictedit":{
 				"forbidden$add":{
 					"worm.walker":1	
 				}				
 			}
-		]
+		}
 	},
 	]
 }
