@@ -46,7 +46,10 @@
       },
       "linked": [
         {
-          "id": "communicate.nimianefavour.*"
+          "id": "communicate.nimianefavour.provisions"
+        },
+        {
+          "id": "communicate.nimianefavour.memory"
         }
       ],
       "craftable": true,
@@ -103,20 +106,24 @@
     },
     {
       "id": "communicate.goldsheep.hint.b",
-      "$extends": ["communicate.goldsheep.hint.c"],
+      "actionid": "communicate",
+      "label": "About the Commission",
       "startdescription": "As if still running through an old dream, the sound lingers. Does the lake-dweller yearn to recall the days of freedom?",
       "requirements": {
           "commissionarticlespirit_heart": 1,
           "friend.goldsheep": 1
-      }
+      },
+      "hintonly": true
     },
     {
       "id": "communicate.goldsheep.hint.a",
-      "$extends": ["communicate.goldsheep.hint.c"],
+      "actionid": "communicate",
+      "label": "About the Commission",
       "startdescription": "“Vitality” – I chew the word like an unripe fruit. Is it the surging of blood? The beat that will not stop? What is it that is like Heart, and like a drum? The lake can no longer be entered, but the sword-keeper has left me an opening – a throwable object can send the offering into the lake's heart. I look toward the beasts on the hillside.",
       "requirements": {
           "commissionarticlespirit_heart": 1
-      }
+      },
+      "hintonly": true
     },
 
     {
@@ -360,7 +367,19 @@
       },
       "linked": [
           {
-            "id": "pillar.serpent.purple.hintdesc.*"
+            "id": "pillar.serpent.purple.hintdesc.lore"
+          },
+          {
+            "id": "pillar.serpent.purple.hintdesc.debilitations"
+          },
+          {
+            "id": "pillar.serpent.purple.hintdesc.ebrehel"
+          },
+          {
+           "id": "pillar.serpent.purple.hintdesc.medusa"
+          },
+          {
+            "id": "pillar.serpent.purple.hintdesc.musvashir"
           },
           {
            "id": "obdurant.clearagain"
@@ -1072,7 +1091,6 @@
           "mission.tomoriserpent.c": 1
       },
       "extantreqs": {
-        "obdurant.story": 1,
         "pillar.serpent.purple": -1,
         "tool.serpent.knock": -1
       },
@@ -1127,9 +1145,6 @@
           "promise": -1,
           "missiontomoriserpent": 1
       },
-      "extantreqs": {
-        "obdurant.story": 1
-      },
       "slots": [
         {
           "id": "needssupplies",
@@ -1173,9 +1188,6 @@
       "requirements": {
           "shrinemotherofants": 1,
           "op.motherofants": 1
-      },
-      "extantreqs": {
-        "obdurant.story": 1
       },
       "slots": [
         {
@@ -1263,9 +1275,6 @@
           "shrinemotherofants": 1,
           "friend.poisoning": 1
       },
-      "extantreqs": {
-        "obdurant.story": 1
-      },
       "slots": [
         {
           "id": "needssupplies",
@@ -1321,9 +1330,6 @@
           "shrinemotherofants": 1,
           "influenceknockg": 1
       },
-      "extantreqs": {
-        "obdurant.story": 1
-      },
       "aspects": {
         "refresh": 1
       },
@@ -1362,9 +1368,6 @@
       "requirements": {
           "shrinemotherofants": 1,
           "influenceknocke": 1
-      },
-      "extantreqs": {
-        "obdurant.story": 1
       },
       "aspects": {
         "refresh": 1
@@ -1438,9 +1441,6 @@
           "shrinemotherofants": 1,
           "influenceknockc": 1
       },
-      "extantreqs": {
-        "obdurant.story": 1
-      },
       "aspects": {
         "refresh": 1
       },
@@ -1512,9 +1512,6 @@
       "requirements": {
           "shrinemotherofants": 1,
           "influenceknock": 1
-      },
-      "extantreqs": {
-        "obdurant.story": 1
       },
       "aspects": {
         "refresh": 1
@@ -1588,9 +1585,6 @@
       "requirements": {
           "shrinemotherofants": 1,
           "knock": 1
-      },
-      "extantreqs": {
-        "obdurant.story": 1
       },
       "alt": [
         {
@@ -1858,7 +1852,37 @@
       ],
       "alt": [
         {
-          "id": "abandon.makestrongerwinter.*"
+          "id": "abandon.makestrongerwinter.winterweapon"
+        },
+        {
+          "id": "abandon.makestrongerwinter.wintertool"
+        },
+        {
+          "id": "abandon.makestrongerwinter.winterfriend"
+        },
+        {
+          "id": "abandon.makestrongerwinter.wounded"
+        },
+        {
+          "id": "abandon.makestrongerwinter.remnant"
+        },
+        {
+          "id": "abandon.makestrongerwinter.op.1"
+        },
+        {
+          "id": "abandon.makestrongerwinter.op.2"
+        },
+        {
+          "id": "abandon.makestrongerwinter.op.3"
+        },
+        {
+          "id": "abandon.makestrongerwinter.no.1"
+        },
+        {
+          "id": "abandon.makestrongerwinter.no.2"
+        },
+        {
+          "id": "abandon.makestrongerwinter.no.3"
         }
       ],
       "craftable": true,
@@ -1875,49 +1899,69 @@
         "morewinter": 1
       },
       "effects": {
-        "weapon": -1,
-		"tool": -1,
-		"friend": -1,
-		"wounded": -1,
-		"remnant": -1,
-		"op": -1
+        "weapon": -1
       }
     },
     {
       "id": "abandon.makestrongerwinter.wintertool",
-      "$extends": ["abandon.makestrongerwinter.winterweapon"],
+      "label": "Fill the Oil of Grey Dawn",
+      "startdescription": "I place them together in a black box; when I open it again, there is a crack at the bottle's mouth, but it is done.",
       "requirements": {
           "tool": 1
+      },
+      "aspects": {
+        "morewinter": 1
+      },
+      "effects": {
+        "tool": -1
       }
     },
     {
       "id": "abandon.makestrongerwinter.winterfriend",
-      "$extends": ["abandon.makestrongerwinter.winterweapon"],
+      "label": "Fill the Oil of Grey Dawn",
       "startdescription": "First I press my mouth to the bottle's mouth, then my breath, my tears... then it is done.",
       "requirements": {
           "wounded": -1,
           "friend": 1
+      },
+      "aspects": {
+        "morewinter": 1
+      },
+      "effects": {
+        "friend": -1
       }
     },
     {
       "id": "abandon.makestrongerwinter.wounded",
-      "$extends": ["abandon.makestrongerwinter.winterweapon"],
+      "label": "Fill the Oil of Grey Dawn",
       "startdescription": "My brother is not dead, but his blood still carries a chill.",
       "requirements": {
           "wounded": 1
+      },
+      "aspects": {
+        "upwinter": 1
+      },
+      "effects": {
+        "wounded": -1
       }
     },
     {
       "id": "abandon.makestrongerwinter.remnant",
-      "$extends": ["abandon.makestrongerwinter.winterweapon"],
+      "label": "Fill the Oil of Grey Dawn",
       "startdescription": "I smash the teeth of this corpse and grind them to powder.",
       "requirements": {
           "remnant": 1
+      },
+      "aspects": {
+        "upwinter": 1
+      },
+      "effects": {
+        "remnant": -1
       }
     },
     {
       "id": "abandon.makestrongerwinter.op.1",
-      "$extends": ["abandon.makestrongerwinter.winterweapon"],
+      "label": "Fill the Oil of Grey Dawn",
       "startdescription": "The air is filled with the breath of Winter.",
       "requirements": {
           "op": 1,
@@ -1926,24 +1970,41 @@
       },
       "aspects": {
         "upwinter": 1
+      },
+      "effects": {
+        "op": -1
       }
     },
     {
       "id": "abandon.makestrongerwinter.op.2",
-      "$extends": ["abandon.makestrongerwinter.op.1"],
+      "label": "Fill the Oil of Grey Dawn",
+      "startdescription": "The air is filled with the breath of Winter.",
       "requirements": {
           "op": 1,
           "winter": 10,
           "supplies.serpent.winter.2": 1
+      },
+      "aspects": {
+        "upwinter": 1
+      },
+      "effects": {
+        "op": -1
       }
     },
     {
       "id": "abandon.makestrongerwinter.op.3",
-      "$extends": ["abandon.makestrongerwinter.op.1"],
+      "label": "Fill the Oil of Grey Dawn",
+      "startdescription": "The air is filled with the breath of Winter.",
       "requirements": {
           "op": 1,
           "winter": 12,
           "supplies.serpent.winter.3": 1
+      },
+      "aspects": {
+        "upwinter": 1
+      },
+      "effects": {
+        "op": -1
       }
     },
     {
@@ -1957,7 +2018,8 @@
     },
     {
       "id": "abandon.makestrongerwinter.no.2",
-      "$extends": ["abandon.makestrongerwinter.no.1"],
+      "label": "This Won't Work",
+      "startdescription": "I bring it near the bottle's mouth. The solution remains unmoved.",
       "requirements": {
           "winter": 5,
           "supplies.serpent.winter.2": 1
@@ -1965,7 +2027,8 @@
     },
     {
       "id": "abandon.makestrongerwinter.no.3",
-      "$extends": ["abandon.makestrongerwinter.no.1"],
+      "label": "This Won't Work",
+      "startdescription": "I bring it near the bottle's mouth. The solution remains unmoved.",
       "requirements": {
           "winter": 7,
           "supplies.serpent.winter.3": 1
@@ -2047,7 +2110,13 @@
       ],
       "alt": [
         {
-          "id": "produce.motherofantsveneration.*"
+          "id": "produce.motherofantsveneration.air"
+        },
+        {
+          "id": "produce.motherofantsveneration.mech"
+        },
+        {
+          "id": "produce.motherofantsveneration.side"
         }
       ],
       "mutations": [
@@ -2076,20 +2145,33 @@
     },
     {
       "id": "produce.motherofantsveneration.mech",
-      "$extends": ["motherofantsveneration.air"],
+      "label": "A Second Believer",
       "startdescription": "After our people return from the church, they paint crude crosses on the gun barrels with white paint.",
       "requirements": {
         "edge": 12
-      }
+      },
+      "mutations": [
+          {
+            "filter": "friend",
+            "mutate": "friend.motherofants",
+            "level": 1
+          }
+      ]
     },
     {
       "id": "produce.motherofantsveneration.side",
-      "$extends": ["motherofantsveneration.air"],
-      "requirements": {},
+      "label": "A Second Believer",
       "startdescription": "After our people return from the church, they pin small crosses between their collars.",
       "grandReqs": {
         "([moth] || [knock] || [grail]) >= 4": 1
-      }
+      },
+      "mutations": [
+          {
+            "filter": "friend",
+            "mutate": "friend.motherofants",
+            "level": 1
+          }
+      ]
     },
     {
       "id": "produce.motherofantsshadow",
@@ -2114,11 +2196,7 @@
           {
             "id": "ascendname.colonel.namenotlove"
           }
-      ]
-    },
-
-    {
-      "id": "operate.endinginitiate",
+      ],
       "linked$append": [
           {
             "id": "ascendname.loveing"
@@ -2444,29 +2522,75 @@
     },
     {
       "id": "produce.diary.tomoriserpent.2",
-      "$extends": ["produce.diary.tomoriserpent.1"],
       "actionid": "pit.underling.attack.success",
+      "label": "Far from the Battlefield",
+      "startdescription": "The peace of this moment is temporary; stillness makes my thoughts fly, so I write in my diary.",
       "extantreqs": {
         "talkwithtomoriserpent": 1,
         "diary.tomoriserpent.b": -1,
         "german": 1
       },
+      "tablereqs": {
+        "haspolevaya": 1
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "slots": [
+        {
+          "id": "needssupplies",
+          "label": "Weeping Maiden",
+          "required": {
+            "haspolevaya": 1
+          },
+          "greedy": true
+        }
+      ],
       "effects": {
         "diary.tomoriserpent.b": 1
-      }
+      },
+      "linked": [
+        {
+          "id": "produce.diary.tomoriserpent.all"
+        }
+      ],
+      "warmup": 10
     },
     {
       "id": "produce.diary.tomoriserpent.3",
-      "$extends": ["produce.diary.tomoriserpent.1"],
       "actionid": "spit.lantern",
+      "label": "Far from the Battlefield",
+      "startdescription": "The peace of this moment is temporary; stillness makes my thoughts fly, so I write in my diary.",
       "extantreqs": {
         "talkwithtomoriserpent": 1,
         "diary.tomoriserpent.c": -1,
         "german": 1
       },
+      "tablereqs": {
+        "haspolevaya": 1
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "slots": [
+        {
+          "id": "needssupplies",
+          "label": "Weeping Maiden",
+          "required": {
+            "haspolevaya": 1
+          },
+          "greedy": true
+        }
+      ],
       "effects": {
         "diary.tomoriserpent.c": 1
-      }
+      },
+      "linked": [
+        {
+          "id": "produce.diary.tomoriserpent.all"
+        }
+      ],
+      "warmup": 10
     },
     {
       "id": "produce.diary.tomoriserpent.all",
@@ -2598,11 +2722,19 @@
     },
     {
       "id": "communicate.tomoriserpent.romanticinterest.0.fire.winter",
-      "$extends": ["communicate.tomoriserpent.romanticinterest.0.fire.forge"],
       "label": "Frost Covers the Fire",
       "requirements": {
         "winter": 4
-      }
+      },
+      "effects": {
+        "hindrance": -1,
+        "op.time.night": 1
+      },
+      "linked": [
+        {
+          "id": "communicate.tomoriserpent.romanticinterest.0.night"
+        }
+      ]
     },
     {
       "id": "communicate.tomoriserpent.romanticinterest.0.night",
@@ -2690,7 +2822,6 @@
     },
     {
       "id": "communicate.tomoriserpent.romanticinterest.3",
-      "$extends": ["communicate.tomoriserpent.romanticinterest.2"],
       "actionid": "communicate",
       "label": "Spending Time: Grief",
       "startdescription": "She sits with me under a massive rock in the wilderness; her tears still do not stop... I don't understand why she keeps crying.\n\nWe talk longer than ever before. In the end, I weep too. Loneliness is no longer loneliness, rest no longer rest.",
@@ -2701,12 +2832,27 @@
       "requirements": {
         "haspolevaya": 1,
         "mem.grief": 1
-      }
+      },
+      "mutations": [
+          {
+            "filter": "haspolevaya",
+            "mutate": "romanticinterest",
+            "level": 1,
+            "additive": true
+          }
+      ],
+      "linked": [
+        {
+          "id": "communicate.tomoriserpent.romanticinterest.all"
+        }
+      ],
+      "maxexecutions": 1,
+      "warmup": 30,
+      "craftable": true
     },
-	
     {
       "id": "communicate.tomoriserpent.romanticinterest.4",
-      "$extends": ["communicate.tomoriserpent.romanticinterest.2"],
+      "actionid": "communicate",
       "label": "Spending Time: Joy",
       "startdescription": "She takes me along the dry riverbeds, showing me the smooth marks on the ground, and the ways of serpents – as if introducing herself... Then a wind suddenly rises – the homeless wind cast out of the sky during the Heaven War.\n\nWe stand for a moment; the wind dies, and a flare rises in the distance, radiating light. Every hollow on the ground bursts into colours unseen in ordinary night. She stands still, gazing, unmoving for a long time.",
       "extantreqs": {
@@ -2716,12 +2862,27 @@
       "requirements": {
         "haspolevaya": 1,
         "mem.joy": 1
-      }
+      },
+      "mutations": [
+          {
+            "filter": "haspolevaya",
+            "mutate": "romanticinterest",
+            "level": 1,
+            "additive": true
+          }
+      ],
+      "linked": [
+        {
+          "id": "communicate.tomoriserpent.romanticinterest.all"
+        }
+      ],
+      "maxexecutions": 1,
+      "warmup": 30,
+      "craftable": true
     },
-	
     {
       "id": "communicate.tomoriserpent.romanticinterest.5",
-      "$extends": ["communicate.tomoriserpent.romanticinterest.2"],
+      "actionid": "communicate",
       "label": "Spending Time: Calm",
       "startdescription": "She takes me to the empty forest in the early morning; the distance between us is only a bullet's length. The snow of the Caucasus covers the fire in my heart – white forest, white hills, white eyes.\n\nWhen the cold white sun rises and melts the ice and snow, all becomes my silence – at least part of it.",
       "extantreqs": {
@@ -2731,12 +2892,27 @@
       "requirements": {
         "haspolevaya": 1,
         "mem.calm": 1
-      }
+      },
+      "mutations": [
+          {
+            "filter": "haspolevaya",
+            "mutate": "romanticinterest",
+            "level": 1,
+            "additive": true
+          }
+      ],
+      "linked": [
+        {
+          "id": "communicate.tomoriserpent.romanticinterest.all"
+        }
+      ],
+      "maxexecutions": 1,
+      "warmup": 30,
+      "craftable": true
     },
-	
     {
       "id": "communicate.tomoriserpent.romanticinterest.6",
-      "$extends": ["communicate.tomoriserpent.romanticinterest.2"],
+      "actionid": "communicate",
       "label": "Gift: The Stone that Holds a Secret",
       "startdescription": "I place this stone in her palm. She weighs the secret in her arms, then runs her teeth across its surface, as if to scrape new patterns from the old object. She closes her eyes and presses the stone to her ear, listening for its pulse. After a long while, she whispers, “Thank you.” I nod. She hides the stone in her clothes. Who in this world does not have a secret they cannot tell? Let alone a maiden on the battlefield.",
       "extantreqs": {
@@ -2768,12 +2944,19 @@
             "level": 1,
             "additive": true
           }
-      ]
+      ],
+      "linked": [
+        {
+          "id": "communicate.tomoriserpent.romanticinterest.all"
+        }
+      ],
+      "maxexecutions": 1,
+      "warmup": 30,
+      "craftable": true
     },
-	
     {
       "id": "communicate.tomoriserpent.romanticinterest.7",
-      "$extends": ["communicate.tomoriserpent.romanticinterest.2"],
+      "actionid": "communicate",
       "label": "Spending Time: A Melodious Violin",
       "startdescription": "I open the case, take out the violin, set it to my neck with affected formality, and whistle a tuneless song. She is startled at first, then laughs and demands to learn. I hand her the violin; she imitates my posture, brings her lips close, but only lets out a hissing breath – like a young serpent. Undeterred, she tries again, making a short chirping sound, like a fledgling. Finally, her face flushed, the violin nearly slipping from her shoulder, she returns it to me. I take it, put it back in the case, and close it. The music never truly sounded, but I heard a song of no strings.",
       "extantreqs": {
@@ -2782,12 +2965,27 @@
       "requirements": {
         "haspolevaya": 1,
         "tool.grail": 1
-      }
+      },
+      "mutations": [
+          {
+            "filter": "haspolevaya",
+            "mutate": "romanticinterest",
+            "level": 1,
+            "additive": true
+          }
+      ],
+      "linked": [
+        {
+          "id": "communicate.tomoriserpent.romanticinterest.all"
+        }
+      ],
+      "maxexecutions": 1,
+      "warmup": 30,
+      "craftable": true
     },
-	
     {
       "id": "communicate.tomoriserpent.romanticinterest.8",
-      "$extends": ["communicate.tomoriserpent.romanticinterest.6"],
+      "actionid": "communicate",
       "label": "Gift: A Suspicious Key",
       "startdescription": "I take out a thin cord and thread it through the key's ring. She lowers her head, eagerly rubbing her neck against my hand – like a keyhole yearning for a key. I order her to sit still. The wound on my hand makes knotting difficult, so I hold the cord's end between my teeth, my lips brushing the back of her neck – a cool touch, like that of an old cellar door-knocker. When we face each other again, I still hold a strand of her hair between my teeth, and an unspoken word.",
       "extantreqs": {
@@ -2796,6 +2994,9 @@
       "requirements": {
         "haspolevaya": 1,
         "tool.knock": 1
+      },
+      "effects": {
+        "tool": -1
       },
       "mutations": [
           {
@@ -2816,11 +3017,19 @@
             "level": 1,
             "additive": true
           }
-      ]
+      ],
+      "linked": [
+        {
+          "id": "communicate.tomoriserpent.romanticinterest.all"
+        }
+      ],
+      "maxexecutions": 1,
+      "warmup": 30,
+      "craftable": true
     },
     {
       "id": "communicate.tomoriserpent.romanticinterest.9",
-      "$extends": ["communicate.tomoriserpent.romanticinterest.2"],
+      "actionid": "communicate",
       "label": "Spending Time: Cat",
       "startdescription": "A cat saunters to the edge of the camp; neither of us appeals to it. It challenges my authority. I engage in a silent little struggle with the cat. It bristles, hissing at me. The maiden, perhaps to protect me, leans down and hisses back at the cat. The wind passes between us; someone plucks an invisible string. I hiss too. Then coarse laughter erupts from a corner of the camp.",
       "extantreqs": {
@@ -2830,7 +3039,23 @@
       "requirements": {
         "haspolevaya": 1,
         "op.cat": 1
-      }
+      },
+      "mutations": [
+          {
+            "filter": "haspolevaya",
+            "mutate": "romanticinterest",
+            "level": 1,
+            "additive": true
+          }
+      ],
+      "linked": [
+        {
+          "id": "communicate.tomoriserpent.romanticinterest.all"
+        }
+      ],
+      "maxexecutions": 1,
+      "warmup": 30,
+      "craftable": true
     },
     {
       "id": "communicate.tomoriserpent.romanticinterest.all",
@@ -3425,6 +3650,16 @@
       }
     },
     {
+      "id": "command.abandon.ally.pre",
+	    "$depends": [ "3689276375" ],
+      "extantreqs$add": {
+        "underground.here": -1
+      },
+      "requirements": {
+          "uqpolevaya": -1
+      }
+    },
+    {
       "id": "abandon.ally",
       "extantreqs$add": {
         "underground.here": -1
@@ -3626,12 +3861,20 @@
     },
     {
       "id": "explode.serpentcave.first.forge",
-	"$extends" : ["explode.serpentcave.first.heart"],
       "label": "Pass with Power of Forge",
       "startdescription": "We are practical – we will clear the obstacles.",
       "requirements": {
         "forge": 6
-      }
+      },
+      "effects": {
+        "progression": 1,
+        "hindrance": -1
+      },
+      "linked": [
+        {
+          "id": "explode.serpentcave.second.pre"
+        }
+      ]
     },
     {
       "id": "explode.serpentcave.first.false",
@@ -3725,12 +3968,20 @@
     },
     {
       "id": "explode.serpentcave.second.forge",
-	"$extends" : ["explode.serpentcave.second.knock"],
       "label": "Pass with Power of Forge",
       "startdescription": "We have the great power of Forge; we break down the door; we are meant to pass.",
       "requirements": {
         "forge": 8
-      }
+      },
+      "effects": {
+        "progression": 1,
+        "hindrance": -1
+      },
+      "linked": [
+        {
+          "id": "explode.serpentcave.third.pre"
+        }
+      ]
     },
     {
       "id": "explode.serpentcave.second.false",
@@ -3827,21 +4078,37 @@
     },
     {
       "id": "explode.serpentcave.third.grail",
-	"$extends" : ["explode.serpentcave.third.heart"],
       "label": "Pass with Power of Grail",
       "startdescription": "Flesh is red; what fear of blood? The miasma cannot penetrate us.",
       "requirements": {
         "grail": 10
-      }
+      },
+      "effects": {
+        "progression": 1,
+        "hindrance": -1
+      },
+      "linked": [
+        {
+          "id": "explode.serpentcave.last.pre"
+        }
+      ]
     },
     {
       "id": "explode.serpentcave.third.winter",
-	"$extends" : ["explode.serpentcave.third.heart"],
       "label": "Pass with Power of Winter",
       "startdescription": "Remain silent, hold your breath. The miasma cannot penetrate us.",
       "requirements": {
         "winter": 10
-      }
+      },
+      "effects": {
+        "progression": 1,
+        "hindrance": -1
+      },
+      "linked": [
+        {
+          "id": "explode.serpentcave.last.pre"
+        }
+      ]
     },
     {
       "id": "explode.serpentcave.third.false",
