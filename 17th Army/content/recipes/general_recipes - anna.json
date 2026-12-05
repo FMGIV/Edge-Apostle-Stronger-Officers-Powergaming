@@ -1,0 +1,1720 @@
+{
+  "recipes": [
+    {
+      "id": "banish.deadmilitia.knock",
+      "actionid": "operate",
+      "label": "Annihilate the Enemy's Last Remnants",
+      "startdescription": "Sometimes, you need to say it to someone twice.",
+      "description": "They are dead—and this time, they will not rise again.",
+      "requirements": {
+          "foe.deadmilitia.reviving": 1,
+          "knock": 6
+      },
+      "aspects": {
+          "follower_scar_knock": 1,
+          "fatiguing": 1
+      },
+      "craftable": true,
+      "warmup": 30
+    },
+    {
+      "id": "banish.deadmilitia.edge",
+      "actionid": "operate",
+      "label": "Annihilate the Enemy's Last Remnants",
+      "startdescription": "Sometimes, you need to say it to someone twice.",
+      "description": "They are dead—and this time, they will not rise again.",
+      "requirements": {
+          "foe.deadmilitia.reviving": 1,
+          "edge": 6
+      },
+      "aspects": {
+          "follower_scar_edge": 1,
+          "fatiguing": 1
+      },
+      "craftable": true,
+      "warmup": 30
+    },
+    {
+      "id": "banish.deadmilitia.winter",
+      "actionid": "operate",
+      "label": "Annihilate the Enemy's Last Remnants",
+      "startdescription": "Sometimes, you need to say it to someone twice.",
+      "description": "They are dead—and this time, they will not rise again.",
+      "requirements": {
+          "foe.deadmilitia.reviving": 1,
+          "winter": 6
+      },
+      "aspects": {
+          "follower_scar_winter": 1,
+          "fatiguing": 1
+      },
+      "craftable": true,
+      "warmup": 30
+    },
+
+    {
+      "id": "attackenemy.lantern.uqsniezana",
+      "actionid": "operate",
+      "label": "Proof of Strength?",
+      "startdescription": "It is time. I will use all my strength to prove to the Nun that I am worthy of the bitter winter's recognition.",
+      "requirements": {
+          "uqsniezana": 1,
+          "foe": 1,
+          "provisions": 1,
+          "needslantern": 1,
+          "lantern": "needslantern"
+      },
+      "extantreqs": {
+        "guardnun": -1
+      },
+      "craftable": true,
+      "warmup": 30,
+      "linked": [
+          {
+            "id": "resilient.survived",
+            "chance": 30
+          },
+          {
+            "id": "attackenemy.success.uqsniezana"
+          }
+      ]
+    },
+    {
+      "id": "attackenemy.winter.uqsniezana",
+      "actionid": "operate",
+      "label": "Proof of Strength?",
+      "startdescription": "It is time. I will use all my strength to prove to the Nun that I am worthy of the bitter winter's recognition.",
+      "requirements": {
+          "uqsniezana": 1,
+          "foe": 1,
+          "provisions": 1,
+          "needswinter": 1,
+          "winter": "needswinter"
+      },
+      "extantreqs": {
+        "guardnun": -1
+      },
+      "craftable": true,
+      "warmup": 30,
+      "linked": [
+          {
+            "id": "resilient.survived",
+            "chance": 30
+          },
+          {
+            "id": "attackenemy.success.uqsniezana"
+          }
+      ]
+    },
+    {
+      "id": "attackenemy.heart.uqsniezana",
+      "actionid": "operate",
+      "label": "Proof of Strength?",
+      "startdescription": "It is time. I will use all my strength to prove to the Nun that I am worthy of the bitter winter's recognition.",
+      "requirements": {
+          "uqsniezana": 1,
+          "foe": 1,
+          "provisions": 1,
+          "needsheart": 1,
+          "heart": "needsheart"
+      },
+      "extantreqs": {
+        "guardnun": -1
+      },
+      "craftable": true,
+      "warmup": 30,
+      "linked": [
+          {
+            "id": "resilient.survived",
+            "chance": 30
+          },
+          {
+            "id": "attackenemy.success.uqsniezana"
+          }
+      ]
+    },
+    {
+      "id": "attackenemy.success.uqsniezana",
+      "label": "Proof of Strength",
+      "startdescription": "The barrier of dim light and ice and snow trembles and shatters. The Nun waves the candlestick in her hand, and her subordinates retreat one by one, disappearing into the wind and snow. Then she lifts her veil and smiles at me.",
+      "aspects": {
+          "killfoe": 1,
+          "fatiguing": 1
+      },
+      "achievements": [
+          "achievements.fightwithnunanna"
+      ]
+    },
+    {
+      "id": "attackenemy.uqsniezana.hint",
+      "actionid": "operate",
+      "label": "Plan an attack on the enemy?",
+      "startdescription": "Our target is still protected.\n\n[The Nun is guarded by the servants of the Sun-in-Rags. I will not be able to attack the Nun until I have driven them all away.]",
+      "requirements": {
+          "uqsniezana": 1,
+          "foe": 1,
+          "foe.nun": 1
+      },
+      "$priority": 3,
+      "extantreqs": {
+        "guardnun": 1
+      },
+      "hintonly": true
+    },
+
+
+
+    {
+      "id": "operate.nunanna.opening",
+      "actionId": "operate",
+      "label": "Dusk Mirage",
+      "startdescription": "I have witnessed the power of the Edge Long, so I know that the power of the Long has limits—at least it wouldn't be this powerful. Now a part of the barrier has been confirmed as an illusion, and the strength required to break it has decreased.",
+      "requirements": {
+        "foenunanna.opening": 1,
+        "foe.nun": 1,
+        "needslantern": 2
+      },
+      "effects": {
+        "foenunanna.opening": -1
+      },
+      "mutations": [
+          {
+            "filter": "uqsniezana",
+            "mutate": "needsheart",
+            "level": -10,
+            "additive": true
+          },
+          {
+            "filter": "uqsniezana",
+            "mutate": "needslantern",
+            "level": -10,
+            "additive": true
+          },
+          {
+            "filter": "uqsniezana",
+            "mutate": "needswinter",
+            "level": -10,
+            "additive": true
+          }
+      ],
+      "linked": [
+        {
+          "id": "operate.nunanna.opening.one"
+        }
+      ],
+      "craftable": true,
+      "warmup": 15
+    },
+    {
+      "id": "operate.nunanna.opening.one",
+      "label": "Dusk Mirage",
+      "requirements": {
+        "needslantern": -2
+      },
+      "mutations": [
+          {
+            "filter": "uqsniezana",
+            "mutate": "needsheart",
+            "level": -99
+          },
+          {
+            "filter": "uqsniezana",
+            "mutate": "needslantern",
+            "level": -99
+          },
+          {
+            "filter": "uqsniezana",
+            "mutate": "needswinter",
+            "level": -99
+          }
+      ]
+    },
+    {
+      "id": "produce.nunanna.opening",
+      "actionId": "neutralaction.nunanna.opening",
+      "label": "<b>EPIPHANY</b>",
+      "startdescription": "I see it! When the Nun acts, the barrier surrounding her ripples like disturbed water, and the places that do not ripple are the weaknesses I am looking for.",
+      "effects": {
+        "foenunanna.opening": 1
+      },
+      "warmup": 10
+    },
+
+    {
+      "id": "neutral.nunanna.coming",
+      "actionid": "neutralaction.nunanna.cycle",
+      "label": "Dusk Approaches",
+      "effects": {
+          "neutral.nun": 1,
+          "neutral.mirror": 3
+      },
+      "linked": [
+          {
+            "id": "neutral.nunanna.guard"
+          }
+      ],
+      "extantreqs": {
+          "faction.nun": -1,
+          "faction.king": -1,
+          "faction.legion": -1,
+          "foe.huntingparty": -1,
+          "sobibor.here": -1,
+          "nunanna.blocker": -1,
+          "foe.seventeen": 1
+      }
+    },
+    {
+      "id": "neutral.nunanna.guard",
+      "actionid": "neutralaction.nunanna.cycle",
+      "label": "Dusk Approaches",
+      "mutations": [
+          {
+              "filter": "neutral.mirror",
+              "mutate": "guardnun",
+              "level": 1
+          }
+      ],
+      "burnimage": "nuncoming",
+      "playAudioTrack": "nuncoming.mp3",
+      "tableLeather": "tablecover.obdurant.lantern",
+      "linked": [
+          {
+            "id": "neutral.nunanna.next"
+          }
+      ],
+      "extantreqs": {
+          "faction.king": -1,
+          "faction.legion": -1,
+          "foe.huntingparty": -1,
+          "sobibor.here": -1
+      }
+    },
+    {
+      "id": "neutral.nunanna.next",
+      "actionid": "neutralaction.nunanna.cycle",
+      "label": "Dusk Approaches",
+      "grandReqs": {
+          "[~/extant:faction.resuscitated] >= [~/extant:faction.nun]": 1
+      },
+      "effects": {
+          "neutral.mirror": 1,
+          "neutral.deadmilitia": 2,
+          "neutral.novoice": 3
+      },
+      "internaldeck": {
+          "spec": [
+            "neutral.mirror",
+            "neutral.deadmilitia",
+            "neutral.deadmilitia",
+            "neutral.deadmilitia",
+            "neutral.novoice",
+            "neutral.novoice",
+            "neutral.novoice",
+            "neutral.novoice",
+            "neutral.novoice"
+          ],
+          "draws": 3,
+          "defaultcard": "neutral.novoice",
+          "resetonexhaustion": true
+      },
+      "linked": [
+          {
+            "id": "neutral.nunanna.next"
+          },
+          {
+            "id": "neutral.nunanna.end"
+          }
+      ],
+      "extantreqs": {
+          "faction.king": -1,
+          "faction.legion": -1,
+          "foe.huntingparty": -1,
+          "sobibor.here": -1
+      }
+    },
+    {
+      "id": "neutral.nunanna.end",
+      "actionid": "neutralaction.nunanna.cycle",
+      "label": "Dusk Approaches",
+      "startdescription": "Candlelight whispers, the cold wind weeps, the light of dusk grows heavy, the flames no longer crackle as they burn, and the faces of the dying show peaceful smiles. A poignant end is approaching.",
+      "effects": {
+          "readiness.token": 1
+      },
+      "linked": [
+          {
+            "id": "neutral.nunanna.cycle"
+          }
+      ],
+      "alt": [
+        {
+          "id": "neutral.nunanna.out",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "neutral": 1
+            },
+            "limit": 99
+          }
+        }
+      ],
+      "extantreqs": {
+          "faction.king": -1,
+          "faction.legion": -1,
+          "foe.huntingparty": -1,
+          "sobibor.here": -1
+      },
+      "warmup": 60
+    },
+    {
+      "id": "neutral.nunanna.out",
+      "actionId": "neutralaction.nunanna.out",
+      "label": "Dusk Has Arrived",
+      "startdescription": "Another faction has arrived on the battlefield, making the tide of war even more unpredictable.",
+      "warmup": 10
+    },
+
+    {
+      "id": "ally.nunanna.cycle.startup",
+      "label": "Assistance",
+      "startdescription": "\"She is not something you can withstand—please get behind me!\"",
+      "xpans": {
+        "nunturnfriend": 99
+      },
+      "aspects": {
+        "nunturnfriend": 1
+      },
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "'Nun'",
+            "required": {
+                "uqsniezana": 1
+            },
+            "greedy": true
+          }
+      ],
+      "linked": [
+          {
+            "id": "ally.nunanna.cycle"
+          },
+          {
+            "id": "ally.nunanna.cycle.startup"
+          }
+      ],
+      "extantreqs": {
+          "seventeen.attacking": 1,
+          "faction.king": -1,
+          "faction.legion": -1,
+          "foe.huntingparty": -1,
+          "sobibor.here": -1
+      },
+      "warmup": 30
+    },
+    {
+      "id": "ally.nunanna.cycle",
+      "label": "Sunset March",
+      "startdescription": "Candlelight guides the dim light and silent snow. The Nun's subordinates wander among the ruins like a pale wind. Fortunately, they seem to have no interest in the living.\n\n[The Nun will fully assist you in overcoming the bitter winter, and her summons can also be used by you.]",
+      "xpans": {
+        "nunturnfriend": 99
+      },
+      "linked": [
+          {
+            "id": "ally.nunanna.cycle.then"
+          },
+          {
+            "id": "ally.nunanna.cycle.attack",
+            "chance": 40
+          },
+          {
+            "id": "ally.nunanna.cycle"
+          }
+      ],
+      "extantreqs": {
+          "seventeen.attacking": 1,
+          "faction.king": -1,
+          "faction.legion": -1,
+          "foe.huntingparty": -1,
+          "sobibor.here": -1
+      },
+      "warmup": 30
+    },
+    {
+      "id": "ally.nunanna.cycle.then",
+      "label": "Fading Away",
+      "startdescription": "That terrifying thing has finally been completely banished from the waking world—",
+      "linked": [
+          {
+            "id": "ally.nunanna.cycle.markend"
+          },
+          {
+            "id": "ally.nunanna.cycle.end"
+          }
+      ],
+      "effects": {
+        "friend.nun": -1
+      },
+      "extantreqs": {
+          "seventeen.attacking": -1
+      },
+      "warmup": 30
+    },
+    {
+      "id": "ally.nunanna.cycle.markend",
+      "label": "The Nun",
+      "startdescription": "After confirming that the terrifying thing has been completely banished, the Nun's mission is complete. It seems she has something she wants to say to me?",
+      "extantreqs": {
+          "seventeen.attacking": -1,
+          "seventeen.mark": 1
+      },
+      "effects": {
+        "friend.nun": -1,
+        "legacyplotitem.nun": 1
+      },
+      "warmup": 30
+    },
+    {
+      "id": "ally.nunanna.cycle.end",
+      "label": "The Nun",
+      "startdescription": "After confirming that the terrifying thing has been completely banished, the Nun bows to me, and then leads her followers away from the battlefield.",
+      "extantreqs": {
+          "seventeen.attacking": -1,
+          "seventeen.mark": -1
+      },
+      "haltverb": {
+        "neutralaction.*": 99
+      },
+      "effects": {
+        "friend.nun": -1
+      },
+      "purge": {
+        "faction.nun": 99
+      },
+      "warmup": 30
+    },
+
+    {
+      "id": "ally.nunanna.cycle.attack",
+      "label": "Funeral Procession",
+      "startdescription": "The Nun lights all the candles on the candlestick, and the surroundings suddenly fall silent—",
+      "linked": [
+          {
+            "id": "ally.nunanna.cycle.then"
+          },
+          {
+            "id": "ally.nunanna.cycle.attack.2",
+            "chance": 30
+          },
+          {
+            "id": "ally.nunanna.cycle.attack.3",
+            "chance": 50
+          },
+          {
+            "id": "ally.nunanna.cycle.attack.1"
+          }
+      ],
+      "extantreqs": {
+          "seventeen.attacking": 1,
+          "faction.king": -1,
+          "faction.legion": -1,
+          "foe.huntingparty": -1,
+          "sobibor.here": -1
+      },
+      "warmup": 10
+    },
+    {
+      "id": "ally.nunanna.cycle.attack.1",
+      "label": "Funeral Procession",
+      "alt": [
+        {
+          "id": "ally.nunanna.attack.1.startup",
+          "additional": true
+        }
+      ],
+      "linked": [
+          {
+            "id": "ally.nunanna.cycle.then"
+          },
+          {
+            "id": "ally.nunanna.cycle"
+          }
+      ]
+    },
+    {
+      "id": "ally.nunanna.cycle.attack.2",
+      "label": "Funeral Procession",
+      "alt": [
+        {
+          "id": "ally.nunanna.attack.2.startup",
+          "additional": true
+        }
+      ],
+      "linked": [
+          {
+            "id": "ally.nunanna.cycle.then"
+          },
+          {
+            "id": "ally.nunanna.cycle"
+          }
+      ]
+    },
+    {
+      "id": "ally.nunanna.cycle.attack.3",
+      "label": "Funeral Procession",
+      "extantreqs": {
+        "seventeen.beweakened": -1
+      },
+      "alt": [
+        {
+          "id": "ally.nunanna.attack.3.startup",
+          "additional": true
+        }
+      ],
+      "linked": [
+          {
+            "id": "ally.nunanna.cycle.then"
+          },
+          {
+            "id": "ally.nunanna.cycle"
+          }
+      ]
+    },
+    {
+      "id": "ally.nunanna.attack.1.startup",
+      "actionId": "neutralaction.nunanna.reinforcements",
+      "label": "Baptism of Winter",
+      "startdescription": "The dead bathe in the afterglow of the Sun-in-Rags and return from the Mansus. They will be our shields and spears until they embrace death once again.",
+      "internaldeck": {
+          "spec": [
+            "friend.mirror",
+            "friend.deadmilitia",
+            "friend.deadmilitia",
+            "friend.deadmilitia",
+            "friend.novoice",
+            "friend.novoice",
+            "friend.novoice",
+            "friend.novoice",
+            "friend.novoice"
+          ],
+          "draws": 3,
+          "defaultcard": "friend.novoice",
+          "resetonexhaustion": true
+      },
+      "effects": {
+        "op.suninrags": 1
+      },
+      "warmup": 30
+    },
+    {
+      "id": "ally.nunanna.attack.2.startup",
+      "actionId": "neutralaction.nunanna.punishment",
+      "label": "Blessing",
+      "startdescription": "The Nun bows her head and prays to her patron. When she raises her head, a golden-red radiance descends from the sky—",
+      "effects": {
+        "seventeen.bedeflect": 1,
+        "friend.mirror": 1
+      },
+      "linked": [
+        {
+          "id": "ally.nunanna.attack.2.end"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "ally.nunanna.attack.2.end",
+      "label": "Blessing",
+      "mutations": [
+          {
+              "filter": "friend.mirror",
+              "mutate": "guardnun",
+              "level": 1
+          }
+      ]
+    },
+    {
+      "id": "ally.nunanna.attack.3.startup",
+      "actionId": "neutralaction.nunanna.exorcism",
+      "label": "Shattered Radiance",
+      "startdescription": "Noon has passed, only sunset remains, and all things progress toward their end—<b>\"Noon is no longer what it once meant.\"</b>",
+      "effects": {
+        "seventeen.beweakened": 1
+      },
+      "xpans": {
+        "weakenresuscitated": 99
+      },
+      "warmup": 30
+    },
+
+    {
+      "id": "neutral.nunanna.cycle",
+      "actionid": "neutralaction.nunanna.cycle",
+      "label": "Sunset March",
+      "startdescription": "Candlelight guides the dim light and silent snow. The Nun's subordinates wander among the ruins like a pale wind. Fortunately, they seem to have no interest in the living.\n\n[If the Ragged One attacks her true opponent directly, watching it all might lead to some realization.]",
+      "effects": {
+          "readiness.token": 1
+      },
+      "linked": [
+          {
+            "id": "neutral.nunanna.cycle.attack",
+            "chance": 40
+          },
+          {
+            "id": "ally.nunanna.cycle.startup"
+          },
+          {
+            "id": "neutral.nunanna.cycle"
+          }
+      ],
+      "extantreqs": {
+          "faction.king": -1,
+          "faction.legion": -1,
+          "foe.huntingparty": -1,
+          "sobibor.here": -1
+      },
+      "warmup": 30
+    },
+    {
+      "id": "neutral.nunanna.cycle.attack",
+      "label": "Silent Edict",
+      "requirements": {
+          "readiness.token": 2
+      },
+      "effects": {
+        "readiness.token": -99
+      },
+      "linked": [
+          {
+            "id": "neutral.nunanna.cycle.attack.reinforcements",
+            "chance": 30
+          },
+          {
+            "id": "neutral.nunanna.cycle.attack.singleattack"
+          }
+      ],
+      "extantreqs": {
+          "faction.king": -1,
+          "faction.legion": -1,
+          "foe.huntingparty": -1,
+          "sobibor.here": -1
+      }
+    },
+    {
+      "id": "neutral.nunanna.cycle.attack.reinforcements",
+      "label": "Silent Edict",
+      "startdescription": "The candle flames flicker. The dead under the Nun's command stop to listen; they are about to act on orders.",
+      "grandReqs": {
+          "[~/extant:faction.resuscitated] >= [~/extant:faction.nun]": 1
+      },
+      "linked": [
+          {
+            "id": "neutral.nunanna.cycle"
+          }
+      ],
+      "alt": [
+        {
+          "id": "neutral.nunanna.reinforcements.startup",
+          "additional": true
+        }
+      ],
+      "extantreqs": {
+          "faction.king": -1,
+          "faction.legion": -1,
+          "foe.huntingparty": -1,
+          "sobibor.here": -1
+      },
+      "warmup": 10
+    },
+    {
+      "id": "neutral.nunanna.reinforcements.startup",
+      "actionId": "neutralaction.nunanna.reinforcements",
+      "label": "Answering the Call",
+      "startdescription": "I can feel a silent and poignant power seeping through the world's skin here, and then more dead appear in the wind and snow.",
+      "internaldeck": {
+          "spec": [
+            "neutral.mirror",
+            "neutral.deadmilitia",
+            "neutral.deadmilitia",
+            "neutral.deadmilitia",
+            "neutral.novoice",
+            "neutral.novoice",
+            "neutral.novoice",
+            "neutral.novoice",
+            "neutral.novoice"
+          ],
+          "draws": 3,
+          "defaultcard": "neutral.novoice",
+          "resetonexhaustion": true
+      },
+      "effects": {
+        "op.suninrags": 1
+      },
+      "warmup": 30
+    },
+
+    {
+      "id": "neutral.nunanna.cycle.attack.singleattack",
+      "label": "Silent Edict",
+      "startdescription": "The candle flames flicker. The dead under the Nun's command stop to listen; they are about to act on orders.",
+      "linked": [
+          {
+            "id": "neutral.nunanna.cycle"
+          }
+      ],
+      "alt": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.startup",
+          "chance": 60,
+          "additional": true
+        },
+        {
+          "id": "neutral.nunanna.singleattack.startup",
+          "additional": true
+        }
+      ],
+      "extantreqs": {
+          "faction.king": -1,
+          "faction.legion": -1,
+          "foe.huntingparty": -1,
+          "sobibor.here": -1
+      },
+      "warmup": 10
+    },
+
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.startup",
+      "actionId": "neutralaction.nunanna.bossattack",
+      "label": "Encoffining Rite",
+      "startdescription": "The candle flame is approaching the army of the dead. It seems the Nun is determined to personally put these bound dead to rest.",
+      "description": "No one came?",
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "'Nun'",
+            "required": {
+                "uqsniezana": 1
+            },
+            "greedy": true
+          }
+      ],
+      "linked": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.pre",
+          "chance": 70
+        },
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.aoe.more.pre",
+          "chance": 40
+        },
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.aoe.pre"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.pre",
+      "label": "Encoffining Rite",
+      "startdescription": "The candle flame burns quietly before her, the wind and snow sing behind her. The Nun is praying for the living and the dead.",
+      "tablereqs": {
+        "nunsinfluence": 1
+      },
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "Influence",
+            "required": {
+                "nunsinfluence": 1
+            },
+            "consumes": true,
+            "greedy": true
+          }
+      ],
+      "alt": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.pre.suninrags"
+        },
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.pre",
+          "chance": 70
+        },
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.foe.pre"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.pre.suninrags",
+      "label": "Winter Reunion",
+      "startdescription": "The afterglow adorns the Nun's robes with gold and red. For whom is she praying?",
+      "requirements": {
+          "nunsinfluence.suninrags": 1
+      },
+      "effects": {
+        "victory.nun": 1
+      },
+      "linked": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen"
+        }
+      ]
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.pre",
+      "label": "Snow Reflecting the Afterglow",
+      "startdescription": "The invisible chill, the unceasing flying snow, the halo of dusk—the powers lingering on the battlefield are being drawn away by the Nun, and then the candle flame burns even brighter.",
+      "requirements": {
+        "nunsinfluence": 1
+      },
+      "linked": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen"
+        }
+      ]
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.seventeen",
+      "label": "Winter Reunion",
+      "startdescription": "The abominable nightmare appears in front of the army of the dead with a pale white flame. The golden-red candle flame is eagerly advancing toward it.",
+      "description": "Unable to fight?",
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "'Echo'",
+            "required": {
+                "foe.seventeen": 1
+            },
+            "greedy": true
+          }
+      ],
+      "alt": [
+        {
+          "id": "spit.mission.nunanna.startup",
+          "additional": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.wilhelm"
+        },
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.finality"
+        },
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.nun"
+        },
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.3",
+          "chance": 30
+        },
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.2",
+          "chance": 30
+        },
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.1",
+          "chance": 30
+        },
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.failure"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.wilhelm",
+      "label": "Mutual Destruction",
+      "startdescription": "The Nun waves the candlestick in her hand, the candle flame turns into chains that bind the abominable thing, and then she opens her arms and embraces it. Golden-red flames rise from the Nun, intertwining with the pale flames into a huge vortex. Accompanied by a wolf's howl, the flame vortex dissipates. The Nun and the abominable thing disappear together, leaving nothing on the snow.",
+      "extantreqs": {
+        "wilhelm.seventeen": 1
+      },
+      "requirements": {
+        "foe.resuscitated.seventeen.0": 1
+      },
+      "effects": {
+        "foe": -99,
+        "uqsniezana": -99,
+        "nunanna.seventeen": 1,
+        "winterwolf.deleted": 1
+      },
+      "purge": {
+        "wilhelm.seventeen": 99
+      },
+      "achievements": [
+          "achievements.nunannaseventeen_wilhelm"
+      ],
+      "signalEndingFlavour": "Pale",
+      "signalMusic": "seventeenandnunannaforever.mp3",
+      "linked": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.finality.haltverb"
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.finality",
+      "label": "Mutual Destruction",
+      "startdescription": "The Nun waves the candlestick in her hand, the candle flame turns into chains that bind the abominable thing, and then she opens her arms and embraces it. Golden-red flames rise from the Nun, intertwining with the pale flames into a huge vortex. Accompanied by a wolf's howl, the flame vortex dissipates. The Nun and the abominable thing disappear together, leaving nothing on the snow.",
+      "requirements": {
+        "foe.resuscitated.seventeen.0": 1
+      },
+      "effects": {
+        "foe": -99,
+        "uqsniezana": -99,
+        "nunanna.seventeen": 1,
+        "winterwolf.coming": 1
+      },
+      "purge": {
+        "wilhelm.seventeen": 99
+      },
+      "achievements": [
+          "achievements.nunannaseventeen_neutral"
+      ],
+      "signalEndingFlavour": "Pale",
+      "signalMusic": "seventeenandnunannaforever.mp3",
+      "linked": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.finality.haltverb"
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.finality.haltverb",
+      "label": "Mutual Destruction",
+      "haltverb": {
+        "enemyaction.resuscitated.*": 99,
+        "neutralaction.*": 99
+      },
+      "linked": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.finality.deleteverb"
+        }
+      ]
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.finality.deleteverb",
+      "label": "Mutual Destruction",
+      "description": "It seems this respectable Nun and the abominable creature have destroyed each other. In any case, this is a good thing, but for some reason, I always feel that things are not over yet.",
+      "purge": {
+        "faction.resuscitated": 99,
+        "faction.nun": 99
+      },
+      "linked": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.finality.markend"
+        }
+      ]
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.finality.markend",
+      "label": "Mutual Destruction",
+      "description": "It seems this respectable Nun and the abominable creature have destroyed each other. In any case, this is a good thing, but for some reason, I always feel that things are not over yet.",
+      "extantreqs": {
+        "seventeen.mark": 1
+      },
+      "effects": {
+        "winterwolf.coming": -1,
+        "winterwolf.deleted": 1
+      }
+    },
+    
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.nun",
+      "label": "Winter Reunion",
+      "startdescription": "Pale white and golden-red flames collide fiercely, the two almost evenly matched. Finally, the Nun's full-force strike shatters the chill surrounding the nightmare, but she also exhausts her strength and is forced to retreat. Why is the Nun so desperate to kill it? There must be some unresolved grievance between them.",
+      "requirements": {
+        "victory.nun": 1
+      },
+      "aspects": {
+        "nunhurtseventenn": 1
+      },
+      "effects": {
+        "victory.nun": -1
+      },
+      "mutations": [
+          {
+              "filter": "foe",
+              "mutate": "foe.braced",
+              "level": -1,
+              "additive": true
+          }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "enemy.resuscitated.beatback.seventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "foe.seventeen": 1
+            },
+            "limit": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.3",
+      "label": "Winter Reunion",
+      "startdescription": "Pale white and golden-red flames collide fiercely, the two almost evenly matched. Finally, the Nun's full-force strike shatters the chill surrounding the nightmare, but she also exhausts her strength and is forced to retreat. Why is the Nun so desperate to kill it? There must be some unresolved grievance between them.",
+      "requirements": {
+        "foe.braced": 3
+      },
+      "aspects": {
+        "nunhurtseventenn": 1
+      },
+      "mutations": [
+          {
+              "filter": "foe",
+              "mutate": "foe.braced",
+              "level": -1,
+              "additive": true
+          }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "enemy.resuscitated.beatback.seventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "foe.seventeen": 1
+            },
+            "limit": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.2",
+      "label": "Winter Reunion",
+      "startdescription": "Pale white and golden-red flames collide fiercely, the two almost evenly matched. Finally, the Nun's full-force strike shatters the chill surrounding the nightmare, but she also exhausts her strength and is forced to retreat. Why is the Nun so desperate to kill it? There must be some unresolved grievance between them.",
+      "requirements": {
+        "foe.braced": 2
+      },
+      "aspects": {
+        "nunhurtseventenn": 1
+      },
+      "mutations": [
+          {
+              "filter": "foe",
+              "mutate": "foe.braced",
+              "level": -1,
+              "additive": true
+          }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "enemy.resuscitated.beatback.seventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "foe.seventeen": 1
+            },
+            "limit": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.victory.1",
+      "label": "Winter Reunion",
+      "startdescription": "Pale white and golden-red flames collide fiercely, the two almost evenly matched. Finally, the Nun's full-force strike shatters the chill surrounding the nightmare, but she also exhausts her strength and is forced to retreat. Why is the Nun so desperate to kill it? There must be some unresolved grievance between them.",
+      "requirements": {
+        "foe.braced": 1
+      },
+      "aspects": {
+        "nunhurtseventenn": 1
+      },
+      "mutations": [
+          {
+              "filter": "foe",
+              "mutate": "foe.braced",
+              "level": -1,
+              "additive": true
+          }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "enemy.resuscitated.beatback.seventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "foe.seventeen": 1
+            },
+            "limit": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.seventeen.failure",
+      "label": "Winter Reunion",
+      "startdescription": "Pale white and golden-red flames collide fiercely, but I can see that the Nun is clearly at a disadvantage. Finally, a stream of dead fire hits the Nun; it must not feel good. She has to retreat into the cover of her subordinates, and the nightmare seems to have taken no damage. Why is the Nun so desperate to kill it? There must be some unresolved grievance between them.",
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "enemy.resuscitated.beatback.seventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "foe.seventeen": 1
+            },
+            "limit": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.foe.pre",
+      "label": "Encoffining Rite",
+      "requirements": {
+        "nunsinfluence": 1
+      },
+      "linked": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.foe"
+        }
+      ]
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.foe",
+      "label": "Encoffining Rite",
+      "startdescription": "The candle flame is approaching the army of the dead. It seems the Nun is determined to personally free these bound dead.",
+      "description": "No one to fight?",
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "Enemy",
+            "required": {
+                "faction.resuscitated": 1
+            },
+            "forbidden": {
+                "foe.seventeen": 1
+            },
+            "greedy": true
+          }
+      ],
+      "linked": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.std.foe.failure"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.std.foe.failure",
+      "label": "Encoffining Rite",
+      "startdescription": "A fortunate dead one has found rest again. If it leaves a corpse when it falls, the Nun will close its eyes.",
+      "requirements": {
+        "faction.resuscitated": 1
+      },
+      "effects": {
+        "faction.resuscitated": -99
+      },
+      "alt": [ 
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ] 
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.aoe.more.pre",
+      "label": "Requiem Mass",
+      "startdescription": "The invisible chill, the unceasing flying snow—the powers lingering on the battlefield are being drawn away by the Nun, and then the candle flame burns even brighter.",
+      "tablereqs": {
+        "nunsinfluence": 1
+      },
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "Influence",
+            "required": {
+                "nunsinfluence": 1
+            },
+            "consumes": true,
+            "greedy": true
+          }
+      ],
+      "alt": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.aoe.more"
+        }
+      ],
+      "linked": [
+        {
+          "id": "neutral.nunanna.sniezana.singleattack.aoe.pre"
+        }
+      ],
+      "warmup": 60
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.aoe.more",
+      "label": "Snow Reflecting the Afterglow",
+      "startdescription": "The Nun raises the candlestick to her chest and prays. The light of dusk becomes more and more striking; the Sun-in-Rags is watching this place.",
+      "description": "Silent prayers envelop the battlefield with the afterglow of sunset. The living only feel a little dazzled, while the dead fire burning on the battlefield is suppressed by the afterglow.",
+      "requirements": {
+        "nunsinfluence": 1
+      },
+      "xpans": {
+        "weakenresuscitated": 99
+      }
+    },
+    {
+      "id": "neutral.nunanna.sniezana.singleattack.aoe.pre",
+      "label": "Requiem Mass",
+      "startdescription": "I see the candle flame becoming more and more striking. The halo it emits envelops some of the bound dead. These dead begin to move sluggishly, as if under an invisible heavy pressure.",
+      "description": "This halo failed to free these dead, but most of the dead fire burning on them has been extinguished. Before the dead fire rekindles, their strength will be weakened.",
+      "effects": {
+        "op.suninrags": 1,
+        "foe.undead": -99,
+        "foe.chasseur": -99,
+        "foe.splinter": -99,
+        "foe.undead.hidden": -99,
+        "foe.chasseur.hidden": -99,
+        "foe.splinter.hidden": -99
+      },
+      "aspects": {
+        "weakenresuscitated": 1
+      },
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "Worldly Abomination",
+            "required": {
+                "foesummond": 1
+            },
+            "forbidden": {
+              "foe.seventeen": 1,
+              "wolfname": 1
+            },
+            "greedy": true
+          },
+          {
+            "id": "needsfoe2",
+            "label": "Worldly Abomination",
+            "required": {
+                "foesummond": 1
+            },
+            "forbidden": {
+              "foe.seventeen": 1,
+              "wolfname": 1
+            },
+            "greedy": true
+          },
+          {
+            "id": "needsfoe3",
+            "label": "Worldly Abomination",
+            "required": {
+                "foesummond": 1
+            },
+            "forbidden": {
+              "foe.seventeen": 1,
+              "wolfname": 1
+            },
+            "greedy": true
+          }
+      ],
+      "warmup": 45
+    },
+    
+
+    {
+      "id": "enemy.resuscitated.beatback.seventeen.startup",
+      "actionId": "enemyaction.resuscitated.bossattack",
+      "label": "Chill of Resentment",
+      "startdescription": "Without a doubt, this attack has angered the abominable thing. Now it goes to take revenge with resentment.",
+      "requirements": {
+        "foe.seventeen": 1
+      },
+      "effects": {
+          "decision.enemy.attack": 1
+      },
+      "linked": [
+          {
+            "id": "enemy.resuscitated.beatback.seventeen.greedy"
+          }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "enemy.resuscitated.beatback.seventeen.greedy",
+      "label": "Chill of Resentment",
+      "startdescription": "A heroic dead one blocks its path. Without a doubt, it will be torn to pieces, but fortunately, the already dead are hard to kill again.",
+      "description": "This cannot be called a battle at all; rather, it is like a sacrifice. Fortunately, it finally calms down after being satisfied, like those evil gods in myths who demand sacrifices.",
+      "requirements": {
+        "foe.seventeen": 1
+      },
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "Faction: Nun",
+            "required": {
+                "faction.nun": 1
+            },
+            "greedy": true
+          }
+      ],
+      "effects": {
+        "faction.nun": -99
+      },
+      "alt": [
+        {
+          "id": "neutral.nunanna.withdraw.startup.edgelong",
+          "additional": true
+        },
+        {
+          "id": "enemy.resuscitated.beatback.seventeen.greedy.nun.pre"
+        }
+      ],
+      "linked": [
+          {
+            "id": "enemy.resuscitated.beatback.seventeen.greedy",
+            "chance": 40
+          }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "enemy.resuscitated.beatback.seventeen.greedy.nun.pre",
+      "label": "Resentment",
+      "startdescription": "The abominable thing launches an attack on the Ragged One—",
+      "requirements": {
+        "uqsniezana": 1
+      },
+      "linked": [
+          {
+            "id": "enemy.resuscitated.beatback.seventeen.greedy.nun"
+          }
+      ]
+    },
+    {
+      "id": "enemy.resuscitated.beatback.seventeen.greedy.nun",
+      "label": "Sacrifice",
+      "startdescription": "A dead one who conquered the sharp slope blocks this strike for the Ragged One!",
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "Guard",
+            "required": {
+                "guardnun": 1
+            },
+            "consumes": true,
+            "greedy": true
+          }
+      ],
+      "alt": [
+          {
+            "id": "neutral.nunanna.withdraw.startup",
+            "additional": true,
+            "expulsion": {
+              "filter": {
+                "uqsniezana": 1
+              },
+              "limit": 1
+            }
+          }
+      ]
+    },
+
+    {
+      "id": "neutral.nunanna.withdraw.startup.edgelong",
+      "actionId": "neutralaction.nunanna.withdraw",
+      "label": "Avoiding the Edge",
+      "startdescription": "After all, the Winter immortal cannot withstand the edge of the Edge immortal on the battlefield. Now, the Nun chooses to retreat to preserve the dead under her command.\n\n[When there is no 'Guard: Nun' on the field, the 'Nun' and her troops will retreat.]",
+      "extantreqs": {
+        "guardnun": -1,
+        "faction.nun": 1
+      },
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "'Nun'",
+            "required": {
+                "uqsniezana": 1
+            },
+            "greedy": true
+          }
+      ],
+      "warmup": 10,
+      "linked": [
+        {
+          "id": "neutral.nunanna.withdraw.cycle.edgelong"
+        },
+        {
+          "id": "neutral.nunanna.withdraw.startup.edgelong"
+        }
+      ]
+    },
+    {
+      "id": "neutral.nunanna.withdraw.cycle.edgelong",
+      "actionId": "neutralaction.nunanna.withdraw",
+      "label": "Avoiding the Edge",
+      "startdescription": "The abominable thing destroyed all the dead that could stand between it and the Ragged One. The Nun has no choice but to retreat—\n\n[When there is no 'Guard: Nun' on the field, the 'Nun' and her troops will retreat.]",
+      "requirements": {
+        "uqsniezana": 1
+      },
+      "linked": [
+        {
+          "id": "neutral.nunanna.withdraw.cycle"
+        }
+      ]
+    },
+    {
+      "id": "neutral.nunanna.withdraw.startup",
+      "actionId": "neutralaction.nunanna.withdraw",
+      "label": "Avoiding the Edge",
+      "startdescription": "The abominable thing destroyed all the dead that could stand between it and the Ragged One. The Nun has no choice but to retreat—\n\n[When there is no 'Guard: Nun' on the field, the 'Nun' and her troops will retreat.]",
+      "extantreqs": {
+        "guardnun": -1,
+        "faction.nun": 1
+      },
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "'Nun'",
+            "required": {
+                "uqsniezana": 1
+            },
+            "greedy": true
+          }
+      ],
+      "warmup": 10,
+      "linked": [
+        {
+          "id": "neutral.nunanna.withdraw.cycle"
+        },
+        {
+          "id": "neutral.nunanna.withdraw.startup"
+        }
+      ]
+    },
+    {
+      "id": "neutral.nunanna.withdraw.cycle",
+      "label": "Avoiding the Edge",
+      "startdescription": "The abominable thing destroyed all the dead that could stand between it and the Ragged One. The Nun has no choice but to retreat—\n\n[When there is no 'Guard: Nun' on the field, the 'Nun' and her troops will retreat.]",
+      "extantreqs": {
+        "faction.nun": 1
+      },
+      "effects": {
+        "faction.nun": -99
+      },
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "Retreat",
+            "required": {
+                "faction.nun": 1
+            },
+            "greedy": true
+          }
+      ],
+      "linked": [
+        {
+          "id": "neutral.nunanna.withdraw.cycle"
+        },
+        {
+          "id": "neutral.nunanna.withdraw.end"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "neutral.nunanna.withdraw.end",
+      "label": "Avoiding the Edge",
+      "startdescription": "The abominable thing destroyed all the dead that could stand between it and the Ragged One. The Nun has no choice but to retreat—\n\n[When there is no 'Guard: Nun' on the field, the 'Nun' and her troops will retreat.]",
+      "effects": {
+        "faction.nun": -99,
+        "nunanna.withdrawing": 1
+      },
+      "haltverb": {
+        "neutralaction.*": 99
+      },
+      "tableLeather": "tablecover.obdurant.winter",
+      "purge": {
+        "faction.nun": 99
+      }
+    },
+
+
+
+    {
+      "id": "neutral.nunanna.singleattack.startup",
+      "actionId": "neutralaction.nunanna.attack",
+      "label": "Funeral in the Snow",
+      "startdescription": "One of the Nun's subordinates launched an attack on another group of the dead. If we're lucky, we'll have less trouble.",
+      "description": "No one came?",
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "Faction: Nun",
+            "required": {
+                "faction.nun": 1
+            },
+            "forbidden": {
+                "uqsniezana": 1
+            },
+            "greedy": true
+          }
+      ],
+      "linked": [
+        {
+          "id": "neutral.nunanna.singleattack.resuscitated"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "neutral.nunanna.singleattack.resuscitated",
+      "label": "Funeral in the Snow",
+      "startdescription": "One of the Nun's subordinates launched an attack on another group of the dead. If we're lucky, we'll have less trouble.",
+      "requirements": {
+        "faction.nun": 1
+      },
+      "slots": [
+          {
+            "id": "needsfoe",
+            "label": "Enemy",
+            "required": {
+                "faction.resuscitated": 1
+            },
+            "forbidden": {
+                "foe.seventeen": 1
+            },
+            "greedy": true
+          }
+      ],
+      "linked": [
+        {
+          "id": "neutral.nunanna.singleattack.resuscitated.failure.guardnun"
+        },
+        {
+          "id": "neutral.nunanna.singleattack.resuscitated.failure",
+          "chance": 40
+        },
+        {
+          "id": "neutral.nunanna.singleattack.resuscitated.failure.weakened",
+          "chance": 40
+        },
+        {
+          "id": "neutral.nunanna.singleattack.resuscitated.victory"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "neutral.nunanna.singleattack.resuscitated.failure",
+      "label": "Slumber Once More",
+      "startdescription": "The dead fire is extinguished, and the shackles of these pitiful dead are severed. Now they can rest in peace. I sincerely hope they will never be disturbed again.",
+      "requirements": {
+        "faction.resuscitated": 1
+      },
+      "effects": {
+        "faction.resuscitated": -99
+      },
+      "alt": [ 
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ] 
+    },
+    {
+      "id": "neutral.nunanna.singleattack.resuscitated.failure.weakened",
+      "label": "Slumber Once More",
+      "startdescription": "The dead fire is extinguished, and the shackles of these pitiful dead are severed. Now they can rest in peace. I sincerely hope they will never be disturbed again.",
+      "requirements": {
+        "faction.resuscitated": 1,
+        "weakened": 1
+      },
+      "effects": {
+        "faction.resuscitated": -99
+      },
+      "alt": [ 
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ] 
+    },
+    {
+      "id": "neutral.nunanna.singleattack.resuscitated.failure.guardnun",
+      "label": "Slumber Once More",
+      "startdescription": "The dead fire is extinguished, and the shackles of these pitiful dead are severed. Now they can rest in peace. I sincerely hope they will never be disturbed again.",
+      "requirements": {
+        "faction.resuscitated": 1,
+        "guardnun": 1
+      },
+      "effects": {
+        "faction.resuscitated": -99
+      },
+      "alt": [ 
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ] 
+    },
+    {
+      "id": "neutral.nunanna.singleattack.resuscitated.victory",
+      "label": "Rest Not Yet",
+      "startdescription": "These bound dead have postponed the day of their liberation themselves, but I guess they won't be happy about it, and neither will I, of course.",
+      "requirements": {
+        "faction.resuscitated": 1
+      },
+      "effects": {
+        "faction.nun": -99
+      },
+      "alt": [ 
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ] 
+    }
+  ]
+}

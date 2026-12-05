@@ -1,35 +1,397 @@
 {
   "recipes": [
     {
+      "id": "produce.resuscitated.startup",
+      "actionId": "enemyaction.resuscitated.reinforcements",
+      "label": "<i>Overflow</i>",
+      "startdescription": "The snowstorm had buried these wrecks, and I watched a familiar scene unfold…",
+      "extantreqs": {
+        "winterwolf.deleted": -1
+      },
+      "effects": {
+        "foe.resuscitated.undead": 1
+      },
+      "slots": [
+        {
+          "id": "needsfoe",
+          "label": "Remains",
+          "required": {
+            "friend.corpses": 1,
+            "foe.corpses": 1
+          },
+          "forbidden": {
+            "friend": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "follower": 1,
+            "prisoner": 1,
+            "foe.corpse.unnatural": 1
+          },
+          "greedy": true
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.resuscitated.end"
+        },
+        {
+          "id": "enemy.resuscitated.cycle",
+          "additional": true
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "produce.resuscitated.end",
+      "label": "<i>Overflow</i>",
+      "startdescription": "The departed stir once more, slow, in that abhorred shape, <i>сука</i>.\n\n[Every stroke of the cavalry sabre may call back some lost thing to the battlefield in an <i>abhorred</i> form.]",
+      "requirements": {
+        "remnant": 1
+      },
+      "effects": {
+        "remnant": -1,
+        "foe.resuscitated.soldier": 1
+      },
+      "alt": [
+        {
+          "id": "enemy.resuscitated.cycle",
+          "additional": true
+        }
+      ]
+    },
+    {
+      "id": "time.cycle",
+      "alt$prepend": [
+        {
+          "id": "long.arrival.winterwolf.router",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "long.arrival.winterwolf.router",
+      "actionid": "enemyaction.resuscitated.cycle",
+      "label": "The Winter's Hunt",
+      "startdescription": "Clouds shroud the battlefield like the lead-grey pelt of some fell beast; the bitter wind, as it passes, howls like wolves, and the charnel stench of scorched corpses drifts upon the air — some loathsome thing is soon to follow in my footsteps.",
+      "extantreqs": {
+        "strife.tracker": 5,
+        "winterwolf.arrived": 1,
+        "lake.here": -1
+      },
+      "effects": {
+        "foe.winterwolf": 1
+      },
+      "linked": [
+        {
+          "id": "long.arrival.winterwolf"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "long.arrival.winterwolf",
+      "actionid": "enemyaction.resuscitated.cycle",
+      "label": "The Winter's Hunt",
+      "startdescription": "Clouds shroud the battlefield like the lead-grey pelt of some fell beast; the bitter wind, as it passes, howls like wolves, and the charnel stench of scorched corpses drifts upon the air — some loathsome thing is soon to follow in my footsteps.",
+      "linked": [
+        {
+          "id": "enemy.resuscitated.cycle.high"
+        },
+        {
+          "id": "enemy.resuscitated.cycle"
+        }
+      ],
+      "alt": [
+        {
+          "id": "long.arrival.winterwolf.out.1",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "foe": 1
+            },
+            "limit": 1
+          }
+        },
+        {
+          "id": "long.arrival.winterwolf.out.2",
+          "additional": true
+        },
+        {
+          "id": "long.arrival.winterwolf.out.3",
+          "additional": true
+        }
+      ],
+      "burnimage": "seventeencoming",
+      "playAudioTrack": "seventeencoming.mp3",
+      "tableLeather": "tablecover.obdurant.winter"
+    },
+    {
+      "id": "long.arrival.winterwolf.out.1",
+      "actionId": "enemyaction.resuscitated.reinforcements",
+      "label": "The Dead Rise",
+      "startdescription": "From the graves, from beneath the snowdrifts, from the front line — whether in life they were civilians, soldiers, bureaucrats, or even the wreck of some iron thing — now they bear but one name: 'recruits' of this dread army.",
+      "description": "From where, I cannot tell, this wolf-shaped beast has mustered a pack of the dead; now I must endure the hunt of this abhorred pack.",
+      "internaldeck": {
+        "spec": [
+          "foe.resuscitated.air",
+          "foe.resuscitated.artillery",
+          "foe.resuscitated.tanks",
+          "foe.resuscitated.tanks",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.soldier",
+          "foe.resuscitated.soldier",
+          "foe.resuscitated.soldier",
+          "husk",
+          "husk",
+          "husk"
+        ],
+        "draws": 5,
+        "defaultcard": "foe.resuscitated.undead",
+        "resetonexhaustion": true
+      },
+      "warmup": 30
+    },
+    {
+      "id": "long.arrival.winterwolf.out.2",
+      "actionId": "enemyaction.resuscitated.reinforcements",
+      "label": "The Dead Rise",
+      "startdescription": "From the graves, from beneath the snowdrifts, from the front line — whether in life they were civilians, soldiers, bureaucrats, or even the wreck of some iron thing — now they bear but one name: 'recruits' of this dread army.",
+      "description": "From where, I cannot tell, this wolf-shaped beast has mustered a pack of the dead; now I must endure the hunt of this abhorred pack.",
+      "internaldeck": {
+        "spec": [
+          "foe.resuscitated.air",
+          "foe.resuscitated.artillery",
+          "foe.resuscitated.tanks",
+          "foe.resuscitated.tanks",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.soldier",
+          "foe.resuscitated.soldier",
+          "foe.resuscitated.soldier",
+          "husk",
+          "husk",
+          "husk"
+        ],
+        "draws": 5,
+        "defaultcard": "foe.resuscitated.undead",
+        "resetonexhaustion": true
+      },
+      "warmup": 30
+    },
+    {
+      "id": "long.arrival.winterwolf.out.3",
+      "actionId": "enemyaction.resuscitated.reinforcements",
+      "label": "The Dead Rise",
+      "startdescription": "From the graves, from beneath the snowdrifts, from the front line — whether in life they were civilians, soldiers, bureaucrats, or even the wreck of some iron thing — now they bear but one name: 'recruits' of this dread army.",
+      "description": "From where, I cannot tell, this wolf-shaped beast has mustered a pack of the dead; now I must endure the hunt of this abhorred pack.",
+      "internaldeck": {
+        "spec": [
+          "foe.resuscitated.air",
+          "foe.resuscitated.artillery",
+          "foe.resuscitated.tanks",
+          "foe.resuscitated.tanks",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.soldier",
+          "foe.resuscitated.soldier",
+          "foe.resuscitated.soldier",
+          "husk",
+          "husk",
+          "husk"
+        ],
+        "draws": 5,
+        "defaultcard": "foe.resuscitated.undead",
+        "resetonexhaustion": true
+      },
+      "warmup": 30
+    },
+    {
+      "id": "enemy.resuscitated.attack.winterwolf.startup",
+      "actionId": "enemyaction.resuscitated.winterwolfattack",
+      "label": "<color=#003153><i>Bitter Cold</i></color>",
+      "startdescription": "The extreme cold has, for a time, robbed these units of their power to fight —",
+      "description": "No one attacks?",
+      "tablereqs": {
+        "foe.winterwolf": 1
+      },
+      "aspects": {
+        "takeadditional": 1,
+        "fatiguing": 1
+      },
+      "effects": {
+        "decision.enemy.attack": 1
+      },
+      "slots": [
+        {
+          "id": "needsfoe",
+          "label": "Winter Wolf",
+          "required": {
+            "foe.winterwolf": 1
+          },
+          "greedy": true
+        },
+        {
+          "id": "needsfoe2",
+          "label": "Allies",
+          "required": {
+            "friend": 1
+          },
+          "greedy": true
+        }
+      ],
+      "alt": [
+        {
+          "id": "enemy.resuscitated.attack.german.winterwolf",
+          "chance": 50
+        }
+      ],
+      "linked": [
+        {
+          "id": "defend.opportunity.winterwolf"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "spit.mission.seventeen.startup",
+      "actionId": "enemyaction.resuscitated.out",
+      "label": "A Whisper in the Cold Wind",
+      "startdescription": "I can hardly tell what I saw when I faced that nightmare, but I am certain the cold wind that clings about it spoke something to me.",
+      "extantreqs": {
+        "mission.seventeen.a": -1
+      },
+      "effects": {
+        "mission.seventeen.a": 1
+      },
+      "maxexecutions": 1,
+      "warmup": 10
+    },
+    {
+      "id": "spit.mission.nunanna.startup",
+      "actionId": "neutralaction.nunanna.out",
+      "label": "An Ally?",
+      "startdescription": "A Sister who serves the Setting Sun does not seem to belong upon this battlefield; in any case, she and I should have a common enemy. But before I seek her aid, I need more intelligence on her.",
+      "extantreqs": {
+        "mission.nunanna.a": -1
+      },
+      "effects": {
+        "mission.nunanna.a": 1
+      },
+      "maxexecutions": 1,
+      "warmup": 10
+    },
+    {
+      "id": "spit.faction.nunanna.startup",
+      "actionId": "neutralaction.nunanna.out",
+      "label": "The Cold in Her Wake",
+      "startdescription": "The Sister's deeds are ever attended by bitter cold — now it serves us, now it stands in our way.",
+      "internaldeck": {
+        "spec": [
+          "op.snows",
+          "op.snows",
+          "op.snows",
+          "hindrance.snows",
+          "hindrance.snows",
+          "hindrance.snows",
+          "hindrance.snows",
+          "influencewintere",
+          "influencewinterc",
+          "influencewinterc"
+        ],
+        "draws": 1,
+        "defaultcard": "influencewinterc",
+        "resetonexhaustion": true
+      },
+      "alt": [
+        {
+          "id": "spit.foe.nunanna.startup"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "spit.foe.nunanna.startup",
+      "label": "The Cold Wind Blows",
+      "startdescription": "The chill of the battlefield gathers upon the candelabra, and its flame grows ever more icy —",
+      "extantreqs": {
+        "foe.nun": 1
+      },
+      "internaldeck": {
+        "spec": [
+          "hindrance.snows",
+          "hindrance.snows",
+          "hindrance.snows",
+          "hindrance.snows",
+          "hindrance.suninrags",
+          "hindrance.suninrags"
+        ],
+        "draws": 1,
+        "defaultcard": "hindrance.snows",
+        "resetonexhaustion": true
+      }
+    },
+    {
+      "id": "spit.exorcism.nunanna.startup",
+      "actionId": "neutralaction.nunanna.exorcism",
+      "label": "<i>Purity</i>",
+      "startdescription": "One flame upon the candelabra grows dim, and at the same moment the same fire kindles upon an abomination —",
+      "tablereqs": {
+        "faction.resuscitated": 1
+      },
+      "slots": [
+        {
+          "id": "needsfoe",
+          "label": "A Living Abomination",
+          "required": {
+            "faction.resuscitated": 1,
+            "foesummond": 1
+          },
+          "forbidden": {
+            "foe.seventeen": 1,
+            "uqwinterwolf": 1,
+            "wolfname": 1
+          },
+          "consumes": true,
+          "greedy": true
+        }
+      ],
+      "warmup": 10
+    },
+    {
       "id": "travelling.cycle.complete.exit",
       "alt$prepend": [
-          {
-            "id": "enemy.resuscitated.cycle.startup.4",
-            "additional": true
-          },
-          {
-            "id": "enemy.resuscitated.cycle.startup.7",
-            "additional": true
-          },
-          {
-            "id": "enemy.resuscitated.cycle.startup.10",
-            "additional": true
-          },
-          {
-            "id": "enemy.resuscitated.cycle.startup.14",
-            "additional": true
-          },
-          {
-            "id": "enemy.resuscitated.cycle.startup.17",
-            "additional": true
-          }
+        {
+          "id": "enemy.resuscitated.cycle.startup.4",
+          "additional": true
+        },
+        {
+          "id": "enemy.resuscitated.cycle.startup.7",
+          "additional": true
+        },
+        {
+          "id": "enemy.resuscitated.cycle.startup.10",
+          "additional": true
+        },
+        {
+          "id": "enemy.resuscitated.cycle.startup.14",
+          "additional": true
+        },
+        {
+          "id": "enemy.resuscitated.cycle.startup.17",
+          "additional": true
+        }
       ]
     },
     {
       "id": "enemy.resuscitated.cycle.startup.4",
       "actionid": "enemyaction.resuscitated.cycle",
-      "label": "The Blizzard Intensifies",
-      "startdescription": "The mercury in the thermometer freezes in the glass. The biting wind scrapes the flesh like a razor. The falling snow and ice linger like unwelcome guests that refuse to leave. The fire no longer gives warmth but still eagerly devours the fuel. Something cold and terrible is approaching.",
+      "label": "The Snowstorm Grows Bitter",
+      "startdescription": "The thermometer's quicksilver freezes within its glass; the cutting wind pares the flesh like a razor; the drifting snow lingers like an importunate uninvited guest; the flame yields no more heat yet still greedily devours its fuel — something cold and terrible is coming.",
       "maxexecutions": 1,
       "burnimage": "seventeencoming",
       "playAudioTrack": "seventeencoming.mp3",
@@ -42,24 +404,28 @@
         "foe.resuscitated.artillery": 1
       },
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.startup"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.startup"
+        }
       ],
+      "grandReqs": {
+        "[~/exterior:footprint] == 4": 1
+      },
       "extantreqs": {
-          "footprint": 4,
-          "obdurant.story": 1,
-          "faction.king": -1,
-          "faction.legion": -1,
-          "foe.huntingparty": -1,
-          "sobibor.here": -1
+        "footprint": 4,
+        "obdurant.story": 1,
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1,
+        "seventeen.blocker": -1
       }
     },
     {
       "id": "enemy.resuscitated.cycle.startup.7",
       "actionid": "enemyaction.resuscitated.cycle",
-      "label": "The Blizzard Intensifies",
-      "startdescription": "The mercury in the thermometer freezes in the glass. The biting wind scrapes the flesh like a razor. The falling snow and ice linger like unwelcome guests that refuse to leave. The fire no longer gives warmth but still eagerly devours the fuel. Something cold and terrible is approaching.",
+      "label": "The Snowstorm Grows Bitter",
+      "startdescription": "The thermometer's quicksilver freezes within its glass; the cutting wind pares the flesh like a razor; the drifting snow lingers like an importunate uninvited guest; the flame yields no more heat yet still greedily devours its fuel — something cold and terrible is coming.",
       "maxexecutions": 1,
       "burnimage": "seventeencoming",
       "playAudioTrack": "seventeencoming.mp3",
@@ -73,24 +439,28 @@
         "foe.resuscitated.air": 1
       },
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.startup"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.startup"
+        }
       ],
+      "grandReqs": {
+        "[~/exterior:footprint] == 7": 1
+      },
       "extantreqs": {
-          "footprint": 7,
-          "obdurant.story": 1,
-          "faction.king": -1,
-          "faction.legion": -1,
-          "foe.huntingparty": -1,
-          "sobibor.here": -1
+        "footprint": 7,
+        "obdurant.story": 1,
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1,
+        "seventeen.blocker": -1
       }
     },
     {
       "id": "enemy.resuscitated.cycle.startup.10",
       "actionid": "enemyaction.resuscitated.cycle",
-      "label": "The Blizzard Intensifies",
-      "startdescription": "The mercury in the thermometer freezes in the glass. The biting wind scrapes the flesh like a razor. The falling snow and ice linger like unwelcome guests that refuse to leave. The fire no longer gives warmth but still eagerly devours the fuel. Something cold and terrible is approaching.",
+      "label": "The Snowstorm Grows Bitter",
+      "startdescription": "The thermometer's quicksilver freezes within its glass; the cutting wind pares the flesh like a razor; the drifting snow lingers like an importunate uninvited guest; the flame yields no more heat yet still greedily devours its fuel — something cold and terrible is coming.",
       "maxexecutions": 1,
       "burnimage": "seventeencoming",
       "playAudioTrack": "seventeencoming.mp3",
@@ -104,24 +474,28 @@
         "foe.resuscitated.air": 2
       },
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.startup"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.startup"
+        }
       ],
+      "grandReqs": {
+        "[~/exterior:footprint] == 10": 1
+      },
       "extantreqs": {
-          "footprint": 10,
-          "obdurant.story": 1,
-          "faction.king": -1,
-          "faction.legion": -1,
-          "foe.huntingparty": -1,
-          "sobibor.here": -1
+        "footprint": 10,
+        "obdurant.story": 1,
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1,
+        "seventeen.blocker": -1
       }
     },
     {
       "id": "enemy.resuscitated.cycle.startup.14",
       "actionid": "enemyaction.resuscitated.cycle",
-      "label": "The Blizzard Intensifies",
-      "startdescription": "The mercury in the thermometer freezes in the glass. The biting wind scrapes the flesh like a razor. The falling snow and ice linger like unwelcome guests that refuse to leave. The fire no longer gives warmth but still eagerly devours the fuel. Something cold and terrible is approaching.",
+      "label": "The Snowstorm Grows Bitter",
+      "startdescription": "The thermometer's quicksilver freezes within its glass; the cutting wind pares the flesh like a razor; the drifting snow lingers like an importunate uninvited guest; the flame yields no more heat yet still greedily devours its fuel — something cold and terrible is coming.",
       "maxexecutions": 1,
       "burnimage": "seventeencoming",
       "playAudioTrack": "seventeencoming.mp3",
@@ -134,24 +508,28 @@
         "foe.resuscitated.air": 5
       },
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.startup"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.startup"
+        }
       ],
+      "grandReqs": {
+        "[~/exterior:footprint] == 14": 1
+      },
       "extantreqs": {
-          "footprint": 14,
-          "obdurant.story": 1,
-          "faction.king": -1,
-          "faction.legion": -1,
-          "foe.huntingparty": -1,
-          "sobibor.here": -1
+        "footprint": 14,
+        "obdurant.story": 1,
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1,
+        "seventeen.blocker": -1
       }
     },
     {
       "id": "enemy.resuscitated.cycle.startup.17",
       "actionid": "enemyaction.resuscitated.cycle",
-      "label": "The Blizzard Intensifies",
-      "startdescription": "The mercury in the thermometer freezes in the glass. The biting wind scrapes the flesh like a razor. The falling snow and ice linger like unwelcome guests that refuse to leave. The fire no longer gives warmth but still eagerly devours the fuel. Something cold and terrible is approaching.",
+      "label": "The Snowstorm Grows Bitter",
+      "startdescription": "The thermometer's quicksilver freezes within its glass; the cutting wind pares the flesh like a razor; the drifting snow lingers like an importunate uninvited guest; the flame yields no more heat yet still greedily devours its fuel — something cold and terrible is coming.",
       "maxexecutions": 1,
       "burnimage": "seventeencoming",
       "playAudioTrack": "seventeencoming.mp3",
@@ -165,31 +543,35 @@
         "foe.resuscitated.air": 3
       },
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.startup"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.startup"
+        }
       ],
+      "grandReqs": {
+        "[~/exterior:footprint] == 17": 1
+      },
       "extantreqs": {
-          "footprint": 17,
-          "obdurant.story": 1,
-          "faction.king": -1,
-          "faction.legion": -1,
-          "foe.huntingparty": -1,
-          "sobibor.here": -1
+        "footprint": 17,
+        "obdurant.story": 1,
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1,
+        "seventeen.blocker": -1
       }
     },
     {
       "id": "enemy.resuscitated.cycle.startup",
       "actionid": "enemyaction.resuscitated.cycle",
-      "label": "The Blizzard Intensifies",
-      "startdescription": "The mercury in the thermometer freezes in the glass. The biting wind scrapes the flesh like a razor. The falling snow and ice linger like unwelcome guests that refuse to leave. The fire no longer gives warmth but still eagerly devours the fuel. Something cold and terrible is approaching.",
+      "label": "The Snowstorm Grows Bitter",
+      "startdescription": "The thermometer's quicksilver freezes within its glass; the cutting wind pares the flesh like a razor; the drifting snow lingers like an importunate uninvited guest; the flame yields no more heat yet still greedily devours its fuel — something cold and terrible is coming.",
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.high"
-          },
-          {
-            "id": "enemy.resuscitated.cycle"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.high"
+        },
+        {
+          "id": "enemy.resuscitated.cycle"
+        }
       ],
       "alt": [
         {
@@ -204,26 +586,73 @@
         }
       ],
       "extantreqs": {
-          "faction.king": -1,
-          "faction.legion": -1,
-          "foe.huntingparty": -1,
-          "sobibor.here": -1
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1
       },
       "warmup": 60
     },
     {
       "id": "enemy.resuscitated.out",
       "actionId": "enemyaction.resuscitated.out",
-      "label": "The Undead Walk Among Us",
-      "startdescription": "So we must face them.",
+      "label": "The Dead Walk the World",
+      "startdescription": "So we must face it.",
       "warmup": 10
     },
-    
+    {
+      "id": "enemy.resuscitated.cycle.stop.startup",
+      "actionid": "enemyaction.resuscitated.cycle",
+      "label": "The Silence of the Dead",
+      "extantreqs": {
+        "resuscitated.blocker": 1
+      },
+      "effects": {
+        "resuscitated.stoping": 1
+      },
+      "linked": [
+        {
+          "id": "enemy.resuscitated.cycle.stop.cycle"
+        }
+      ]
+    },
+    {
+      "id": "enemy.resuscitated.cycle.stop.cycle",
+      "label": "The Silence of the Dead",
+      "startdescription": "The organ peals, and the air trembles; an unseen power sweeps the battlefield upon the notes. The wandering dead fall silent, standing rigid as pillars of salt in the snow. Until the Requiem's power wanes, no Risen troop shall trouble us again.",
+      "extantreqs": {
+        "resuscitated.blocker": 1
+      },
+      "linked": [
+        {
+          "id": "enemy.resuscitated.cycle.stop.end"
+        }
+      ],
+      "warmup": 120
+    },
+    {
+      "id": "enemy.resuscitated.cycle.stop.end",
+      "label": "The Silence of the Dead",
+      "effects": {
+        "resuscitated.stoping": -99
+      },
+      "xpans": {
+        "disablerequiemend": 99
+      },
+      "linked": [
+        {
+          "id": "enemy.resuscitated.cycle.high"
+        },
+        {
+          "id": "enemy.resuscitated.cycle"
+        }
+      ]
+    },
     {
       "id": "enemy.resuscitated.cycle.turn",
       "actionid": "enemyaction.resuscitated.cycle",
-      "label": "March of the Dead",
-      "startdescription": "An army of the dead is roaming the city, and everywhere they pass is shrouded in the chill they emit. We can only pray that they will seek out other living things, not us.",
+      "label": "The Dead March",
+      "startdescription": "An army of the dead roams the city, and every place it passes lies shrouded in the chill that radiates from it; we can only pray it turns upon some other living thing, and not upon us.\n\n[Should the very source of the chill raise its blade against me directly, perhaps I might feel something of great import.]",
       "extantreqs": {
         "foe.seventeen": 1
       },
@@ -231,253 +660,285 @@
         "makeresuscitating": 99
       },
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.high"
-          },
-          {
-            "id": "enemy.resuscitated.cycle"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.stop.startup"
+        },
+        {
+          "id": "enemy.resuscitated.cycle.high"
+        },
+        {
+          "id": "enemy.resuscitated.cycle"
+        }
       ]
     },
     {
       "id": "enemy.resuscitated.cycle",
       "actionid": "enemyaction.resuscitated.cycle",
-      "label": "March of the Dead",
-      "startdescription": "An army of the dead is roaming the city, and everywhere they pass is shrouded in the chill they emit. We can only pray that they will seek out other living things, not us.",
+      "label": "The Dead March",
+      "startdescription": "An army of the dead roams the city, and every place it passes lies shrouded in the chill that radiates from it; we can only pray it turns upon some other living thing, and not upon us.\n\n[Should the very source of the chill raise its blade against me directly, perhaps I might feel something of great import.]",
       "effects": {
-          "readiness.token": 1
+        "readiness.token": 1
       },
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.attack",
-            "chance": 40
-          },
-          {
-            "id": "enemy.resuscitated.cycle.turn"
-          },
-          {
-            "id": "enemy.resuscitated.cycle.high"
-          },
-          {
-            "id": "enemy.resuscitated.cycle"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.stop.startup"
+        },
+        {
+          "id": "enemy.resuscitated.cycle.attack",
+          "chance": 40
+        },
+        {
+          "id": "enemy.resuscitated.cycle.turn"
+        },
+        {
+          "id": "enemy.resuscitated.cycle.high"
+        },
+        {
+          "id": "enemy.resuscitated.cycle"
+        }
       ],
       "extantreqs": {
-          "faction.king": -1,
-          "faction.legion": -1,
-          "foe.huntingparty": -1,
-          "sobibor.here": -1
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1
       },
+      "alt": [
+        {
+          "id": "neutral.nunanna.coming",
+          "additional": true,
+          "chance": 40
+        }
+      ],
       "warmup": 60
     },
     {
       "id": "enemy.resuscitated.cycle.high",
       "actionid": "enemyaction.resuscitated.cycle",
-      "label": "March of the Dead",
-      "startdescription": "An army of the dead is roaming the city, and everywhere they pass is shrouded in the chill they emit. We can only pray that they will seek out other living things, not us.",
+      "label": "The Dead March",
+      "startdescription": "An army of the dead roams the city, and every place it passes lies shrouded in the chill that radiates from it; we can only pray it turns upon some other living thing, and not upon us.\n\n[Should the very source of the chill raise its blade against me directly, perhaps I might feel something of great import.]",
       "effects": {
-          "readiness.token": 1
+        "readiness.token": 1
       },
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.attack",
-            "chance": 55
-          },
-          {
-            "id": "enemy.resuscitated.cycle.turn"
-          },
-          {
-            "id": "enemy.resuscitated.cycle.high"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.stop.startup"
+        },
+        {
+          "id": "enemy.resuscitated.cycle.attack",
+          "chance": 60
+        },
+        {
+          "id": "enemy.resuscitated.cycle.turn"
+        },
+        {
+          "id": "enemy.resuscitated.cycle.high"
+        }
       ],
       "extantreqs": {
-          "strife.tracker": 4,
-          "faction.king": -1,
-          "faction.legion": -1,
-          "foe.huntingparty": -1,
-          "sobibor.here": -1
+        "strife.tracker": 4,
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1
       },
+      "alt": [
+        {
+          "id": "neutral.nunanna.coming",
+          "additional": true,
+          "chance": 65
+        }
+      ],
       "warmup": 45
     },
     {
       "id": "enemy.resuscitated.cycle.attack",
-      "label": "Cold Gathers",
-      "startdescription": "The dead are gathering; it seems they have found prey.",
+      "label": "The Chill Gathers",
+      "startdescription": "The dead are gathering; it seems they have found their prey.",
       "requirements": {
-          "readiness.token": 2
+        "readiness.token": 2
       },
       "internaldeck": {
-          "spec": [
-            "decision.enemy.doubleattack",
-            "decision.enemy.doubleattack",
-            "decision.enemy.singleattack",
-            "decision.enemy.singleattack",
-            "decision.enemy.singleattack",
-            "decision.enemy.singleattack",
-            "decision.enemy.reinforcements"
-          ],
-          "draws": 1,
-          "defaultcard": "decision.enemy.singleattack",
-          "resetonexhaustion": true
+        "spec": [
+          "decision.enemy.doubleattack",
+          "decision.enemy.doubleattack",
+          "decision.enemy.singleattack",
+          "decision.enemy.singleattack",
+          "decision.enemy.singleattack",
+          "decision.enemy.singleattack",
+          "decision.enemy.reinforcements"
+        ],
+        "draws": 1,
+        "defaultcard": "decision.enemy.singleattack",
+        "resetonexhaustion": true
       },
       "alt": [
-          {
-            "id": "enemy.resuscitated.cycle.reinforcements.low",
-            "chance": 40
-          }
+        {
+          "id": "enemy.resuscitated.cycle.reinforcements.low",
+          "chance": 40
+        }
       ],
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.doubleattack"
-          },
-          {
-            "id": "enemy.resuscitated.cycle.reinforcements"
-          },
-          {
-            "id": "enemy.resuscitated.cycle.singleattack"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.doubleattack"
+        },
+        {
+          "id": "enemy.resuscitated.cycle.reinforcements"
+        },
+        {
+          "id": "enemy.resuscitated.cycle.singleattack"
+        }
       ],
       "warmup": 10
     },
     {
       "id": "enemy.resuscitated.cycle.doubleattack",
-      "label": "Cold Gathers",
+      "label": "The Chill Gathers",
       "extantreqs": {
-          "strife.tracker": 4
+        "strife.tracker": 4
       },
       "requirements": {
-          "decision.enemy.doubleattack": 1
+        "decision.enemy.doubleattack": 1
       },
       "effects": {
-          "decision.enemy.doubleattack": -1,
-          "readiness.token": -99
+        "decision.enemy.doubleattack": -1,
+        "readiness.token": -99
       },
       "alt": [
-          {
-            "id": "enemy.resuscitated.attack.seventeen.startup",
-            "additional": true,
-            "chance": 40
-          },
-          {
-            "id": "enemy.resuscitated.attack.doubleattack.1.startup",
-            "additional": true
-          },
-          {
-            "id": "enemy.resuscitated.attack.doubleattack.2.startup",
-            "additional": true
-          }
+        {
+          "id": "enemy.resuscitated.attack.seventeen.startup",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "enemy.resuscitated.attack.winterwolf.startup",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "enemy.resuscitated.attack.doubleattack.1.startup",
+          "additional": true
+        },
+        {
+          "id": "enemy.resuscitated.attack.doubleattack.2.startup",
+          "additional": true
+        }
       ],
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.turn"
-          },
-          {
-            "id": "enemy.resuscitated.cycle.high"
-          },
-          {
-            "id": "enemy.resuscitated.cycle"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.turn"
+        },
+        {
+          "id": "enemy.resuscitated.cycle.high"
+        },
+        {
+          "id": "enemy.resuscitated.cycle"
+        }
       ]
     },
     {
       "id": "enemy.resuscitated.cycle.reinforcements.low",
-      "label": "寒意汇聚",
+      "label": "The Chill Gathers",
       "tablereqs": {
-          "faction.resuscitated": -4
+        "faction.resuscitated": -4
       },
       "effects": {
-          "decision.enemy.reinforcements": 1
+        "decision.enemy.reinforcements": 1
       },
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.reinforcements"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.reinforcements"
+        }
       ]
     },
     {
       "id": "enemy.resuscitated.cycle.reinforcements",
-      "label": "Cold Gathers",
+      "label": "The Chill Gathers",
       "requirements": {
-          "decision.enemy.reinforcements": 1
+        "decision.enemy.reinforcements": 1
       },
       "effects": {
-          "decision.enemy.reinforcements": -1,
-          "readiness.token": -99
+        "decision.enemy.reinforcements": -1,
+        "readiness.token": -99
       },
       "alt": [
-          {
-            "id": "enemy.resuscitated.attack.reinforcements.startup",
-            "additional": true
-          }
+        {
+          "id": "enemy.resuscitated.attack.reinforcements.startup",
+          "additional": true
+        }
       ],
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.turn"
-          },
-          {
-            "id": "enemy.resuscitated.cycle.high"
-          },
-          {
-            "id": "enemy.resuscitated.cycle"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.turn"
+        },
+        {
+          "id": "enemy.resuscitated.cycle.high"
+        },
+        {
+          "id": "enemy.resuscitated.cycle"
+        }
       ]
     },
     {
       "id": "enemy.resuscitated.cycle.singleattack",
-      "label": "Cold Gathers",
+      "label": "The Chill Gathers",
       "effects": {
-          "decision.enemy.doubleattack": -1,
-          "decision.enemy.singleattack": -1,
-          "readiness.token": -99
+        "decision.enemy.doubleattack": -1,
+        "decision.enemy.singleattack": -1,
+        "readiness.token": -99
       },
       "alt": [
-          {
-            "id": "enemy.resuscitated.attack.seventeen.startup",
-            "additional": true,
-            "chance": 40
-          },
-          {
-            "id": "enemy.resuscitated.attack.singleattack.startup",
-            "additional": true
-          }
+        {
+          "id": "enemy.resuscitated.attack.winterwolf.startup",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "enemy.resuscitated.attack.seventeen.startup",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "enemy.resuscitated.attack.singleattack.startup",
+          "additional": true
+        }
       ],
       "linked": [
-          {
-            "id": "enemy.resuscitated.cycle.turn"
-          },
-          {
-            "id": "enemy.resuscitated.cycle.high"
-          },
-          {
-            "id": "enemy.resuscitated.cycle"
-          }
+        {
+          "id": "enemy.resuscitated.cycle.turn"
+        },
+        {
+          "id": "enemy.resuscitated.cycle.high"
+        },
+        {
+          "id": "enemy.resuscitated.cycle"
+        }
       ]
     },
-    
     {
       "id": "enemy.resuscitated.attack.reinforcements.startup",
       "actionId": "enemyaction.resuscitated.reinforcements",
       "label": "The Dead Rise",
-      "startdescription": "From graves, from under snowdrifts, from the front lines—whether in life they were civilians, soldiers, bureaucrats, or even the wreckage of some steel construct—now they have only one identity: the 'recruits' of this terrifying army.",
+      "startdescription": "From the graves, from beneath the snowdrifts, from the front line — whether in life they were civilians, soldiers, bureaucrats, or even the wreck of some iron thing — now they bear but one name: 'recruits' of this dread army.",
       "internaldeck": {
-          "spec": [
-            "foe.resuscitated.air",
-            "foe.resuscitated.artillery",
-            "foe.resuscitated.tanks",
-            "foe.resuscitated.tanks",
-            "foe.resuscitated.undead",
-            "foe.resuscitated.undead",
-            "foe.resuscitated.undead",
-            "foe.resuscitated.soldier",
-            "foe.resuscitated.soldier",
-            "foe.resuscitated.soldier",
-            "husk",
-            "husk",
-            "husk"
-          ],
-          "draws": 5,
-          "defaultcard": "foe.resuscitated.undead",
-          "resetonexhaustion": true
+        "spec": [
+          "foe.resuscitated.air",
+          "foe.resuscitated.artillery",
+          "foe.resuscitated.tanks",
+          "foe.resuscitated.tanks",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.soldier",
+          "foe.resuscitated.soldier",
+          "foe.resuscitated.soldier",
+          "husk",
+          "husk",
+          "husk"
+        ],
+        "draws": 5,
+        "defaultcard": "foe.resuscitated.undead",
+        "resetonexhaustion": true
       },
       "alt": [
         {
@@ -489,248 +950,268 @@
     {
       "id": "enemy.resuscitated.attack.reinforcements.otherworldly",
       "label": "The Dead Rise",
-      "startdescription": "From graves, from under snowdrifts, from the front lines—whether in life they were civilians, soldiers, bureaucrats, or even the wreckage of some steel construct—now they have only one identity: the 'recruits' of this terrifying army.",
+      "startdescription": "From the graves, from beneath the snowdrifts, from the front line — whether in life they were civilians, soldiers, bureaucrats, or even the wreck of some iron thing — now they bear but one name: 'recruits' of this dread army.",
       "extantreqs": {
         "foe.seventeen": -1
       },
       "internaldeck": {
-          "spec": [
-            "foe.resuscitated.undead",
-            "foe.resuscitated.undead",
-            "foe.resuscitated.undead",
-            "foe.resuscitated.undead",
-            "foe.resuscitated.undead",
-            "foe.resuscitated.soldier",
-            "foe.resuscitated.soldier",
-            "foe.resuscitated.soldier",
-            "husk",
-            "husk",
-            "husk"
-          ],
-          "draws": 5,
-          "defaultcard": "foe.resuscitated.undead",
-          "resetonexhaustion": true
+        "spec": [
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.soldier",
+          "foe.resuscitated.soldier",
+          "foe.resuscitated.soldier",
+          "husk",
+          "husk",
+          "husk"
+        ],
+        "draws": 5,
+        "defaultcard": "foe.resuscitated.undead",
+        "resetonexhaustion": true
       }
     },
-
     {
       "id": "enemy.resuscitated.attack.seventeen.startup",
       "actionId": "enemyaction.resuscitated.bossattack",
-      "label": "Seventeenth Night Attacks!",
-      "startdescription": "As the cold fire spreads across the battlefield, that terrible thing begins to move.",
-      "description": "No attack?",
+      "label": "The Seventeenth Night Strikes!",
+      "startdescription": "As the cold fire spreads across the battlefield, that dread thing begins to move.",
+      "description": "No one attacks?",
       "extantreqs": {
-          "strife.tracker": 4
+        "strife.tracker": 4
       },
       "tablereqs": {
-          "foe.seventeen": 1
+        "foe.seventeen": 1
       },
       "aspects": {
-          "takeadditional": 1
+        "takeadditional": 1
       },
       "effects": {
-          "decision.enemy.attack": 1
+        "decision.enemy.attack": 1
       },
       "slots": [
-          {
-            "id": "needsfoe",
-            "label": "Seventeenth Night",
-            "required": {
-                "foe.seventeen": 1
-            },
-            "greedy": true
-          }
+        {
+          "id": "needsfoe",
+          "label": "The Seventeenth Night",
+          "required": {
+            "foe.seventeen": 1
+          },
+          "greedy": true
+        }
       ],
       "alt": [
-          {
-            "id": "enemy.resuscitated.attack.german",
-            "chance": 40
-          }
+        {
+          "id": "enemy.resuscitated.attack.nunanna"
+        },
+        {
+          "id": "defend.opportunity.seventeen.pre.first"
+        },
+        {
+          "id": "enemy.resuscitated.attack.german",
+          "chance": 40
+        }
       ],
       "linked": [
-          {
-            "id": "defend.opportunity.seventeen"
-          }
+        {
+          "id": "defend.opportunity.seventeen"
+        }
       ],
       "warmup": 10
     },
     {
       "id": "enemy.resuscitated.attack.singleattack.startup",
       "actionId": "enemyaction.resuscitated.attack",
-      "label": "A Cold Attack!",
-      "startdescription": "One of the dead armies seeks to attack us or the enemy—",
-      "description": "No attack?",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "One of the armies of the dead seeks to strike at us, or at our foes —",
+      "description": "No one attacks?",
       "aspects": {
-          "takeadditional": 1
+        "takeadditional": 1
       },
       "effects": {
-          "decision.enemy.attack": 1
+        "decision.enemy.attack": 1
       },
       "slots": [
-          {
-            "id": "needsfoe",
-            "label": "Enemy",
-            "required": {
-                "faction.resuscitated": 1
-            },
-            "forbidden": {
-                "foe.seventeen": 1
-            },
-            "greedy": true
-          }
+        {
+          "id": "needsfoe",
+          "label": "The Enemy",
+          "required": {
+            "faction.resuscitated": 1
+          },
+          "forbidden": {
+            "foe.seventeen": 1,
+            "uqwinterwolf": 1
+          },
+          "greedy": true
+        }
       ],
       "alt": [
-          {
-            "id": "enemy.resuscitated.attack.german",
-            "chance": 50
-          }
+        {
+          "id": "enemy.resuscitated.attack.nunanna"
+        },
+        {
+          "id": "enemy.resuscitated.attack.german",
+          "chance": 50
+        }
       ],
       "linked": [
-          {
-            "id": "foe.coordinated.resuscitated.startup"
-          },
-          {
-            "id": "defend.opportunity"
-          }
+        {
+          "id": "foe.coordinated.resuscitated.startup"
+        },
+        {
+          "id": "defend.opportunity"
+        }
       ],
       "warmup": 10
     },
     {
       "id": "enemy.resuscitated.attack.doubleattack.1.startup",
       "actionId": "enemyaction.resuscitated.doubleattack.1",
-      "label": "A Cold Pincer Attack!",
-      "startdescription": "Two of the dead armies will launch a simultaneous attack, on us or the enemy—is it strategy? Or pure luck? We or the enemy will face a troublesome assault, or perhaps we will together face the attack of the dead armies.",
-      "description": "No attack?",
+      "label": "A Bitter Cold Pincer!",
+      "startdescription": "A second army of the dead will strike at the same moment — at us, or at our foes. Is it design, or sheer luck? One of us, foe or we, will face a harrowing assault, or we shall endure the dead’s assault together.",
+      "description": "No one attacks?",
       "aspects": {
-          "takeadditional": 1
+        "takeadditional": 1
       },
       "effects": {
-          "decision.enemy.attack": 1
+        "decision.enemy.attack": 1
       },
       "slots": [
-          {
-            "id": "needsfoe",
-            "label": "Enemy",
-            "required": {
-                "faction.resuscitated": 1
-            },
-            "forbidden": {
-                "foe.seventeen": 1
-            },
-            "greedy": true
-          }
+        {
+          "id": "needsfoe",
+          "label": "The Enemy",
+          "required": {
+            "faction.resuscitated": 1
+          },
+          "forbidden": {
+            "foe.seventeen": 1,
+            "uqwinterwolf": 1
+          },
+          "greedy": true
+        }
       ],
       "alt": [
-          {
-            "id": "enemy.resuscitated.attack.german",
-            "chance": 50
-          }
+        {
+          "id": "enemy.resuscitated.attack.nunanna"
+        },
+        {
+          "id": "enemy.resuscitated.attack.german",
+          "chance": 50
+        }
       ],
       "linked": [
-          {
-            "id": "foe.coordinated.resuscitated.startup"
-          },
-          {
-            "id": "defend.opportunity"
-          }
+        {
+          "id": "foe.coordinated.resuscitated.startup"
+        },
+        {
+          "id": "defend.opportunity"
+        }
       ],
       "warmup": 10
     },
     {
       "id": "enemy.resuscitated.attack.doubleattack.2.startup",
       "actionId": "enemyaction.resuscitated.doubleattack.2",
-      "label": "A Cold Pincer Attack!",
-      "startdescription": "Two of the dead armies will launch a simultaneous attack, on us or the enemy—is it strategy? Or pure luck? We or the enemy will face a troublesome assault, or perhaps we will together face the attack of the dead armies.",
-      "description": "No attack?",
+      "label": "A Bitter Cold Pincer!",
+      "startdescription": "A second army of the dead will strike at the same moment — at us, or at our foes. Is it design, or sheer luck? One of us, foe or we, will face a harrowing assault, or we shall endure the dead’s assault together.",
+      "description": "No one attacks?",
       "aspects": {
-          "takeadditional": 1
+        "takeadditional": 1
       },
       "effects": {
-          "decision.enemy.attack": 1
+        "decision.enemy.attack": 1
       },
       "slots": [
-          {
-            "id": "needsfoe",
-            "label": "Enemy",
-            "required": {
-                "faction.resuscitated": 1
-            },
-            "forbidden": {
-                "foe.seventeen": 1
-            },
-            "greedy": true
-          }
+        {
+          "id": "needsfoe",
+          "label": "The Enemy",
+          "required": {
+            "faction.resuscitated": 1
+          },
+          "forbidden": {
+            "foe.seventeen": 1,
+            "uqwinterwolf": 1
+          },
+          "greedy": true
+        }
       ],
       "alt": [
-          {
-            "id": "enemy.resuscitated.attack.german",
-            "chance": 50
-          }
+        {
+          "id": "enemy.resuscitated.attack.nunanna"
+        },
+        {
+          "id": "enemy.resuscitated.attack.german",
+          "chance": 50
+        }
       ],
       "linked": [
-          {
-            "id": "foe.coordinated.resuscitated.startup"
-          },
-          {
-            "id": "defend.opportunity"
-          }
+        {
+          "id": "foe.coordinated.resuscitated.startup"
+        },
+        {
+          "id": "defend.opportunity"
+        }
       ],
       "warmup": 10
     },
     {
       "id": "foe.coordinated.resuscitated.startup",
-      "label": "Coordinated!",
-      "startdescription": "This enemy moves in step with its companions—",
+      "label": "In Perfect Accord!",
+      "startdescription": "This enemy moves in lockstep with its fellows —",
       "aspects": {
-          "makeadditional": 1
+        "makeadditional": 1
       },
       "tablereqs": {
-          "foe.coordinated.resuscitated": 1
+        "foe.coordinated.resuscitated": 1
       },
       "requirements": {
-          "foe.coordinated.resuscitated": 1
+        "foe.coordinated.resuscitated": 1
       },
       "linked": [
-          {
-            "id": "foe.coordinated.resuscitated.slots"
-          }
+        {
+          "id": "foe.coordinated.resuscitated.slots"
+        }
       ]
     },
     {
       "id": "foe.coordinated.resuscitated.slots",
-      "label": "Coordinated!",
-      "startdescription": "This enemy moves in step with its companions—",
-      "description": "No attack?",
+      "label": "In Perfect Accord!",
+      "startdescription": "This enemy moves in lockstep with its fellows —",
+      "description": "No one attacks?",
       "aspects": {
-          "takeadditional": 1
+        "takeadditional": 1
       },
       "slots": [
-          {
-            "id": "needsfoe",
-            "label": "Enemy",
-            "required": {
-                "foe.coordinated.resuscitated": 1
-            },
-            "forbidden": {
-                "remnant": 1,
-                "foe.seventeen": 1
-            },
-            "greedy": true
-          }
+        {
+          "id": "needsfoe",
+          "label": "The Enemy",
+          "required": {
+            "foe.coordinated.resuscitated": 1
+          },
+          "forbidden": {
+            "remnant": 1,
+            "foe.seventeen": 1,
+            "uqwinterwolf": 1
+          },
+          "greedy": true
+        }
       ],
       "linked": [
-          {
-            "id": "defend.opportunity"
-          }
+        {
+          "id": "defend.opportunity"
+        }
       ],
       "warmup": 10
     },
-
     {
-      "id": "enemy.resuscitated.attack.german",
-      "label": "A Cold Attack!",
-      "startdescription": "At least this time, we don't have to respond.",
-      "description": "No one to fight back?",
+      "id": "enemy.resuscitated.attack.german.winterwolf",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "This time at least, we need not answer it.",
+      "description": "No one meets it?",
+      "extantreqs": {
+        "winterwolf.getattention": -1
+      },
       "tablereqs": {
         "german": 1
       },
@@ -738,52 +1219,75 @@
         "foe": 1
       },
       "linked": [
-          {
-            "id": "enemy.resuscitated.attack.german.slots"
-          }
+        {
+          "id": "enemy.resuscitated.attack.german"
+        }
+      ]
+    },
+    {
+      "id": "enemy.resuscitated.attack.german",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "This time at least, we need not answer it.",
+      "description": "No one meets it?",
+      "tablereqs": {
+        "german": 1
+      },
+      "extantreqs": {
+        "seventeen.attacking": -1
+      },
+      "requirements": {
+        "foe": 1
+      },
+      "linked": [
+        {
+          "id": "enemy.resuscitated.attack.german.slots"
+        }
       ]
     },
     {
       "id": "enemy.resuscitated.attack.german.slots",
-      "label": "A Cold Attack!",
-      "startdescription": "At least this time, we don't have to respond.",
-      "description": "No one to fight back?",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "This time at least, we need not answer it.",
+      "description": "No one meets it?",
       "slots": [
         {
           "id": "needsenemy",
-          "label": "Enemy",
+          "label": "The Enemy",
           "required": {
-              "german": 1
+            "german": 1
           },
           "forbidden": {
-              "remnant": 1,
-              "foe.rankofficer": 1,
-              "soviet": 1,
-              "detectivetemptation": 1
+            "remnant": 1,
+            "foe.rankofficer": 1,
+            "soviet": 1,
+            "detectivetemptation": 1
           },
           "greedy": true
         }
       ],
       "alt": [
-          {
-            "id": "enemy.resuscitated.attack.german.seventeen"
-          }
+        {
+          "id": "enemy.resuscitated.attack.german.seventeen"
+        },
+        {
+          "id": "enemy.resuscitated.attack.german.winterwolf"
+        }
       ],
       "linked": [
-          {
-            "id": "enemy.resuscitated.attack.german.victory",
-            "chance": 60
-          },
-          {
-            "id": "enemy.resuscitated.attack.german.failure"
-          }
+        {
+          "id": "enemy.resuscitated.attack.german.victory",
+          "chance": 60
+        },
+        {
+          "id": "enemy.resuscitated.attack.german.failure"
+        }
       ],
       "warmup": 30
     },
     {
       "id": "enemy.resuscitated.attack.german.seventeen",
-      "label": "A Cold Attack!",
-      "startdescription": "Death will find everyone on the battlefield equally. At least this moment, it falls upon our enemies.",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "Death comes equally to all who stand upon this battlefield; at least in this moment it falls upon our enemies.",
       "requirements": {
         "foe.seventeen": 1,
         "foe": 2
@@ -795,9 +1299,23 @@
       ]
     },
     {
+      "id": "enemy.resuscitated.attack.german.winterwolf",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "Death comes equally to all who stand upon this battlefield; at least in this moment it falls upon our enemies.",
+      "requirements": {
+        "foe.winterwolf": 1,
+        "foe": 2
+      },
+      "linked": [
+        {
+          "id": "enemy.resuscitated.attack.german.victory"
+        }
+      ]
+    },
+    {
       "id": "enemy.resuscitated.attack.german.victory",
-      "label": "A Cold Attack!",
-      "startdescription": "The army of the dead has grown... that is not a good sign.",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "The army of the dead has grown… that is no good thing.",
       "requirements": {
         "foe": 2
       },
@@ -812,23 +1330,23 @@
     },
     {
       "id": "enemy.resuscitated.attack.german.victory.1",
-      "label": "A Cold Attack!",
-      "startdescription": "The army of the dead has grown... that is not a good sign.",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "The army of the dead has grown… that is no good thing.",
       "aspects": {
         "makeresuscitatesoldier": 1
       },
-      "alt": [ 
+      "alt": [
         {
           "id": "produce.strife",
           "additional": true,
           "chance": 40
         }
-      ] 
+      ]
     },
     {
       "id": "enemy.resuscitated.attack.german.failure",
-      "label": "A Cold Attack!",
-      "startdescription": "At least living enemies are much easier to deal with than the dead who still fight.",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "At least a living enemy is far easier to deal with than a dead one that still fights.",
       "requirements": {
         "foe": 2
       },
@@ -843,18 +1361,116 @@
     },
     {
       "id": "enemy.resuscitated.attack.german.failure.1",
-      "label": "A Cold Attack!",
-      "startdescription": "At least living enemies are much easier to deal with than the dead who still fight.",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "At least a living enemy is far easier to deal with than a dead one that still fights.",
       "effects": {
         "trauma": -1
       },
-      "alt": [ 
+      "alt": [
         {
           "id": "produce.strife",
           "additional": true,
           "chance": 40
         }
-      ] 
+      ]
+    },
+    {
+      "id": "enemy.resuscitated.attack.nunanna",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "This time at least, we need not answer it.",
+      "description": "No one meets it?",
+      "tablereqs": {
+        "faction.nun": 1
+      },
+      "extantreqs": {
+        "seventeen.attacking": 1
+      },
+      "requirements": {
+        "foe": 1
+      },
+      "linked": [
+        {
+          "id": "enemy.resuscitated.attack.nunanna.slots"
+        }
+      ]
+    },
+    {
+      "id": "enemy.resuscitated.attack.nunanna.slots",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "This time at least, we need not answer it.",
+      "description": "No one meets it?",
+      "slots": [
+        {
+          "id": "needsenemy",
+          "label": "‘The Sister’",
+          "required": {
+            "faction.nun": 1
+          },
+          "forbidden": {
+            "remnant": 1,
+            "foe.rankofficer": 1,
+            "soviet": 1,
+            "detectivetemptation": 1
+          },
+          "greedy": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemy.resuscitated.attack.nunanna.guardnun"
+        },
+        {
+          "id": "enemy.resuscitated.attack.nunanna.victory",
+          "chance": 60
+        },
+        {
+          "id": "enemy.resuscitated.attack.nunanna.failure"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "enemy.resuscitated.attack.nunanna.guardnun",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "Death comes equally to all who stand upon this battlefield; at least in this moment it falls upon our enemies.",
+      "requirements": {
+        "foe": 1,
+        "guardnun": 1
+      },
+      "linked": [
+        {
+          "id": "enemy.resuscitated.attack.nunanna.victory",
+          "chance": 30
+        },
+        {
+          "id": "enemy.resuscitated.attack.nunanna.failure"
+        }
+      ]
+    },
+    {
+      "id": "enemy.resuscitated.attack.nunanna.victory",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "The army of the dead has grown… that is no good thing.",
+      "requirements": {
+        "foe": 1,
+        "friend": 1
+      },
+      "effects": {
+        "friend": -1,
+        "neutral": -1
+      }
+    },
+    {
+      "id": "enemy.resuscitated.attack.nunanna.failure",
+      "label": "A Bitter Cold Attack!",
+      "startdescription": "The army of the dead has grown… that is no good thing.",
+      "requirements": {
+        "foe": 1,
+        "friend": 1
+      },
+      "effects": {
+        "foe": -1
+      }
     }
   ]
 }

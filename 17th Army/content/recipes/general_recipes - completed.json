@@ -1,0 +1,3685 @@
+{
+  "recipes": [
+    {
+      "id": "attackenemy.success",
+      "$incompatible": [
+        "3713855248"
+      ],
+      "mutations$prepend": [
+        {
+          "filter": "guardnun",
+          "mutate": "guardnun",
+          "level": -1
+        }
+      ]
+    },
+    {
+      "id": "attackenemy.success.ex",
+      "$depends": [
+        "3713855248"
+      ],
+      "mutations$prepend": [
+        {
+          "filter": "guardnun",
+          "mutate": "guardnun",
+          "level": -1
+        }
+      ]
+    },
+    {
+      "id": "operate.exorcismritual",
+      "actionid": "operate",
+      "label": "End the Long Winter",
+      "previewDescription": "Three flames of the Setting Sun burn at the top of the candelabra. The Resonance has been weakened as far as it can be, and every power the ritual requires is at last made ready. The hour has come to end this Long Winter, which has endured for a hundred years.",
+      "startdescription": "The power of the Requiem became shackles unseen, pinning the Resonance fast, while the powers of Openness and Purity dissolved the biting wind that wreathed it; yet it still struggled, letting out howl after howl of unwilling defiance. The three candle-flames upon the candelabra suddenly merged into a single blaze, and from within it the Sister stepped forth, the fire of the Setting Sun burning upon her. Tears filled her eyes, and her face was at once sorrowful and joyful. “I will not lose you again, <i>Silencjusz</i>.” she whispered, opening her arms to embrace her beloved. Dead fire and the fire of the Setting Sun rose up from them, chasing one another in circles, and the swirling vortex of flame swallowed their forms together.",
+      "requirements": {
+        "tool.nun.candlestick.3": 1,
+        "foe.resuscitated.seventeen.0": 1,
+        "winter": 36,
+        "melody.requiem.active": 1
+      },
+      "grandReqs": {
+        "([lantern] + [knock]) >= 24": 1
+      },
+      "burnimage": "exorcismritual",
+      "signalEndingFlavour": "Grand",
+      "signalMusic": "seventeendead.mp3",
+      "$priority": 3,
+      "achievements": [
+        "achievements.nunannaseventeen_byourself"
+      ],
+      "aspects": {
+        "fatiguing": 1
+      },
+      "effects": {
+        "foe.seventeen": -1,
+        "winterwolf.coming": 1,
+        "nunanna.seventeen": 1
+      },
+      "maxexecutions": 1,
+      "linked": [
+        {
+          "id": "operate.exorcismritual.1"
+        }
+      ],
+      "craftable": true,
+      "warmup": 30
+    },
+    {
+      "id": "operate.exorcismritual.1",
+      "label": "Curtain Call",
+      "startdescription": "Lit by the flame, the snowfield glowed gold-red; the cold wind gently carried the warmth away, and a mournfully beautiful ending descended upon this place. With a wolf’s howl brimming with unwillingness and resentment, the vortex of fire scattered, and an Orthodox cross pendant fell quietly upon the snow—the last remnant the two of them left in this world.",
+      "description": "My soldiers and I watched, in silence, the final act of this hundred-year tragi-comedy; some of the men crossed themselves on their chests, praying—I could not tell for whom. At last I picked up the cross pendant. It was all over, perhaps. We still have our own duty to fulfil.",
+      "maxexecutions": 1,
+      "linked": [
+        {
+          "id": "operate.exorcismritual.end"
+        }
+      ],
+      "craftable": true,
+      "warmup": 30
+    },
+    {
+      "id": "operate.exorcismritual.end",
+      "label": "Curtain Call",
+      "startdescription": "My soldiers and I watched, in silence, the final act of this hundred-year tragi-comedy; some of the men crossed themselves on their chests, praying—I could not tell for whom. At last I picked up the cross pendant. It was all over, perhaps. We still have our own duty to fulfil.",
+      "mutations": [
+        {
+          "filter": "winterwolf.coming",
+          "mutate": "winterwolf.getattention",
+          "level": 1,
+          "additive": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "operate.exorcismritual.mark"
+        }
+      ],
+      "maxexecutions": 1
+    },
+    {
+      "id": "operate.exorcismritual.mark",
+      "label": "Curtain Call",
+      "startdescription": "My soldiers and I watched, in silence, the final act of this hundred-year tragi-comedy; some of the men crossed themselves on their chests, praying—I could not tell for whom. At last I picked up the cross pendant. It was all over, perhaps. We still have our own duty to fulfil.",
+      "extantreqs": {
+        "seventeen.mark": 1
+      },
+      "effects": {
+        "winterwolf.coming": -1,
+        "winterwolf.deleted": 1
+      },
+      "maxexecutions": 1
+    },
+    {
+      "id": "operate.exorcismritual.hint.a",
+      "actionId": "operate",
+      "label": "The Exorcism?",
+      "startdescription": "Three flames of the Setting Sun burn at the top of the candelabra, and the Resonance has been weakened as far as it can be; but to bring her utterly to an end, we must supply a measure of the power of Unmaking and of Purity, together with enough of the power of Ending.",
+      "requirements": {
+        "tool.nun.candlestick.3": 1,
+        "foe.resuscitated.seventeen.0": 1,
+        "melody.requiem.active": 1
+      },
+      "$priority": 3,
+      "hintonly": true
+    },
+    {
+      "id": "operate.exorcismritual.hint.b",
+      "actionId": "operate",
+      "label": "The Exorcism?",
+      "startdescription": "If I would bring the Resonance utterly to an end, I must fill the candelabra’s power to the full.",
+      "requirements": {
+        "tool.nun.candlestick.3": -1,
+        "foe.resuscitated.seventeen.0": 1,
+        "toolcandlestick": 1,
+        "melody.requiem.active": 1
+      },
+      "$priority": 2,
+      "hintonly": true
+    },
+    {
+      "id": "operate.exorcismritual.hint.c",
+      "actionId": "operate",
+      "label": "The Exorcism?",
+      "startdescription": "If I would bring the Resonance utterly to an end, I must weaken her as far as she can be weakened.",
+      "requirements": {
+        "tool.nun.candlestick.3": 1,
+        "foe.resuscitated.seventeen.0": -1,
+        "foe.seventeen": 1,
+        "melody.requiem.active": 1
+      },
+      "$priority": 2,
+      "hintonly": true
+    },
+    {
+      "id": "attackenemy.hint",
+      "requirements$add": {
+        "melody.requiem.active": -1
+      }
+    },
+    {
+      "id": "communicate.legacyplotitem.nun.seventeen.norequiem",
+      "actionid": "communicate",
+      "label": "A Recompense",
+      "startdescription": "“Thank you for your help, man-slayer. You have, in an indirect way, saved many lives.” The Sister lifted her veil and gave me a bow. “But she is only gone for a while; before long she will rage again. It is my duty to deal with this calamity, and for that I must apologise to you. My strength is not enough. My path crossed with your deeds only to bring you harm; in gratitude for your help, I shall teach you something of the knowledge of Ending.”",
+      "description": "“My Patron ever yearns to bring to all things a mournfully beautiful ending, and I shall tell you of the process that brings endings …”",
+      "requirements": {
+        "legacyplotitem.nun": 1
+      },
+      "extantreqs": {
+        "melody.requiem.fake": -1,
+        "seventeen.mark": 1,
+        "promise.blue": -1
+      },
+      "effects": {
+        "legacyplotitem.nun": -1
+      },
+      "internaldeck": {
+        "spec": [
+          "lore.winter.nunanna"
+        ],
+        "draws": 1,
+        "resetonexhaustion": true
+      },
+      "purge": {
+        "challengenun.failure": 99,
+        "mark.shame": 99
+      },
+      "craftable": true,
+      "warmup": 30
+    },
+    {
+      "id": "communicate.legacyplotitem.nun.seventeen.hasrequiem",
+      "actionid": "communicate",
+      "label": "The Passing of a Duty",
+      "startdescription": "“Thank you for banishing her, man-slayer—you have indirectly saved many lives.” The Sister lifted her veil and bowed to me. “But she is only gone for a while; before long she will rage again. I have a way to bring her utterly to an end, but my strength is not enough. I hope that you will help me.”",
+      "description": "“I thank you most sincerely, man-slayer. This candelabra holds a great power of Winter and of Ending; it will aid you on the road ahead.” The moment I took the candelabra, the candle-flames went out. The Sister pressed her hands together in silent prayer; a gold-red flame rose up from her, her figure grew faint, until at last it vanished, and the last wisp of flame kindled all three candles upon the candelabra. I felt an inexpressible sorrow rise from the candelabra in my hands. From this moment, this candelabra—and the duty it bears—<i>belong to me</i>.",
+      "requirements": {
+        "legacyplotitem.nun": 1
+      },
+      "extantreqs": {
+        "melody.requiem.fake": 1,
+        "seventeen.mark": 1,
+        "promise.blue": -1
+      },
+      "effects": {
+        "legacyplotitem.nun": -1,
+        "tool.nun.candlestick.3": 1,
+        "tool.nun.cross": 1
+      },
+      "purge": {
+        "challengenun.failure": 99,
+        "mark.shame": 99
+      },
+      "alt": [
+        {
+          "id": "communicate.legacyplotitem.requiem.startup",
+          "additional": true
+        }
+      ],
+      "craftable": true,
+      "warmup": 30
+    },
+    {
+      "id": "communicate.legacyplotitem.nun.seventeen.hasrequiem.promise",
+      "actionid": "communicate",
+      "label": "The Passing of a Duty",
+      "startdescription": "“You have proven your strength, man-slayer; now a seat among the Named awaits you in the distance.” The Sister lifted her veil and bowed to me. “But I have one further request to impose upon you. She ought not to have suffered such a fate. I ask that you grant her—and those who were devoured—release.”",
+      "description": "“I thank you most sincerely, man-slayer. This candelabra holds a great power of Winter and of Ending; it will aid you on the road ahead.” The moment I took the candelabra, the candle-flames went out. The Sister pressed her hands together in silent prayer; a gold-red flame rose up from her, her figure grew faint, until at last it vanished, and the last wisp of flame kindled all three candles upon the candelabra. I felt an inexpressible sorrow rise from the candelabra in my hands. From this moment, this candelabra—and the duty it bears—<i>belong to me</i>.",
+      "requirements": {
+        "legacyplotitem.nun": 1
+      },
+      "extantreqs": {
+        "melody.requiem.fake": 1,
+        "seventeen.mark": 1,
+        "promise.blue": 1
+      },
+      "effects": {
+        "legacyplotitem.nun": -1,
+        "tool.nun.candlestick.3": 1,
+        "tool.nun.cross": 1
+      },
+      "purge": {
+        "challengenun.failure": 99,
+        "mark.shame": 99
+      },
+      "alt": [
+        {
+          "id": "communicate.legacyplotitem.requiem.startup",
+          "additional": true
+        }
+      ],
+      "craftable": true,
+      "warmup": 30
+    },
+    {
+      "id": "communicate.legacyplotitem.nun.wasteland",
+      "actionid": "communicate",
+      "label": "The Gift of Winter",
+      "startdescription": "“On behalf of the two Hours of Winter, I acknowledge your patience, your wisdom and your cunning, and in my own name I offer you my respect.” The Sister handed me the candelabra. “Man-slayer, my duty ends here, but yours will continue. Please—end this Long Winter, and grant my beloved, and those who were devoured, their release.”",
+      "description": "The moment I took the candelabra, the candle-flames went out. The Sister pressed her hands together in silent prayer; a gold-red flame rose up from her, her figure grew faint, until at last it vanished, and the last wisp of flame kindled all three candles upon the candelabra. I felt an inexpressible sorrow rise from the candelabra in my hands. From this moment, this candelabra—and the duty it bears—<i>belong to me</i>.",
+      "requirements": {
+        "legacyplotitem.nun": 1
+      },
+      "extantreqs": {
+        "melody.requiem.fake": 1,
+        "seventeen.mark": -1,
+        "wasteland": 1
+      },
+      "effects": {
+        "legacyplotitem.nun": -1,
+        "challengenun.victory": 1,
+        "tool.nun.candlestick.3": 1,
+        "tool.nun.cross": 1
+      },
+      "maxexecutions": 1,
+      "alt": [
+        {
+          "id": "communicate.legacyplotitem.requiem.startup",
+          "additional": true
+        }
+      ],
+      "craftable": true,
+      "warmup": 30
+    },
+    {
+      "id": "communicate.legacyplotitem.requiem.startup",
+      "actionid": "neutralaction.nunanna.out",
+      "label": "Relic of the Beloved",
+      "startdescription": "“The Seventeenth Sonata … this is the last treasure she left to this world,” the Sister said, stroking the score. “You have received the blessing, have you not? I shall teach you the craft concerning it—for my duty’s sake, and for the sake of the dead …”",
+      "extantreqs": {
+        "melody.requiem.fake": 1
+      },
+      "maxexecutions": 1,
+      "linked": [
+        {
+          "id": "communicate.legacyplotitem.requiem.cycle"
+        }
+      ]
+    },
+    {
+      "id": "communicate.legacyplotitem.requiem.cycle",
+      "label": "Relic of the Beloved",
+      "startdescription": "“The Seventeenth Sonata … this is the last treasure she left to this world,” the Sister said, stroking the score. “You have received the blessing, have you not? I shall teach you the craft concerning it—for my duty’s sake, and for the sake of the dead …”",
+      "extantreqs": {
+        "melody.requiem.fake": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething",
+          "label": "Requiem",
+          "required": {
+            "melody.requiem.fake": 1
+          },
+          "greedy": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "communicate.legacyplotitem.requiem.end"
+        },
+        {
+          "id": "communicate.legacyplotitem.requiem.cycle"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "communicate.legacyplotitem.requiem.end",
+      "label": "Relic of the Beloved",
+      "startdescription": "At the very end I faintly heard the Sister murmur: “Do not let it gather dust …”",
+      "requirements": {
+        "melody.requiem.fake": 1
+      },
+      "aspects": {
+        "makelight": 1
+      }
+    },
+    {
+      "id": "abandon.update.candlestick.nunsinfluence.suninrags",
+      "actionId": "abandon",
+      "label": "Adorned in Gold and Red",
+      "startdescription": "The Setting Sun brings a mournfully beautiful ending, and now that ending shall be kindled, and the candle-flames made glorious for its sake—I only hope I shall not be burned.\n\n[This will rekindle the candle-flames to their fullest blaze.]",
+      "requirements": {
+        "toolcandlestick": 1,
+        "tool.nun.candlestick.3": -1,
+        "nunsinfluence.suninrags": 1
+      },
+      "aspects": {
+        "makelight": 1
+      },
+      "effects": {
+        "nunsinfluence": -1
+      },
+      "linked": [
+        {
+          "id": "abandon.update.candlestick.nunsinfluence.suninrags.next"
+        }
+      ],
+      "craftable": true,
+      "warmup": 10
+    },
+    {
+      "id": "abandon.update.candlestick.nunsinfluence.suninrags.next",
+      "label": "Adorned in Gold and Red",
+      "startdescription": "Perhaps tomorrow, perhaps the day after, perhaps at some other time, I shall use this candelabra to bring something to its end—and perhaps one day it will bring me to mine.",
+      "aspects": {
+        "makelight": 1
+      }
+    },
+    {
+      "id": "abandon.update.candlestick.nunsinfluence",
+      "actionId": "abandon",
+      "label": "Winter’s Fuel",
+      "startdescription": "Snow is the fuel of winter; the afterglow is the fuel of dusk; death is the fuel of war; and all of these are fuel for the Struggle.\n\n[This will rekindle the candle-flames.]",
+      "description": "If one day I too am burnt away by the Struggle, I think I shall remember that this candle once wept for me.",
+      "requirements": {
+        "toolcandlestick": 1,
+        "tool.nun.candlestick.3": -1,
+        "nunsinfluence": 1,
+        "nunsinfluence.suninrags": -1
+      },
+      "aspects": {
+        "makelight": 1
+      },
+      "effects": {
+        "nunsinfluence": -1
+      },
+      "craftable": true,
+      "warmup": 10
+    },
+    {
+      "id": "abandon.update.candlestick.3.hint",
+      "actionId": "abandon",
+      "label": "No More to Give",
+      "startdescription": "Its power can grow no further—at least not in my hands. I doubt I am the first to find that a pity.\n\n[It has burned to its fullest blaze.]",
+      "requirements": {
+        "tool.nun.candlestick.3": 1,
+        "melody.requiem.fake": -1,
+        "melody.requiem": -1
+      },
+      "hintonly": true
+    },
+    {
+      "id": "abandon.update.candlestick.1.hint",
+      "actionId": "abandon",
+      "label": "Add Fuel?",
+      "startdescription": "This candelabra needs no replacing of candles, yet the fire of the Setting Sun that burns upon it will fade with use. The Sister sustained the flame with her own strength—so what am I to offer in her stead?\n\n[You may offer things of ‘the Setting Sun’ to rekindle it.]",
+      "requirements": {
+        "toolcandlestick": 1,
+        "tool.nun.candlestick.3": -1,
+        "melody.requiem.fake": -1,
+        "melody.requiem": -1
+      },
+      "hintonly": true
+    },
+    {
+      "id": "travelling.cycle",
+      "linked$prepend": [
+        {
+          "id": "halt.travel.nunanna"
+        }
+      ]
+    },
+    {
+      "id": "travelling.cycle.makeprogress_forcesizesmall",
+      "linked$prepend": [
+        {
+          "id": "halt.travel.nunanna"
+        }
+      ]
+    },
+    {
+      "id": "travelling.cycle.makeprogress_forcesizemedium",
+      "linked$prepend": [
+        {
+          "id": "halt.travel.nunanna"
+        }
+      ]
+    },
+    {
+      "id": "travelling.cycle.makeprogress_forcesizelarge",
+      "linked$prepend": [
+        {
+          "id": "halt.travel.nunanna"
+        }
+      ]
+    },
+    {
+      "id": "travelling.cycle.complete",
+      "linked$prepend": [
+        {
+          "id": "halt.travel.nunanna"
+        }
+      ]
+    },
+    {
+      "id": "travelling.cycle.complete.remote",
+      "linked$prepend": [
+        {
+          "id": "halt.travel.nunanna"
+        }
+      ]
+    },
+    {
+      "id": "halt.travel.nunanna",
+      "label": "The Broken One Has Come",
+      "startdescription": "In the cold wind, in the candle-flame, at the hour when dusk draws near, the Broken One comes from afar.",
+      "extantreqs": {
+        "foe.nun": 1
+      },
+      "effects": {
+        "progression": -1
+      },
+      "warmup": 30,
+      "linked": [
+        {
+          "id": "travelling.cycle.complete.remote"
+        },
+        {
+          "id": "travelling.cycle.complete"
+        },
+        {
+          "id": "travelling.cycle"
+        },
+        {
+          "id": "halt.travel.nunanna"
+        }
+      ]
+    },
+    {
+      "id": "travelslot.end.nunanna",
+      "label": "March Outward",
+      "startdescription": "War behind me, war before me.",
+      "extantreqs": {
+        "obdurant.story": 1,
+        "churchnunanna.challenge": 1
+      },
+      "effects": {
+        "footprint": 1
+      },
+      "tableLeather": "tablecover.obdurant",
+      "alt": [
+        {
+          "id": "delete.footprint",
+          "additional": true
+        },
+        {
+          "id": "enemyaction.nunanna.coming",
+          "additional": true
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "enemyaction.nunanna.coming",
+      "actionid": "neutralaction.nunanna.cycle",
+      "label": "The Trial Begins",
+      "effects": {
+        "foe.nun": 1,
+        "foe.mirror": 3
+      },
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.guard"
+        }
+      ],
+      "alt": [
+        {
+          "id": "challenging.nunanna.punishment.startup",
+          "additional": true
+        }
+      ],
+      "extantreqs": {
+        "churchnunanna.challenge": 1,
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1,
+        "nunanna.blocker": -1
+      }
+    },
+    {
+      "id": "challenging.nunanna.punishment.startup",
+      "actionid": "neutralaction.nunanna.punishment",
+      "label": "Icebound Prison",
+      "startdescription": "If I fail to defend against the Sister’s assault, then as punishment some of my allies will be frozen in ice, confined as though in prison. She promised she would harm no one—let us hope it is so.",
+      "purge": {
+        "churchnunanna.challenge": 99
+      },
+      "linked": [
+        {
+          "id": "challenging.nunanna.punishment.cycle"
+        }
+      ]
+    },
+    {
+      "id": "challenging.nunanna.punishment.cycle",
+      "label": "Icebound Prison",
+      "startdescription": "If I fail to defend against the Sister’s assault, then as punishment some of my allies will be frozen in ice, confined as though in prison. She promised she would harm no one—let us hope it is so.\n\n[Failing to defend will lock your allies; seven failure cards piled up counts as a failed challenge.]",
+      "aspects": {
+        "fatiguing": 1
+      },
+      "linked": [
+        {
+          "id": "challenging.nunanna.punishment.victory"
+        },
+        {
+          "id": "challenging.nunanna.punishment.failure"
+        },
+        {
+          "id": "challenging.nunanna.punishment.punish"
+        },
+        {
+          "id": "challenging.nunanna.punishment.cycle"
+        }
+      ],
+      "warmup": 60
+    },
+    {
+      "id": "challenging.nunanna.punishment.victory",
+      "label": "Part of a Great Work",
+      "startdescription": "“You have proven your strength, man-slayer. I am sure this may count as part of your great work.”",
+      "extantreqs": {
+        "foenunanna.end": 1
+      },
+      "slots": [
+        {
+          "id": "needsfoe",
+          "label": "Proven",
+          "required": {
+            "foenunanna.end": 1
+          },
+          "greedy": true
+        }
+      ],
+      "achievements": [
+        "achievements.fightwithnunanna"
+      ],
+      "signalEndingFlavour": "Grand",
+      "signalMusic": "nunannabeat.mp3",
+      "effects": {
+        "foenunanna.end": -1,
+        "legacyplotitem.nun": 1,
+        "foenunanna.failure": -99
+      },
+      "purge": {
+        "strife": 99,
+        "faction.nun": 99,
+        "foenunanna.failure": 99,
+        "foenunanna.opening": 99
+      },
+      "haltverb": {
+        "neutralaction.*": 99
+      },
+      "warmup": 30
+    },
+    {
+      "id": "challenging.nunanna.punishment.failure",
+      "label": "Shame!",
+      "startdescription": "Through my mistake, or my lack of skill, I failed the Sister’s trial …",
+      "extantreqs": {
+        "foenunanna.failure": 7
+      },
+      "effects": {
+        "challengenun.failure": 1
+      },
+      "signalEndingFlavour": "Melancholy",
+      "purge": {
+        "strife": 99,
+        "faction.nun": 99,
+        "foenunanna.failure": 99,
+        "foenunanna.opening": 99
+      },
+      "haltverb": {
+        "neutralaction.*": 99
+      },
+      "warmup": 30
+    },
+    {
+      "id": "challenging.nunanna.punishment.punish",
+      "label": "Locked in Ice",
+      "startdescription": "I could not withstand this assault; winter took the shape of an unseen cage and trapped my men within it. Until I win, or fail in shame, I shall not be able to command them.\n\n[Failing to defend will lock your allies; seven failure cards piled up means the whole fight is lost.]",
+      "tablereqs": {
+        "foenunanna.failure": 1
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "slots": [
+        {
+          "id": "needsfoe",
+          "label": "A Failure",
+          "required": {
+            "foenunanna.failure": 1
+          },
+          "greedy": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "challenging.nunanna.punishment.victory"
+        },
+        {
+          "id": "challenging.nunanna.punishment.failure"
+        },
+        {
+          "id": "challenging.nunanna.punishment.punish.next"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "challenging.nunanna.punishment.punish.next",
+      "label": "Locked in Ice",
+      "startdescription": "I could not withstand this assault; winter took the shape of an unseen cage and trapped my men within it. Until I win, or fail in shame, I shall not be able to command them.\n\n[Failing to defend will lock your allies; seven failure cards piled up means the whole fight is lost.]",
+      "aspects": {
+        "fatiguing": 1
+      },
+      "slots": [
+        {
+          "id": "needsfoe",
+          "label": "Allies",
+          "required": {
+            "friend": 1
+          },
+          "greedy": true
+        },
+        {
+          "id": "needsfoe2",
+          "label": "Allies",
+          "required": {
+            "friend": 1
+          },
+          "greedy": true
+        },
+        {
+          "id": "needsfoe3",
+          "label": "Allies",
+          "required": {
+            "friend": 1
+          },
+          "greedy": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "challenging.nunanna.punishment.victory"
+        },
+        {
+          "id": "challenging.nunanna.punishment.failure"
+        },
+        {
+          "id": "challenging.nunanna.punishment.punish"
+        },
+        {
+          "id": "challenging.nunanna.punishment.cycle"
+        }
+      ],
+      "warmup": 60
+    },
+    {
+      "id": "enemyaction.nunanna.guard",
+      "actionid": "neutralaction.nunanna.cycle",
+      "label": "Winter’s Silence",
+      "mutations": [
+        {
+          "filter": "foe.mirror",
+          "mutate": "guardnun",
+          "level": 1
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.next"
+        }
+      ],
+      "extantreqs": {
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1
+      }
+    },
+    {
+      "id": "enemyaction.nunanna.next",
+      "actionid": "neutralaction.nunanna.cycle",
+      "label": "Winter’s Silence",
+      "effects": {
+        "foe.mirror": 1,
+        "foe.deadmilitia": 2,
+        "foe.novoice": 3
+      },
+      "internaldeck": {
+        "spec": [
+          "foe.mirror",
+          "foe.deadmilitia",
+          "foe.deadmilitia",
+          "foe.deadmilitia",
+          "foe.novoice",
+          "foe.novoice",
+          "foe.novoice",
+          "foe.novoice",
+          "foe.novoice"
+        ],
+        "draws": 5,
+        "defaultcard": "foe.novoice",
+        "resetonexhaustion": true
+      },
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.end"
+        }
+      ],
+      "extantreqs": {
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1
+      }
+    },
+    {
+      "id": "enemyaction.nunanna.end",
+      "actionid": "neutralaction.nunanna.cycle",
+      "label": "Right on Schedule",
+      "startdescription": "I see candlelight flickering in the distance; that must be the place the Sister has chosen for the trial.",
+      "effects": {
+        "readiness.token": 1
+      },
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.cycle"
+        }
+      ],
+      "alt": [
+        {
+          "id": "enemyaction.nunanna.out",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "foe": 1
+            },
+            "limit": 99
+          }
+        }
+      ],
+      "extantreqs": {
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1
+      },
+      "warmup": 90
+    },
+    {
+      "id": "enemyaction.nunanna.out",
+      "actionId": "neutralaction.nunanna.out",
+      "label": "The Trial Begins",
+      "startdescription": "The Sister’s men have drawn up their formation across the moor; it seems she has waited long.",
+      "aspects": {
+        "concealidentity": 1
+      },
+      "warmup": 10
+    },
+    {
+      "id": "enemyaction.nunanna.cycle",
+      "actionid": "neutralaction.nunanna.cycle",
+      "label": "Winter’s Silence",
+      "startdescription": "The candle-flames burn quietly in the cold wind; the Sister’s men await her command.",
+      "effects": {
+        "readiness.token": 1
+      },
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.cycle.attack",
+          "chance": 40
+        },
+        {
+          "id": "enemyaction.nunanna.cycle"
+        }
+      ],
+      "extantreqs": {
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1,
+        "foenunanna.end": -1
+      },
+      "warmup": 30
+    },
+    {
+      "id": "enemyaction.nunanna.cycle.attack",
+      "label": "Falling Snow",
+      "requirements": {
+        "readiness.token": 2
+      },
+      "effects": {
+        "readiness.token": -99
+      },
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.cycle.attack.reinforcements",
+          "chance": 30
+        },
+        {
+          "id": "enemyaction.nunanna.cycle.attack.singleattack"
+        }
+      ],
+      "extantreqs": {
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1,
+        "foenunanna.end": -1
+      }
+    },
+    {
+      "id": "enemyaction.nunanna.cycle.attack.reinforcements",
+      "label": "Falling Snow",
+      "startdescription": "The candle-flames sway; a silent cold bears down upon us—the Sister and her men begin to move.",
+      "grandReqs": {
+        "[~/extant:friend] >= [~/extant:faction.nun]": 1
+      },
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.cycle"
+        }
+      ],
+      "alt": [
+        {
+          "id": "enemyaction.nunanna.reinforcements.startup",
+          "additional": true
+        }
+      ],
+      "extantreqs": {
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1,
+        "foenunanna.end": -1
+      },
+      "warmup": 10
+    },
+    {
+      "id": "enemyaction.nunanna.reinforcements.startup",
+      "actionId": "neutralaction.nunanna.reinforcements",
+      "label": "Risen",
+      "startdescription": "The Sister intones a prayer in the tongue of Silence; the dead come at her call and take form in the snow and wind. There are now more trials for us to face.",
+      "aspects": {
+        "concealidentity": 1
+      },
+      "internaldeck": {
+        "spec": [
+          "foe.mirror.hidden",
+          "foe.deadmilitia.hidden",
+          "foe.deadmilitia.hidden",
+          "foe.deadmilitia.hidden",
+          "foe.novoice.hidden",
+          "foe.novoice.hidden",
+          "foe.novoice.hidden",
+          "foe.novoice.hidden",
+          "foe.novoice.hidden"
+        ],
+        "draws": 3,
+        "defaultcard": "foe.novoice.hidden",
+        "resetonexhaustion": true
+      },
+      "effects": {
+        "hindrance.suninrags": 1
+      },
+      "warmup": 30
+    },
+    {
+      "id": "enemyaction.nunanna.cycle.attack.singleattack",
+      "label": "Falling Snow",
+      "startdescription": "The candle-flames sway; a silent cold bears down upon us—the Sister and her men begin to move.",
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.cycle"
+        }
+      ],
+      "alt": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.startup",
+          "chance": 60,
+          "additional": true
+        },
+        {
+          "id": "enemyaction.nunanna.singleattack.startup",
+          "additional": true
+        }
+      ],
+      "extantreqs": {
+        "faction.king": -1,
+        "faction.legion": -1,
+        "foe.huntingparty": -1,
+        "sobibor.here": -1,
+        "foenunanna.end": -1
+      },
+      "warmup": 10
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.startup",
+      "actionId": "neutralaction.nunanna.bossattack",
+      "label": "The Kindled Flame",
+      "startdescription": "The Sister appears before us amid the wind and snow. If we cannot withstand her attack, some of my soldiers will be unable to go on fighting.",
+      "description": "No One to Fight?",
+      "slots": [
+        {
+          "id": "needsfoe",
+          "label": "‘The Sister’",
+          "required": {
+            "uqsniezana": 1
+          },
+          "greedy": true
+        }
+      ],
+      "internaldeck": {
+        "spec": [
+          "nunanna.attack.1",
+          "nunanna.attack.1",
+          "nunanna.attack.1",
+          "nunanna.attack.2",
+          "nunanna.attack.2",
+          "nunanna.attack.3",
+          "nunanna.attack.3"
+        ],
+        "draws": 1,
+        "defaultcard": "nunanna.attack.1",
+        "resetonexhaustion": true
+      },
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.pre"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.neu.pre"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.pre",
+      "label": "Adorned in Gold and Red",
+      "startdescription": "A gold-red halo gleams upon the Sister’s robe; the radiance of the God Adorned in Gold and Red enfolds her, and the candle-flame begins to shatter into fragments—",
+      "requirements": {
+        "faction.nun": 1
+      },
+      "tablereqs": {
+        "nunsinfluence": 1
+      },
+      "slots": [
+        {
+          "id": "needsfoe",
+          "label": "Influence",
+          "required": {
+            "nunsinfluence": 1
+          },
+          "consumes": true,
+          "greedy": true
+        }
+      ],
+      "alt": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.end"
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.neu.pre"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.end",
+      "label": "The Kindled Flame",
+      "requirements": {
+        "nunsinfluence": 1
+      },
+      "mutations": [
+        {
+          "filter": "nunanna.attack.1",
+          "mutate": "needsedgemoth",
+          "level": 2,
+          "additive": true
+        },
+        {
+          "filter": "nunanna.attack.1",
+          "mutate": "needsedgelantern",
+          "level": 2,
+          "additive": true
+        },
+        {
+          "filter": "nunanna.attack.1",
+          "mutate": "needsedgeheart",
+          "level": 2,
+          "additive": true
+        },
+        {
+          "filter": "nunanna.attack.2",
+          "mutate": "needsforge",
+          "level": 4,
+          "additive": true
+        },
+        {
+          "filter": "nunanna.attack.2",
+          "mutate": "needslantern",
+          "level": 4,
+          "additive": true
+        },
+        {
+          "filter": "nunanna.attack.2",
+          "mutate": "needsheart",
+          "level": 4,
+          "additive": true
+        },
+        {
+          "filter": "nunanna.attack.3",
+          "mutate": "needswinterheart",
+          "level": 2,
+          "additive": true
+        },
+        {
+          "filter": "nunanna.attack.3",
+          "mutate": "needslanternheart",
+          "level": 2,
+          "additive": true
+        },
+        {
+          "filter": "nunanna.attack.3",
+          "mutate": "needsforgeheart",
+          "level": 2,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": -100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": -100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": -100,
+          "additive": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.1"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.2"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.3"
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.neu.pre",
+      "label": "The Kindled Flame",
+      "startdescription": "The Sister appears before us amid the wind and snow. If we cannot withstand her attack, some of my soldiers will be unable to go on fighting.",
+      "requirements": {
+        "faction.nun": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": -100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": -100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": -100,
+          "additive": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.1"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.2"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.3"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.1",
+      "label": "Flow of Flame",
+      "startdescription": "The Sister raises the candelabra; its candle-flame becomes a flowing torrent of fire that rushes toward us—",
+      "requirements": {
+        "nunanna.attack.1": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething2",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething3",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "warmup": 45,
+      "alt": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.skill.deflect"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.edgelantern"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.edgemoth"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.edgeheart"
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.failure.1"
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.skill.deflect",
+      "label": "My Defence Is Invulnerable",
+      "startdescription": "The centre of my soul coincides with the centre of my flesh. My scars are my armour. I shall not be harmed.",
+      "requirements": {
+        "skill.deflect": 1
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": 100,
+          "additive": true
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "produce.nunanna.opening",
+          "additional": true,
+          "chance": 60
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.one"
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.edgelantern",
+      "label": "Sharpness",
+      "startdescription": "With a power of absolute sharpness we cleave the torrent of flame, and it slowly disperses …",
+      "requirements": {
+        "needsedgelantern": 1,
+        "edge": "needsedgelantern",
+        "lantern": "needsedgelantern"
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": 100,
+          "additive": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.one"
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "produce.nunanna.opening",
+          "additional": true,
+          "chance": 60
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.edgemoth",
+      "label": "Confusion",
+      "startdescription": "We confound and redirect the torrent of flame, and it surges off toward an empty clearing where no one stands.",
+      "requirements": {
+        "needsedgemoth": 1,
+        "edge": "needsedgemoth",
+        "moth": "needsedgemoth"
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": 100,
+          "additive": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.one"
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "produce.nunanna.opening",
+          "additional": true,
+          "chance": 60
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.edgeheart",
+      "label": "Undying",
+      "startdescription": "We call upon the power of the Undying to keep us from falling into that ending—",
+      "requirements": {
+        "needsedgeheart": 1,
+        "edge": "needsedgeheart",
+        "heart": "needsedgeheart"
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": 100,
+          "additive": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.one"
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "produce.nunanna.opening",
+          "additional": true,
+          "chance": 60
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.failure.1",
+      "label": "Enough",
+      "startdescription": "The Sister sees that our defence is not enough; she lifts the candelabra high, and the torrent of flame vanishes into nothing before it strikes us.",
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": 100,
+          "additive": true
+        }
+      ],
+      "effects": {
+        "foenunanna.failure": 2
+      },
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.2",
+      "label": "Dusk",
+      "startdescription": "Cold flame, silent remnant-snow; all things creep nearer to a mournfully beautiful ending …",
+      "requirements": {
+        "nunanna.attack.2": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething2",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething3",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "warmup": 45,
+      "alt": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.skill.deflect"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.lantern"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.forge"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.heart"
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.failure.2"
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.lantern",
+      "label": "Dispelling Illusion",
+      "startdescription": "We overpower the forces of this place with a mightier light.",
+      "requirements": {
+        "needslantern": 1,
+        "lantern": "needslantern"
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": 100,
+          "additive": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.one"
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "produce.nunanna.opening",
+          "additional": true,
+          "chance": 60
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.forge",
+      "label": "Blaze",
+      "startdescription": "We kindle a great fire to drive back the wind and snow.",
+      "requirements": {
+        "needsforge": 1,
+        "forge": "needsforge"
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": 100,
+          "additive": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.one"
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "produce.nunanna.opening",
+          "additional": true,
+          "chance": 60
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.heart",
+      "label": "Undying",
+      "startdescription": "We call upon the power of the Undying to keep us from falling into that ending—",
+      "requirements": {
+        "needsheart": 1,
+        "heart": "needsheart"
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": 100,
+          "additive": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.one"
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "produce.nunanna.opening",
+          "additional": true,
+          "chance": 60
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.failure.2",
+      "label": "Enough",
+      "startdescription": "The Sister sees we have no power to resist the coming of that ending; she sighs softly, and the long dusk fades …",
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": 100,
+          "additive": true
+        }
+      ],
+      "effects": {
+        "foenunanna.failure": 2
+      },
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.3",
+      "label": "Beseeching the Hour",
+      "startdescription": "The Sister prays devoutly to her Patron, and the God who yet burns casts a glance upon this place—",
+      "requirements": {
+        "nunanna.attack.3": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething2",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething3",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "warmup": 45,
+      "alt": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.skill.deflect"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.winterheart"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.lanternheart"
+        },
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.forgeheart"
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.failure.3"
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.winterheart",
+      "label": "Withstand",
+      "startdescription": "With all our strength we withstand the longing of that Hour.",
+      "requirements": {
+        "needswinterheart": 1,
+        "winter": "needswinterheart",
+        "heart": "needswinterheart"
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": 100,
+          "additive": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.one"
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "produce.nunanna.opening",
+          "additional": true,
+          "chance": 60
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.lanternheart",
+      "label": "Withstand",
+      "startdescription": "With all our strength we withstand the longing of that Hour.",
+      "requirements": {
+        "needslanternheart": 1,
+        "lantern": "needslanternheart",
+        "heart": "needslanternheart"
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": 100,
+          "additive": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.one"
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "produce.nunanna.opening",
+          "additional": true,
+          "chance": 60
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.forgeheart",
+      "label": "Withstand",
+      "startdescription": "With all our strength we withstand the longing of that Hour.",
+      "requirements": {
+        "needsforgeheart": 1,
+        "forge": "needsforgeheart",
+        "heart": "needsforgeheart"
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": 100,
+          "additive": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.one"
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "produce.nunanna.opening",
+          "additional": true,
+          "chance": 60
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.failure.3",
+      "label": "Enough",
+      "startdescription": "The Sister interposes herself before the gaze, and the gold-red halo upon her robe grows ever brighter—",
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": 100,
+          "additive": true
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": 100,
+          "additive": true
+        }
+      ],
+      "effects": {
+        "foenunanna.failure": 2
+      },
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.sniezana.singleattack.std.attack.one",
+      "requirements": {
+        "needswinter": -2
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "mutations": [
+        {
+          "filter": "uqsniezana",
+          "mutate": "needsheart",
+          "level": -99
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needslantern",
+          "level": -99
+        },
+        {
+          "filter": "uqsniezana",
+          "mutate": "needswinter",
+          "level": -99
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.startup",
+      "actionId": "neutralaction.nunanna.attack",
+      "label": "The Wind Rises",
+      "startdescription": "One of the Sister’s men launches an attack upon us—",
+      "description": "No One to Fight?",
+      "aspects": {
+        "revealidentity": 1
+      },
+      "slots": [
+        {
+          "id": "needsfoe",
+          "label": "The Enemy",
+          "required": {
+            "faction.nun": 1
+          },
+          "forbidden": {
+            "uqsniezana": 1
+          },
+          "greedy": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.coordinated.pre"
+        },
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.pre"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.coordinated.pre",
+      "label": "Side by Side We March",
+      "startdescription": "These warriors who serve the Sister show an astonishing accord—",
+      "requirements": {
+        "foe.coordinated.deadmilitia": 1
+      },
+      "aspects": {
+        "revealidentity": 1
+      },
+      "slots": [
+        {
+          "id": "needsfoe",
+          "label": "‘Kin’",
+          "required": {
+            "foe.coordinated.deadmilitia": 1,
+            "foe.deadmilitia.hidden": 1
+          },
+          "forbidden": {
+            "uqsniezana": 1
+          },
+          "greedy": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.coordinated.second.pre",
+          "chance": 50
+        },
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.pre"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.coordinated.second.pre",
+      "label": "Side by Side We March",
+      "startdescription": "Warriors who once fought side by side, now favoured by the Broken One—so they show an astonishing accord—",
+      "requirements": {
+        "foe.coordinated.deadmilitia": 1
+      },
+      "aspects": {
+        "revealidentity": 1
+      },
+      "slots": [
+        {
+          "id": "needsfoe",
+          "label": "‘Brethren’",
+          "required": {
+            "foe.coordinated.deadmilitia": 1,
+            "foe.deadmilitia.hidden": 1
+          },
+          "forbidden": {
+            "uqsniezana": 1
+          },
+          "greedy": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.pre"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.pre",
+      "label": "The Wind Rises",
+      "requirements": {
+        "faction.nun": 1
+      },
+      "aspects": {
+        "takeadditional": 1
+      },
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.singleattack.attack"
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack",
+      "label": "Defend",
+      "startdescription": "The enemy draws near—can we rise and resist them?\n\n[You may commit only one card, and you must reach one of the enemy’s thresholds to defend successfully.]",
+      "requirements": {
+        "faction.nun": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething",
+          "label": "Defence",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "alt": [
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.skill.deflect"
+        },
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.edgeknock"
+        },
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.edgeheart"
+        },
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.edgelantern"
+        },
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.edgewinter"
+        },
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.edge"
+        },
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.winter"
+        },
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.moth"
+        },
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.winterheart"
+        }
+      ],
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.failure"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.skill.deflect",
+      "label": "My Defence Is Invulnerable",
+      "startdescription": "The centre of my soul coincides with the centre of my flesh. My scars are my armour. I shall not be harmed.",
+      "requirements": {
+        "skill.deflect": 1
+      },
+      "aspects": {
+        "fatiguing": 1,
+        "makeadditional": 1
+      },
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.edgeknock",
+      "label": "A Successful Counter!",
+      "startdescription": "Rise, and fight.",
+      "description": "This time, the enemy is driven back.",
+      "requirements": {
+        "needsedgeknock": 1,
+        "edge": "needsedgeknock",
+        "knock": "needsedgeknock"
+      },
+      "aspects": {
+        "fatiguing": 1,
+        "makeadditional": 1
+      },
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.edgeheart",
+      "label": "A Successful Counter!",
+      "startdescription": "Rise, and fight.",
+      "description": "This time, the enemy is driven back.",
+      "requirements": {
+        "needsedgeheart": 1,
+        "edge": "needsedgeheart",
+        "heart": "needsedgeheart"
+      },
+      "aspects": {
+        "fatiguing": 1,
+        "makeadditional": 1
+      },
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.edgelantern",
+      "label": "A Successful Counter!",
+      "startdescription": "Rise, and fight.",
+      "description": "This time, the enemy is driven back.",
+      "requirements": {
+        "needsedgelantern": 1,
+        "edge": "needsedgelantern",
+        "lantern": "needsedgelantern"
+      },
+      "aspects": {
+        "fatiguing": 1,
+        "makeadditional": 1
+      },
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.edgewinter",
+      "label": "A Successful Counter!",
+      "startdescription": "Rise, and fight.",
+      "description": "This time, the enemy is driven back.",
+      "requirements": {
+        "needsedgewinter": 1,
+        "edge": "needsedgewinter",
+        "winter": "needsedgewinter"
+      },
+      "aspects": {
+        "fatiguing": 1,
+        "makeadditional": 1
+      },
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.winterheart",
+      "label": "A Successful Counter!",
+      "startdescription": "Rise, and fight.",
+      "description": "This time, the enemy is driven back.",
+      "requirements": {
+        "needswinterheart": 1,
+        "heart": "needswinterheart",
+        "winter": "needswinterheart"
+      },
+      "aspects": {
+        "fatiguing": 1,
+        "makeadditional": 1
+      },
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.edge",
+      "label": "A Successful Counter!",
+      "startdescription": "Rise, and fight.",
+      "description": "This time, the enemy is driven back.",
+      "requirements": {
+        "needsedge": 1,
+        "edge": "needsedge"
+      },
+      "aspects": {
+        "fatiguing": 1,
+        "makeadditional": 1
+      },
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.winter",
+      "label": "A Successful Counter!",
+      "startdescription": "Rise, and fight.",
+      "description": "This time, the enemy is driven back.",
+      "requirements": {
+        "needswinter": 1,
+        "winter": "needswinter"
+      },
+      "aspects": {
+        "fatiguing": 1,
+        "makeadditional": 1
+      },
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.moth",
+      "label": "A Successful Counter!",
+      "startdescription": "Rise, and fight.",
+      "description": "This time, the enemy is driven back.",
+      "requirements": {
+        "needsmoth": 1,
+        "moth": "needsmoth"
+      },
+      "aspects": {
+        "fatiguing": 1,
+        "makeadditional": 1
+      },
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.failure",
+      "label": "Failure",
+      "startdescription": "I could not turn aside the dead one’s attack, and then I saw it force its blow aside, changing the direction of its strike even at the cost of breaking further …",
+      "effects": {
+        "foenunanna.failure": 1
+      },
+      "aspects": {
+        "fatiguing": 1,
+        "makeadditional": 1
+      },
+      "linked": [
+        {
+          "id": "enemyaction.nunanna.singleattack.attack.failure.lethal"
+        }
+      ],
+      "alt": [
+        {
+          "id": "produce.strife",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "enemyaction.nunanna.singleattack.attack.failure.lethal",
+      "label": "A Grievous Failure",
+      "startdescription": "I could not turn aside the dead one’s attack, and then I saw it forcibly master its instinct to kill, even at the cost of breaking further …",
+      "requirements": {
+        "foe.lethal": 1
+      },
+      "effects": {
+        "foenunanna.failure": 1
+      }
+    },
+    {
+      "id": "operate.getvision",
+      "extantreqs$add": {
+        "mission.seventeen.b": -1
+      }
+    },
+    {
+      "id": "operate.getvision.b",
+      "actionid": "operate",
+      "label": "Listen to the Birds?",
+      "startdescription": "I have some idle moments just now. What might I hear?",
+      "description": "Nothing important, I think.",
+      "requirements": {
+        "op.dove": 1,
+        "main": -1,
+        "side": -1,
+        "foe": -1,
+        "friend": -1
+      },
+      "extantreqs": {
+        "obdurant.story": 1,
+        "mission.seventeen.b": 1
+      },
+      "$priority": 5,
+      "slots": [
+        {
+          "id": "needsheart",
+          "label": "Something?",
+          "required": {
+            "heart": 1,
+            "winter": 1
+          },
+          "consumes": true
+        }
+      ],
+      "alt": [
+        {
+          "id": "operate.getvoice.success"
+        },
+        {
+          "id": "operate.getvision.success"
+        }
+      ],
+      "warmup": 30,
+      "craftable": true
+    },
+    {
+      "id": "operate.getvoice.success",
+      "actionid": "operate",
+      "label": "A Dove’s Memory?",
+      "startdescription": "A white dove settles on the branch nearest me, cocking its head to look at me. Surely it has something it wishes to ‘say’ to me.",
+      "requirements": {
+        "winter": 5
+      },
+      "effects": {
+        "winter": -1,
+        "op.dove": -1
+      },
+      "linked": [
+        {
+          "id": "operate.getvoice.completed"
+        }
+      ]
+    },
+    {
+      "id": "operate.getvoice.completed",
+      "actionid": "operate",
+      "label": "A Dove’s Memory",
+      "startdescription": "Nothing important, I think.",
+      "slots": [
+        {
+          "id": "needsheart",
+          "label": "Intent",
+          "required": {
+            "mission.seventeen.b": 1
+          },
+          "greedy": true
+        }
+      ],
+      "alt": [
+        {
+          "id": "operate.getvoice.end"
+        }
+      ],
+      "linked": [
+        {
+          "id": "operate.getvoice.completed"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "operate.getvoice.end",
+      "actionid": "operate",
+      "label": "A Dove’s Memory",
+      "startdescription": "In a moment of silence, I glimpse a memory in the dove’s eyes—a memory of a pianist and poet. I see a piano and verses, a meeting beneath the dome of a church, days of running and cries, hours of mutual comfort, and as the end of this memory, a cold and brutal ending.",
+      "requirements": {
+        "mission.seventeen.b": 1
+      },
+      "effects": {
+        "contemplation.dovesaid": 1
+      }
+    },
+    {
+      "id": "communicate.church.nun.startup",
+      "actionid": "communicate",
+      "label": "Speak with the ‘Sister of Lament’ of ‘the Resonance’",
+      "previewDescription": "How am I to deal with the Resonance? The Sister can surely give me some counsel.",
+      "startdescription": "The Sister of Lament seems long unused to speaking with others. After hearing me out, she falls silent for a long while, until I am nearly ready to change the subject. Only then does she answer, in a thin, slightly hoarse voice: ‘I am deeply sorry—it was my own inadequacy that let all this happen, and I ought to make amends for it. But I still bear a duty. If I do not go on opposing her actions, more people will come to harm.’ She pauses a moment, as though in thought. ‘I can do one thing for you concerning her. What would you have me do?’",
+      "description": "I do not think she should bear the blame for what the Resonance has done, yet the promise of an undying one is truly tempting. I fall into hesitation, while the Sister still waits in silence.",
+      "requirements": {
+        "church.nun": 1,
+        "mission.seventeen.c": 1
+      },
+      "slots": [
+        {
+          "id": "needsheart",
+          "label": "Intent",
+          "required": {
+            "contemplation": 1
+          }
+        }
+      ],
+      "alt": [
+        {
+          "id": "communicate.church.nun.obdurant"
+        },
+        {
+          "id": "communicate.church.nun.nunanna"
+        },
+        {
+          "id": "communicate.church.nun.seventeen"
+        }
+      ],
+      "craftable": true,
+      "warmup": 30
+    },
+    {
+      "id": "communicate.church.nun.obdurant",
+      "label": "A Duty to Fulfil",
+      "startdescription": "‘A soldier’s duty—war—I am afraid there is nothing I can do about that.’ The Sister’s guilt seems to deepen a little. ‘But I can buy you some time. She never hunts the same quarry for long; I will do my best to hold her off and keep her from blocking your path for a while.’\n\n[For a very long time, Seventeen will not trouble you.]",
+      "requirements": {
+        "obdurant.story": 1
+      },
+      "effects": {
+        "church.nun": -1,
+        "churchnunanna.temporary": 1
+      },
+      "maxexecutions": 1,
+      "linked": [
+        {
+          "id": "communicate.church.nun.obdurant.haltverb"
+        }
+      ]
+    },
+    {
+      "id": "communicate.church.nun.obdurant.haltverb",
+      "label": "A Duty to Fulfil",
+      "haltverb": {
+        "enemyaction.resuscitated.*": 99,
+        "neutralaction.*": 99
+      },
+      "linked": [
+        {
+          "id": "communicate.church.nun.obdurant.deleteverb"
+        }
+      ]
+    },
+    {
+      "id": "communicate.church.nun.obdurant.deleteverb",
+      "label": "A Duty to Fulfil",
+      "description": "‘Thank you again for understanding me, kind soldier. I hate war, but I still wish you to fulfil the duty that is yours.’ Then she turns and leaves. I feel I have done something cruel—but now is not the time for deep thought. I must treasure the time the Sister has bought me.\n\n[For a very long time, Seventeen will not trouble you.]",
+      "purge": {
+        "faction.resuscitated": 99,
+        "faction.nun": 99
+      }
+    },
+    {
+      "id": "communicate.church.nun.nunanna",
+      "label": "The Trial of Winter",
+      "startdescription": "‘No—I do not need help. To oppose her is a dangerous thing; I do not want more people to die because of her.’ The Sister refuses my offer firmly, until I tell her of how I came by the ‘Requiem’.\n\n[You will fight the Sister in the next moor; if you win, you will receive a reward.]",
+      "description": "‘This means the two Hours of Winter have chosen you, and I must abide by their will.’ The Sister seems somewhat regretful. ‘If you insist, I will administer a trial to you on behalf of the Hours I serve. It will take place in the moor beyond the city. One final warning: I will harm no living soul—but I will show no mercy.’\n\n[You will fight the Sister in the next moor; if you win, you will receive a reward.]",
+      "requirements": {
+        "mission.nunanna.c": 1
+      },
+      "effects": {
+        "church.nun": -1,
+        "churchnunanna.challenge": 1
+      },
+      "maxexecutions": 1
+    },
+    {
+      "id": "communicate.church.nun.seventeen",
+      "label": "The Sister’s Aid?",
+      "startdescription": "To challenge a Named of the Wolf is no different from suicide; I must win over every power I can. The Sister of Lament is someone I must win over—if I can gain her aid, then in the eyes of the others I hope to win over I shall seem a little less like a reckless fool charging deliberately to his death.",
+      "description": "The Sister does not answer; I can feel that she is somewhat irritated, and at last she leaves without a word. I think she must take me for a headstrong madman, which is why she gives me no reply. But sometimes no reply is itself a reply—I am now certain that she will help me in the battle.",
+      "requirements": {
+        "pillar.seventeen": 1
+      },
+      "effects": {
+        "church.nun": -1
+      },
+      "mutations": [
+        {
+          "filter": "pillar.seventeen",
+          "mutate": "promise.blue",
+          "level": 1
+        }
+      ],
+      "maxexecutions": 1
+    },
+    {
+      "id": "communicate.church.nun.hint",
+      "actionid": "communicate",
+      "label": "Speak with the ‘Sister of Lament’?",
+      "startdescription": "The Sister of Lament stands outside our camp without a word, like a veiled statue. If I would draw any response from her, I ought perhaps to speak to her of something she cannot fail to find interesting.",
+      "requirements": {
+        "church.nun": 1
+      },
+      "hintonly": true
+    },
+    {
+      "id": "communicate.melody.nunannaseventeen.use",
+      "actionid": "communicate",
+      "label": "A Sound from the Past",
+      "startdescription": "The engineers have done their best to tune the organ. To prevent any mishap during the performance, I have ordered my men to courteously clear the church of all ‘loitering riff-raff’. Now, at last, this great masterwork will sound for the first time, and someone far away will pause to listen.",
+      "description": "The masterwork utters, through the organ’s resonating chamber, its first cry into the world; an unseen power travels outward on the notes. As dusk falls, I see the shadows lengthen, and I am sure that someone has heard this piece. All that remains is to wait.",
+      "requirements": {
+        "melody.requiem.fake": 1,
+        "loc.church": 1
+      },
+      "effects": {
+        "op.suninrags": 1,
+        "church.nun.pre": 1
+      },
+      "maxexecutions": 1,
+      "craftable": true,
+      "warmup": 30,
+      "extantreqs": {
+        "mission.seventeen.c": 1,
+        "uqsniezana": -1,
+        "faction.resuscitated": -1,
+        "nunanna.blocker": -1,
+        "challengenun.victory": -1,
+        "challengenun.failure": -1
+      }
+    },
+    {
+      "id": "communicate.melody.nunannaseventeen.use.hint.b",
+      "actionid": "communicate",
+      "label": "A Sound from the Past?",
+      "startdescription": "To disturb her while she is intent on battle? That is hardly a wise choice.\n\n[While there are Risen troops on the field, you cannot call upon ‘the Sister’.]",
+      "requirements": {
+        "melody.requiem.fake": 1
+      },
+      "hintonly": true,
+      "extantreqs": {
+        "faction.resuscitated": 1
+      }
+    },
+    {
+      "id": "communicate.melody.nunannaseventeen.use.hint.c",
+      "actionid": "communicate",
+      "label": "A Sound from the Past?",
+      "startdescription": "If I play this piece, someone will hear it and hasten here—but no ordinary instrument can play it, and among those around me no one is able to do so. I need a vast instrument of exceedingly wide range. Perhaps I should pay a visit to the local church.",
+      "requirements": {
+        "melody.requiem.fake": 1
+      },
+      "hintonly": true
+    },
+    {
+      "id": "abandon.melody.nunannaseventeen.use",
+      "actionid": "abandon",
+      "label": "Sound the Requiem",
+      "startdescription": "The engineers have done their best to tune the organ, and the church has been cleared of people. It is time to quiet the restless dead who have ceaselessly harried us.",
+      "requirements": {
+        "melody.requiem": 1,
+        "loc.church": 1
+      },
+      "aspects": {
+        "disablerequiem": 1
+      },
+      "craftable": true,
+      "warmup": 30,
+      "extantreqs": {
+        "faction.resuscitated": 1
+      },
+      "linked": [
+        {
+          "id": "abandon.melody.nunannaseventeen.use.suninrags"
+        }
+      ]
+    },
+    {
+      "id": "abandon.melody.nunannaseventeen.use.suninrags",
+      "label": "Sound the Requiem",
+      "startdescription": "The engineers have done their best to tune the organ, and the church has been cleared of people. It is time to quiet the restless dead who have ceaselessly harried us.",
+      "extantreqs": {
+        "toolcandlestick": 1
+      },
+      "effects": {
+        "op.suninrags": 1
+      }
+    },
+    {
+      "id": "abandon.melody.nunannaseventeen.disable",
+      "actionid": "abandon",
+      "label": "Sound the Requiem",
+      "startdescription": "The engineers have done their best to tune the organ, and the church has been cleared of people. It is time to quiet the ‘restless dead’ who have ceaselessly harried us.",
+      "requirements": {
+        "melody.requiem": 1,
+        "loc.church": 1
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "craftable": true,
+      "warmup": 30,
+      "extantreqs": {
+        "faction.resuscitated": -1
+      },
+      "achievements": [
+        "achievements.disabledmelodyrequiem"
+      ],
+      "linked": [
+        {
+          "id": "abandon.melody.nunannaseventeen.disable.suninrags",
+          "chance": 60
+        }
+      ]
+    },
+    {
+      "id": "abandon.melody.nunannaseventeen.disable.suninrags",
+      "label": "Sound the Requiem",
+      "startdescription": "The engineers have done their best to tune the organ, and the church has been cleared of people. It is time to quiet the ‘restless dead’ who have ceaselessly harried us.",
+      "effects": {
+        "op.suninrags": 1
+      }
+    },
+    {
+      "id": "abandon.melody.nunannaseventeen.trouble",
+      "actionid": "abandon",
+      "label": "<i>Play the Requiem?</i>",
+      "startdescription": "In public I would claim that this bourgeois instrument disgusts me; in truth I once studied the violin, and mournfully discovered that I have no talent at all. But now a masterwork echoes clearly in my mind, and I think it is time to prove myself once more.",
+      "requirements": {
+        "melody.requiem": 1,
+        "tool.grail": 1
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "craftable": true,
+      "warmup": 10,
+      "maxexecutions": 1,
+      "achievements": [
+        "achievements.troublemelodyrequiem"
+      ],
+      "linked": [
+        {
+          "id": "abandon.melody.nunannaseventeen.trouble.end"
+        }
+      ]
+    },
+    {
+      "id": "abandon.melody.nunannaseventeen.trouble.end",
+      "label": "<i>‘Echoes of a Masterwork’</i>",
+      "startdescription": "It is hard to say whether this sound or a crow’s cry is the more unpleasant. I keep trying for a while, stubbornly, and at last have to abandon it in disgrace.",
+      "description": "My soldiers report to me that a witch may prowl nearby; they clearly heard the sound of her fingernails scraping on the window glass, and a hoarse, strange laughter. I decide to assign these men to the night watch for the coming week, to let them sober up properly on the winter nights.",
+      "warmup": 30
+    },
+    {
+      "id": "abandon.melody.nunannaseventeen.use.hint.t",
+      "actionid": "abandon",
+      "label": "<i>Play the Requiem?</i>",
+      "startdescription": "Even for others’ sake, I ought not to touch the violin again.",
+      "requirements": {
+        "melody.requiem": 1,
+        "tool.grail": 1
+      },
+      "hintonly": true
+    },
+    {
+      "id": "abandon.melody.nunannaseventeen.use.hint",
+      "actionid": "abandon",
+      "label": "Sound the Requiem?",
+      "startdescription": "This piece must be played on the organ, and I must ensure the performance is not disturbed by anyone. A church held entirely by ourselves can satisfy both needs at once.",
+      "requirements": {
+        "melody.requiem": 1
+      },
+      "extantreqs": {
+        "challengenun.victory": 1
+      },
+      "hintonly": true
+    },
+    {
+      "id": "abandon.melody.nunannaseventeen.fake.hint",
+      "actionid": "abandon",
+      "label": "Sound the Requiem?",
+      "startdescription": "This sonata holds the power to soothe the restless dead, but before I use it I must win the approval of the Hours of Winter; otherwise what I play will be only ordinary music.",
+      "requirements": {
+        "melody.requiem.fake": 1
+      },
+      "hintonly": true
+    },
+    {
+      "id": "abandon.melody.nunannaseventeen",
+      "actionid": "abandon",
+      "label": "Rebirth of a Masterwork",
+      "previewDescription": "I have found every fragment of the melody; it is time to make it whole again.",
+      "startdescription": "Two incomplete melodies swirl and circle in my mind and at last merge into one; after that—I do not know what happened, for that piece took up my whole being. When I came to myself, I found that I had written the complete melody onto the staves, in a hand that was not mine.",
+      "requirements": {
+        "melody.seventeen": 1,
+        "melody.nunanna": 1
+      },
+      "effects": {
+        "melody.seventeen": -1,
+        "melody.nunanna": -1,
+        "melody.requiem.fake": 1
+      },
+      "craftable": true,
+      "warmup": 30
+    },
+    {
+      "id": "abandon.melody.seventeen.hint",
+      "actionid": "abandon",
+      "label": "Complete the Melody?",
+      "startdescription": "A pen, a stack of blank staves—that is all my preparation. Though it is next to useless, and though I understand little of composing, I have a premonition: as long as I can gather the fragments of the melody, it will complete itself.",
+      "requirements": {
+        "melody.seventeen": 1
+      },
+      "hintonly": true
+    },
+    {
+      "id": "abandon.melody.nunanna.hint",
+      "actionid": "abandon",
+      "label": "Complete the Melody?",
+      "startdescription": "A pen, a stack of blank staves—that is all my preparation. Though it is next to useless, and though I understand little of composing, I have a premonition: as long as I can gather the fragments of the melody, it will complete itself.",
+      "requirements": {
+        "melody.nunanna": 1
+      },
+      "hintonly": true
+    },
+    {
+      "id": "recon.wasteland.a",
+      "alt$prepend": [
+        {
+          "id": "produce.shrinesuninrags",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "recon.wasteland.a.scouts",
+      "alt$prepend": [
+        {
+          "id": "produce.shrinesuninrags",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "recon.wasteland.b",
+      "alt$prepend": [
+        {
+          "id": "produce.shrinesuninrags",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "recon.wasteland.b.scouts",
+      "alt$prepend": [
+        {
+          "id": "produce.shrinesuninrags",
+          "additional": true,
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": "produce.shrinesuninrags",
+      "actionid": "neutralaction.nunanna.out",
+      "label": "A Suspicious Site on the Moor",
+      "startdescription": "Scouts send word: they have found a place of unnatural cold out on the moor.",
+      "description": "Someone has set up here a simple shrine to worship the Setting Sun. The shrine still seems to be at work; it may offer me some help.",
+      "extantreqs": {
+        "mission.nunanna.b": 1
+      },
+      "effects": {
+        "loc.shrine.suninrags.pre": 1
+      },
+      "maxexecutions": 1,
+      "warmup": 10
+    },
+    {
+      "id": "mobilize.shrinesuninrags.right",
+      "actionid": "mobilize",
+      "label": "Rouse the Remnant Power",
+      "startdescription": "I have found the weapon with which to slay this riddle; revelation will descend upon me.",
+      "requirements": {
+        "loc.shrine.suninrags": 1,
+        "mission.nunanna.b": 1
+      },
+      "aspects": {
+        "ascend": 1
+      },
+      "effects": {
+        "loc.shrine.suninrags": -1,
+        "melody.nunanna": 1
+      },
+      "alt": [
+        {
+          "id": "spit.contemplate.shrinesuninrags.dreams",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "melody.nunanna": 1
+            },
+            "limit": 1
+          }
+        }
+      ],
+      "maxexecutions": 1,
+      "warmup": 60,
+      "craftable": true
+    },
+    {
+      "id": "mobilize.shrinesuninrags.right.hint.a",
+      "actionid": "mobilize",
+      "label": "Rouse the Remnant Power?",
+      "startdescription": "Some power of the Setting Sun still lingers here; I can use it to unravel certain riddles.",
+      "extantreqs": {
+        "mission.nunanna.b": 1
+      },
+      "requirements": {
+        "loc.shrine.suninrags": 1
+      },
+      "hintonly": true
+    },
+    {
+      "id": "spit.contemplate.shrinesuninrags.dreams",
+      "actionId": "dream.nunanna",
+      "label": "A Melody?",
+      "startdescription": "What the Setting Sun granted me, besides revelation, was a fragmentary, incomplete melody. This is very strange, for the Setting Sun seems to have little to do with music. If I can complete this melody, I may yet learn what it means.",
+      "warmup": 30
+    },
+    {
+      "id": "mobilize.shrinesuninrags.startup",
+      "actionid": "mobilize",
+      "label": "Go to the Shrine of the Setting Sun for Revelation",
+      "startdescription": "I am prepared; now let us see what has been left here.",
+      "requirements": {
+        "loc.shrine.suninrags.pre": 1,
+        "edge": 1,
+        "winter": 1,
+        "heart": 1
+      },
+      "warmup": 10,
+      "linked": [
+        {
+          "id": "mobilize.shrinesuninrags.hindrance"
+        }
+      ],
+      "craftable": true
+    },
+    {
+      "id": "mobilize.shrinesuninrags.hindrance",
+      "label": "Press On",
+      "startdescription": "What else awaits me ahead?",
+      "warmup": 10,
+      "linked": [
+        {
+          "id": "mobilize.shrinesuninrags.hindrance.3"
+        },
+        {
+          "id": "mobilize.shrinesuninrags.hindrance.2"
+        },
+        {
+          "id": "mobilize.shrinesuninrags.hindrance.1"
+        },
+        {
+          "id": "mobilize.shrinesuninrags.hindrance.0"
+        }
+      ]
+    },
+    {
+      "id": "mobilize.shrinesuninrags.hindrance.3",
+      "label": "Seize the Shrine of the Setting Sun",
+      "startdescription": "The power lingering in this place will no longer harm us; but seizing a shrine set up by another is still a most discourteous act. I had best finish what I have come to do, quickly.",
+      "requirements": {
+        "progression": 3
+      },
+      "aspects": {
+        "careeradvancement": 1,
+        "fatiguing": 1
+      },
+      "warmup": 30
+    },
+    {
+      "id": "mobilize.shrinesuninrags.hindrance.2",
+      "label": "Press On",
+      "requirements": {
+        "progression": 2
+      },
+      "aspects": {
+        "opx.progress2": 1
+      },
+      "linked": [
+        {
+          "id": "mobilize.shrinesuninrags.facechallenge"
+        }
+      ]
+    },
+    {
+      "id": "mobilize.shrinesuninrags.hindrance.1",
+      "label": "Press On",
+      "requirements": {
+        "progression": 1
+      },
+      "aspects": {
+        "opx.progress1": 1
+      },
+      "linked": [
+        {
+          "id": "mobilize.shrinesuninrags.facechallenge"
+        }
+      ]
+    },
+    {
+      "id": "mobilize.shrinesuninrags.hindrance.0",
+      "label": "Press On",
+      "aspects": {
+        "opx.progress0": 1
+      },
+      "linked": [
+        {
+          "id": "mobilize.shrinesuninrags.facechallenge"
+        }
+      ]
+    },
+    {
+      "id": "mobilize.shrinesuninrags.facechallenge",
+      "label": "Adversity",
+      "startdescription": "@#hindrance.snows|A chill lingers here; it will not let us pass easily.#foe.mirror|A servant of the Setting Sun is charged with guarding this place; it will not let us pass, and we can drive it off only with steel.#hindrance.suninrags|The Setting Sun casts a glance upon this place, and the power within that glance is enough to end a mortal. We must declare our purpose to Him and pray we receive an answer.@",
+      "slots": [
+        {
+          "id": "resources1",
+          "label": "Respond",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "friend": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "exhausted": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "alt": [
+        {
+          "id": "mobilize.shrinesuninrags.victory.snows.forge"
+        },
+        {
+          "id": "mobilize.shrinesuninrags.victory.snows.winter"
+        },
+        {
+          "id": "mobilize.shrinesuninrags.victory.mirror.edgewinter"
+        },
+        {
+          "id": "mobilize.shrinesuninrags.victory.mirror.edgelantern"
+        },
+        {
+          "id": "mobilize.shrinesuninrags.victory.suninrags.lanternheart"
+        }
+      ],
+      "linked": [
+        {
+          "id": "mobilize.shrinesuninrags.failure.snows"
+        },
+        {
+          "id": "mobilize.shrinesuninrags.failure.mirror"
+        },
+        {
+          "id": "mobilize.shrinesuninrags.failure.suninrags"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "mobilize.shrinesuninrags.victory.snows.forge",
+      "label": "Piercing the Winter",
+      "startdescription": "Fire and heat drive off the chill, and we are able to pass.",
+      "requirements": {
+        "hindrance.snows": 1,
+        "forge": 8
+      },
+      "effects": {
+        "progression": 1,
+        "foe": -99,
+        "hindrance": -99
+      },
+      "linked": [
+        {
+          "id": "mobilize.shrinesuninrags.hindrance"
+        }
+      ]
+    },
+    {
+      "id": "mobilize.shrinesuninrags.victory.snows.winter",
+      "label": "Overcoming Winter with Winter",
+      "startdescription": "We know the tongue of winter; this chill cannot harm us.",
+      "requirements": {
+        "hindrance.snows": 1,
+        "winter": 6
+      },
+      "effects": {
+        "progression": 1,
+        "foe": -99,
+        "hindrance": -99
+      },
+      "linked": [
+        {
+          "id": "mobilize.shrinesuninrags.hindrance"
+        }
+      ]
+    },
+    {
+      "id": "mobilize.shrinesuninrags.victory.mirror.edgewinter",
+      "label": "Silence and Ending",
+      "startdescription": "Silence frosts our weapons; the servant of the Setting Sun surely knows this power.",
+      "requirements": {
+        "foe.mirror": 1,
+        "edge": 12,
+        "winter": 12
+      },
+      "effects": {
+        "progression": 1,
+        "foe": -99,
+        "hindrance": -99
+      },
+      "linked": [
+        {
+          "id": "mobilize.shrinesuninrags.hindrance"
+        }
+      ]
+    },
+    {
+      "id": "mobilize.shrinesuninrags.victory.mirror.edgelantern",
+      "label": "A Merciless Banishment",
+      "startdescription": "We attack with clarity and mercilessness, and the servant of the Setting Sun will give way before us.",
+      "requirements": {
+        "foe.mirror": 1,
+        "edge": 12,
+        "lantern": 12
+      },
+      "effects": {
+        "progression": 1,
+        "foe": -99,
+        "hindrance": -99
+      },
+      "linked": [
+        {
+          "id": "mobilize.shrinesuninrags.hindrance"
+        }
+      ]
+    },
+    {
+      "id": "mobilize.shrinesuninrags.victory.suninrags.lanternheart",
+      "label": "Homage to the Ending",
+      "startdescription": "With the power of Clarity we declare our intent, with the power of the Undying we resist the Ending—the Setting Sun has answered us.",
+      "requirements": {
+        "hindrance.suninrags": 1,
+        "lantern": 8,
+        "heart": 8
+      },
+      "effects": {
+        "progression": 1,
+        "foe": -99,
+        "hindrance": -99
+      },
+      "linked": [
+        {
+          "id": "mobilize.shrinesuninrags.hindrance"
+        }
+      ]
+    },
+    {
+      "id": "mobilize.shrinesuninrags.failure.snows",
+      "label": "Winter’s Victory",
+      "startdescription": "Wind and ice together raise a wall that cannot be crossed; we must retreat before we freeze to death.",
+      "requirements": {
+        "hindrance.snows": 1
+      },
+      "effects": {
+        "foe": -99,
+        "hindrance": -99
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "warmup": 30
+    },
+    {
+      "id": "mobilize.shrinesuninrags.failure.mirror",
+      "label": "The Warden’s Keenness",
+      "startdescription": "The servant of the Setting Sun is mightier than we expected; we must retreat before we enrage it utterly.",
+      "requirements": {
+        "foe.mirror": 1
+      },
+      "effects": {
+        "foe": -99,
+        "hindrance": -99
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "warmup": 30
+    },
+    {
+      "id": "mobilize.shrinesuninrags.failure.suninrags",
+      "label": "Futile Parley",
+      "startdescription": "We received no answer; we must retreat before this power ends us.",
+      "requirements": {
+        "hindrance.suninrags": 1
+      },
+      "effects": {
+        "foe": -99,
+        "hindrance": -99
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "warmup": 30
+    },
+    {
+      "id": "mobilize.shrinesuninrags.hint",
+      "actionid": "mobilize",
+      "label": "Go to the Shrine of the Setting Sun for Revelation?",
+      "startdescription": "The power of the Setting Sun ought to help me unravel certain riddles, but to gain His aid I must break through the protections of this place. Moreover, the Setting Sun is by no means merciful, and any attempt to draw His attention is most dangerous.",
+      "requirements": {
+        "loc.shrine.suninrags.pre": 1
+      },
+      "hintonly": true
+    },
+    {
+      "id": "dreams.startup",
+      "alt$prepend": [
+        {
+          "id": "contemplate.dovesaid.pre"
+        }
+      ]
+    },
+    {
+      "id": "contemplate.dovesaid.pre",
+      "label": "A Dream of the Long Winter",
+      "startdescription": "In a dream, I will follow the footsteps of one who is absent.",
+      "requirements": {
+        "contemplation.dovesaid": 1
+      },
+      "linked": [
+        {
+          "id": "contemplate.dovesaid"
+        }
+      ]
+    },
+    {
+      "id": "contemplate.dovesaid",
+      "label": "A Dream of the Long Winter",
+      "startdescription": "The powers within me—what stirs inside me? What can help me see the truth within a dream?",
+      "slots": [
+        {
+          "id": "needssomething",
+          "label": "Will",
+          "required": {
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "friend": 1,
+            "weapon": 1,
+            "supplies": 1,
+            "contemplation": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "exhausted": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething2",
+          "label": "Resolve",
+          "required": {
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "friend": 1,
+            "weapon": 1,
+            "supplies": 1,
+            "contemplation": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "exhausted": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething3",
+          "label": "Focus",
+          "required": {
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "friend": 1,
+            "weapon": 1,
+            "supplies": 1,
+            "contemplation": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "exhausted": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "linked": [
+        {
+          "id": "contemplate.dovesaid.hindrance"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "contemplate.dovesaid.hindrance",
+      "label": "Following the Sister’s Footsteps",
+      "linked": [
+        {
+          "id": "contemplate.dovesaid.hindrance.3"
+        },
+        {
+          "id": "contemplate.dovesaid.hindrance.2"
+        },
+        {
+          "id": "contemplate.dovesaid.hindrance.1"
+        },
+        {
+          "id": "contemplate.dovesaid.hindrance.0"
+        }
+      ]
+    },
+    {
+      "id": "contemplate.dovesaid.hindrance.3",
+      "label": "The Coming of the Long Winter",
+      "startdescription": "Blood dapples the snow, the air reeks of scorched flesh, and a roofless heap of corpses has been scorched black-brown by flame. Some people with blades and guns have visited this place; the hoofprints are still clear. The Sister flings herself upon the heap; the embers are quenched by the cold she rouses, and she eagerly tries to pick out the scorched faces. Then from the edge of the forest comes a long howl—",
+      "description": "Several broken bodies clad in black lie there, and at the centre of them is something cold, twisted and dreadful. Biting cold-fire spreads from beneath it, and all the corpses still whole enough rise to their feet and follow it away into the distance. At the end of the dream, the Sister cries out a name with all her strength, until her sobbing is swallowed by weeping. When I open my eyes, the vision of the dream lingers before me; I have found the last piece of the truth.",
+      "warmup": 30,
+      "requirements": {
+        "progression": 3
+      },
+      "aspects": {
+        "advancement": 1,
+        "fatiguing": 1
+      },
+      "alt": [
+        {
+          "id": "spit.contemplate.dovesaid.dreams",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "melody.seventeen": 1
+            },
+            "limit": 1
+          }
+        },
+        {
+          "id": "spit.contemplate.dovesaid.update",
+          "additional": true
+        }
+      ]
+    },
+    {
+      "id": "spit.contemplate.dovesaid.dreams",
+      "actionId": "dream.seventeen",
+      "label": "A Melody?",
+      "startdescription": "As I rise up from the depths of the dream, I hear an incomplete melody. After waking it still haunts my mind, and I think I must complete it in order to understand its nature.",
+      "warmup": 30
+    },
+    {
+      "id": "spit.contemplate.dovesaid.update",
+      "actionId": "enemyaction.resuscitated.out",
+      "label": "Find Revelation in the Testimony",
+      "startdescription": "As the last piece fits into place, the armour of riddle and uncertainty flakes away in shards; a truth is surfacing …",
+      "aspects": {
+        "ascend": 1
+      },
+      "slots": [
+        {
+          "id": "needsfoe",
+          "label": "Epiphany",
+          "required": {
+            "mission.seventeen.b": 1
+          },
+          "greedy": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "spit.contemplate.dovesaid.end"
+        },
+        {
+          "id": "spit.contemplate.dovesaid.update"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "spit.contemplate.dovesaid.end",
+      "label": "Find Revelation in the Testimony",
+      "startdescription": "As the last piece fits into place, the armour of riddle and uncertainty flakes away in shards; a truth is surfacing …",
+      "requirements": {
+        "contemplation": 1
+      }
+    },
+    {
+      "id": "contemplate.dovesaid.hindrance.2",
+      "label": "In the deepest part of the dream …",
+      "startdescription": "My dreaming self, following the Sister’s footsteps, has reached the very end of the dream; together with the Sister I shall witness all that happened that day beside the frozen river.",
+      "warmup": 10,
+      "requirements": {
+        "progression": 2
+      },
+      "aspects": {
+        "opx.progress2": 1
+      },
+      "linked": [
+        {
+          "id": "contemplate.dovesaid.facechallenge"
+        }
+      ]
+    },
+    {
+      "id": "contemplate.dovesaid.hindrance.1",
+      "label": "Deeper into the dream …",
+      "startdescription": "The Sister’s footsteps have not paused, nor has my dreaming self dissolved; the truth still waits for me in the depths of the dream.",
+      "warmup": 10,
+      "requirements": {
+        "progression": 1
+      },
+      "aspects": {
+        "opx.progress1": 1
+      },
+      "linked": [
+        {
+          "id": "contemplate.dovesaid.facechallenge"
+        }
+      ]
+    },
+    {
+      "id": "contemplate.dovesaid.hindrance.0",
+      "label": "Enter the Dream",
+      "startdescription": "A snow-covered path through the woods, the grey silhouette of a monastery in the distance, and the hurried footsteps of a Sister—this is the beginning of the dream. If all goes well, I shall see the truth in the deepest part of the dream.",
+      "warmup": 10,
+      "aspects": {
+        "opx.progress0": 1
+      },
+      "linked": [
+        {
+          "id": "contemplate.dovesaid.facechallenge"
+        }
+      ]
+    },
+    {
+      "id": "contemplate.dovesaid.facechallenge",
+      "label": "A Dove’s Memory",
+      "startdescription": "@#hindrance.snows|The Sister’s footsteps carry a note of elation amid their eagerness. She is plainly in high spirits, as if longing to bring good news to someone. The cold does nothing to slow her pace.#hindrance.fire|Spreading wildfire brings an ominous sign, and the Sister’s footsteps falter for an instant. Then she quenches all the flames that bar her way and runs hurriedly onward.#hindrance.wolf|Wherever the Wolf in Divisions passes, nothing good follows. A dreadful foreboding sends the Sister staggering; she summons all her strength to drive off the loathing the Wolf has left behind—and then she sees it—@",
+      "slots": [
+        {
+          "id": "resources1",
+          "label": "Will",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "friend": 1,
+            "weapon": 1,
+            "supplies": 1,
+            "contemplation": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "exhausted": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "alt": [
+        {
+          "id": "contemplate.dovesaid.victory.forge"
+        },
+        {
+          "id": "contemplate.dovesaid.victory.winter"
+        },
+        {
+          "id": "contemplate.dovesaid.victory.edgewinter"
+        }
+      ],
+      "linked": [
+        {
+          "id": "contemplate.dovesaid.failure"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "contemplate.dovesaid.victory.forge",
+      "label": "Following the Sister’s Footsteps",
+      "startdescription": "That day, the Sister passed this obstacle safely. She pressed on, and my dreaming self follows her onward.",
+      "requirements": {
+        "needsforge": 1,
+        "forge": "needsforge"
+      },
+      "effects": {
+        "progression": 1,
+        "foe": -99,
+        "hindrance": -99
+      },
+      "linked": [
+        {
+          "id": "contemplate.dovesaid.hindrance"
+        }
+      ]
+    },
+    {
+      "id": "contemplate.dovesaid.victory.winter",
+      "label": "Following the Sister’s Footsteps",
+      "startdescription": "That day, the Sister passed this obstacle safely. She pressed on, and my dreaming self follows her onward.",
+      "requirements": {
+        "needswinter": 1,
+        "winter": "needswinter"
+      },
+      "effects": {
+        "progression": 1,
+        "foe": -99,
+        "hindrance": -99
+      },
+      "linked": [
+        {
+          "id": "contemplate.dovesaid.hindrance"
+        }
+      ]
+    },
+    {
+      "id": "contemplate.dovesaid.victory.edgewinter",
+      "label": "Following the Sister’s Footsteps",
+      "startdescription": "That day, the Sister passed this obstacle safely. She pressed on, and my dreaming self follows her onward.",
+      "requirements": {
+        "needsedgewinter": 1,
+        "edge": "needsedgewinter",
+        "winter": "needsedgewinter"
+      },
+      "effects": {
+        "progression": 1,
+        "foe": -99,
+        "hindrance": -99
+      },
+      "linked": [
+        {
+          "id": "contemplate.dovesaid.hindrance"
+        }
+      ]
+    },
+    {
+      "id": "contemplate.dovesaid.failure",
+      "label": "The Dream’s End",
+      "startdescription": "I cannot keep up with the Sister’s footsteps; my dream-vision is frosting over, and the cold dream is casting me out.",
+      "description": "My understanding is thwarted. When the next chance comes, I will try again.",
+      "aspects": {
+        "fatiguing": 1
+      }
+    }
+  ]
+}

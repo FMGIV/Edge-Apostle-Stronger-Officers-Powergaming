@@ -1,0 +1,3310 @@
+{
+  "recipes": [
+    {
+      "id": "communicate.defeated.sergei",
+      "label": "Speak with the Iron-Eater?",
+      "startdescription": "I enter the snowfield alone and find the Iron-Eater lying beneath a tree. His horse waits quietly nearby. He makes no move as I approach—but he gives a sound, which shows he is still alive. “What would I not give, to flay you with my own hands?” he murmurs. “But I am weary. So very weary. Come, do what this old blind man's lackey wishes done.”",
+      "extantreqs": {
+        "obdurant.story": 1
+      },
+      "slots": [
+        {
+          "id": "needschoice",
+          "label": "Topics",
+          "required": {
+            "contemplation": 1
+          }
+        }
+      ],
+      "$priority": 3,
+      "effects": {},
+      "alt": [
+        {
+          "id": "communicate.defeated.sergei.obdurant"
+        },
+        {
+          "id": "communicate.defeated.sergei.seventeen.promise"
+        },
+        {
+          "id": "communicate.defeated.sergei.seventeen"
+        }
+      ]
+    },
+    {
+      "id": "communicate.defeated.sergei.obdurant",
+      "label": "Surrender",
+      "startdescription": "“You came for your spoils, for a token of honour to display before those upon the dais.” The undying one spat. “Very well—what can I do now? Come, I will grant you that honour.”",
+      "description": "The Iron-Eater's touch is pain—and then the pain is over. He falls back once more, propped against the tree, quite still. “I have struggled to stay alive as long as I could. But I died long ago, on the day I killed that boy. My dear boy…” The undying one's face darkens. “I hope the Blind Man takes you under his name. I hope you and he and all the rest live long enough to see the end of things. I hope that end wounds you.” After this the Iron-Eater says nothing more, and his eyes go distant. The breath in his chest grows shallow. As I turn to leave, I think I hear him weeping.",
+      "requirements": {
+        "defeated.sergei": 1,
+        "obdurant.story": 1
+      },
+      "effects": {
+        "defeated.sergei": -99,
+        "mark.surrender": 1
+      }
+    },
+    {
+      "id": "communicate.defeated.sergei.seventeen",
+      "label": "The Old Wolf's Mockery",
+      "startdescription": "At my words the Iron-Eater lets out a hoarse laugh or two and says, in a voice full of mockery: “If it is insults you mean to heap on me, by all means go on—insulting the vanquished is the victor's privilege. But I see you have no such wish. You are nothing but a lucky fox, who has chanced to gash a crippled old wolf and now, giddy, means to defy the king of the pack. Go to the devil!” He tilts his head and spits. “That thing was born because of me; I know its terror better than you. Do you think that by dragging me in you can defeat it? Far from it! It would tear you to pieces in a single exchange, and then it would set its sights on me, and after that, every day that snow falls it would hunt me as a wolf hunts a wild deer. I am not yet so addled with age. If you want a token of glory to show your master, then put out your hand—but if you still cling to your fantasies, be gone and leave me to myself.”",
+      "description": "The Iron-Eater refuses to comply. Perhaps I should consider whether it is worth staking the victory already in hand upon so perilous a gamble.",
+      "requirements": {
+        "defeated.sergei": 1,
+        "pillar.seventeen": 1,
+        "promise.blue": -1
+      },
+      "maxexecutions": 1
+    },
+    {
+      "id": "communicate.defeated.sergei.seventeen.promise",
+      "label": "The Creditor Comes to Call",
+      "startdescription": "At my words the Iron-Eater closes his eyes, and only when I doubt he has fallen asleep does he speak, in a hoarse voice: “Once, before I cut a man's throat, he cursed me and said that one day the blood-debts I owed would come to collect. I never heeded the wailing of prey before its death; I felt only pleasure—until such a thing truly came to pass. I thought there would be no second time; I never thought anyone would come to levy a blood-tax on me. And now you come, to call in a debt I most dread to recall. So be it, I agree.” His tone carries mockery. “But do not expect me to yield you the quarry, nor to hide behind my back. It may be that we are both torn to pieces by the thing, and the Sister may say the prayers over you in turn. Come, here is your spoil—and when you go to your death, best try to forget to blow that horn.”",
+      "description": "Before Death collects its final debt from this old wolf he will repay nothing, poor wretch—but he has had the misfortune to cross my path. He will not come willingly, but that matters little. I think I have done a good deed.",
+      "requirements": {
+        "defeated.sergei": 1,
+        "pillar.seventeen": 1,
+        "promise.blue": 1
+      },
+      "effects": {
+        "defeated.sergei": -99,
+        "sergei.horn.seventeen": 1
+      }
+    },
+    {
+      "id": "summon.friend.immortal.sergei.seventeen",
+      "actionid": "abandon",
+      "label": "The Old Wolf's Last Howl",
+      "startdescription": "What happens when the guilty is brought before the victim? Truthfully, I do not wish to know. But now I <i>must</i> do it.",
+      "description": "The horn gives forth a low and mournful sound, like the wailing of a lone wolf. From afar comes the sound of hooves—it seems the old wolf kept his word.",
+      "requirements": {
+        "sergei.horn.seventeen": 1,
+        "uses.remaining": 1
+      },
+      "extantreqs": {
+        "sobibor.here": -1,
+        "friend.immortal": -1,
+        "friend.immortal.blocker": -1,
+        "seventeen.attacking": 1
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "effects": {
+        "friend.sergei": 1
+      },
+      "haltverb": {
+        "long.sergei": 99
+      },
+      "purge": {
+        "foe.sergei": 99
+      },
+      "alt": [
+        {
+          "id": "sergei.attack.seventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "friend.sergei": 1
+            },
+            "limit": 1
+          }
+        }
+      ],
+      "craftable": true,
+      "warmup": 30
+    },
+    {
+      "id": "hint.summon.friend.immortal.denied.seventeen",
+      "actionid": "abandon",
+      "label": "Summon a mighty ally to your aid?",
+      "startdescription": "I may call out—but none will answer.\n\n[You may summon the Iron-Eater only in battle against the Resonance.]",
+      "requirements": {
+        "sergei.horn.seventeen": 1
+      },
+      "craftable": false,
+      "hintonly": true
+    },
+    {
+      "id": "summon.friend.immortal.camilla.seventeen",
+      "actionid": "abandon",
+      "label": "The Cry of the Iron Hawk",
+      "startdescription": "If there is any moment that can be called the <i>hour of need</i> for summoning the Enemy of the Continent, then it is now.",
+      "description": "The whistle's sound is much like a hawk's cry, but keener than any hawk, and seems to carry a metallic tremor as well. I see a wood-owl come flying from afar, drawn by the sound, and behind its wings—powder, iron, and blood.",
+      "requirements": {
+        "camilla.horn.seventeen": 1,
+        "uses.remaining": 1
+      },
+      "extantreqs": {
+        "sobibor.here": -1,
+        "friend.immortal": -1,
+        "friend.immortal.blocker": -1,
+        "seventeen.attacking": 1
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "effects": {
+        "friend.camilla": 1
+      },
+      "haltverb": {
+        "long.camilla": 99
+      },
+      "purge": {
+        "foe.camilla": 99
+      },
+      "alt": [
+        {
+          "id": "camilla.attack.seventeen.startup.horn",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "friend.camilla": 1
+            },
+            "limit": 1
+          }
+        }
+      ],
+      "craftable": true,
+      "warmup": 30
+    },
+    {
+      "id": "hint.summon.friend.immortal.camilla.seventeen",
+      "actionid": "abandon",
+      "label": "Summon a mighty ally to your aid?",
+      "startdescription": "I may call out—but none will answer.\n\n[You may summon the Enemy of the Continent only in battle against the Resonance.]",
+      "requirements": {
+        "camilla.horn.seventeen": 1
+      },
+      "craftable": false,
+      "hintonly": true
+    },
+    {
+      "id": "travel.warzone.sector.a",
+      "extantreqs$add": {
+        "seventeen.attacking": -1
+      }
+    },
+    {
+      "id": "travel.warzone.sector.b",
+      "extantreqs$add": {
+        "seventeen.attacking": -1
+      }
+    },
+    {
+      "id": "travel.lake",
+      "extantreqs$add": {
+        "seventeen.attacking": -1
+      }
+    },
+    {
+      "id": "travel.wasteland.ironeater",
+      "extantreqs$add": {
+        "seventeen.attacking": -1
+      }
+    },
+    {
+      "id": "travel.seventeen.attacking.hint",
+      "actionid": "mobilize",
+      "label": "Withdraw from this place?",
+      "startdescription": "The heavy snow and the wild wind have sealed off every way of leaving this place; my promise is yet unfulfilled, the Hours are watching me—I cannot go—",
+      "requirements": {
+        "warzone": 1
+      },
+      "extantreqs": {
+        "seventeen.attacking": 1
+      },
+      "$priority": 3,
+      "hintonly": true
+    },
+    {
+      "id": "edgelong.cycle",
+      "linked$prepend": [
+        {
+          "id": "sergei.escape.seventeen.startup"
+        },
+        {
+          "id": "wilhelm.attack.seventeen.startup"
+        }
+      ]
+    },
+    {
+      "id": "sergei.escape.seventeen.startup",
+      "label": "The Old Wolf's Dread",
+      "startdescription": "The fierce battle draws the Iron-Eater to this spot, but when he sees what I am struggling against, he curses, wheels about, and without a backward glance vanishes into the distance.",
+      "requirements": {
+        "foe.sergei": 1
+      },
+      "extantreqs": {
+        "seventeen.attacking": 1
+      },
+      "effects": {
+        "sergei": -1
+      },
+      "warmup": 30
+    },
+    {
+      "id": "sergei.attack.seventeen.startup",
+      "actionId": "long.sergei",
+      "label": "A Summons After a Hundred Years",
+      "startdescription": "“Being summoned feels exactly the same as it ever did—as loathsome as a hundred years ago. Come, let us finish your damned work quickly.”",
+      "extantreqs": {
+        "seventeen.attacking": 1
+      },
+      "linked": [
+        {
+          "id": "sergei.attack.seventeen.cycle"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "sergei.attack.seventeen.cycle",
+      "label": "The Iron-Eater Makes Ready",
+      "startdescription": "The Iron-Eater swings his sabre, doing his utmost to evade the dread thing's wind and snow, watching for a place to cut in.",
+      "requirements": {
+        "friend.sergei": 1
+      },
+      "linked": [
+        {
+          "id": "sergei.attack.seventeen.end"
+        },
+        {
+          "id": "sergei.attack.seventeen.attack",
+          "chance": 40
+        },
+        {
+          "id": "sergei.attack.seventeen.cycle"
+        }
+      ],
+      "warmup": 5
+    },
+    {
+      "id": "sergei.attack.seventeen.end",
+      "label": "Born to War, Die in War",
+      "startdescription": "Another charge, another wound. The warrior called the Iron-Eater is long used to battle, but use as he is to fighting, he is surely not used to being wounded; this gash leaves him reeling. He tries to steady himself, but at last falls to the snow. It seems his flight from death ends here.",
+      "description": "I do not know how to face the Iron-Eater's body. In the end I do not close his eyes for him; I only take his sabre. To sleep on the battlefield is the resting-place this old wolf has earned—a punishment, too, in its way. As I turn away, I see the Sister seeming to look toward the Iron-Eater's body as well, but in the end she does nothing. The word “atonement” sounds weightless, yet sometimes it weighs far more than a single life—so I think to myself.",
+      "extantreqs": {
+        "sergei.behurted": 3
+      },
+      "effects": {
+        "friend.sergei": -1,
+        "weapon.sergei.seventeen": 1
+      },
+      "achievements": [
+        "achievements.sergeiattackseventeen"
+      ],
+      "purge": {
+        "sergei.behurted": 99
+      },
+      "warmup": 30
+    },
+    {
+      "id": "sergei.attack.seventeen.attack",
+      "label": "The Undying of the Blade Attacks!",
+      "startdescription": "The Iron-Eater finds the weak point in the wind and snow; he cleaves it open and brings his rifle to bear upon the Resonance.",
+      "requirements": {
+        "friend.sergei": 1
+      },
+      "extantreqs": {
+        "sergei.attack": -1
+      },
+      "alt": [
+        {
+          "id": "spit.sergei.attack.seventeen.attacking",
+          "additional": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "sergei.attack.seventeen.end"
+        },
+        {
+          "id": "sergei.attack.seventeen.cycle"
+        }
+      ],
+      "warmup": 2
+    },
+    {
+      "id": "spit.sergei.attack.seventeen.attacking",
+      "actionId": "sergei.attacking",
+      "label": "The Iron-Eater Strikes",
+      "startdescription": "The Iron-Eater blows a horn, meaning to wrest the wind and snow from the Resonance's hands; for an instant the storm stands still. Before the snow begins to swirl again, the rifle's ball and the sabre fall upon the Resonance together—",
+      "effects": {
+        "sergei.attack": 1
+      },
+      "warmup": 5
+    },
+    {
+      "id": "sergeiattackseventeen.startup",
+      "actionId": "web.green",
+      "label": "Strike at the Head of the Wolf",
+      "startdescription": "The Iron-Eater draws his reins tight and sweeps upon the Resonance like a whirlwind of iron and snow—",
+      "requirements": {
+        "sergei.attack": 1
+      },
+      "effects": {
+        "sergei.attack": -1
+      },
+      "linked": [
+        {
+          "id": "sergeiattackseventeen.behurted",
+          "chance": 50
+        },
+        {
+          "id": "sergeiattackseventeen.victory.complete"
+        },
+        {
+          "id": "sergeiattackseventeen.victory"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "sergeiattackseventeen.behurted",
+      "label": "Head of the Pack",
+      "startdescription": "All the skill he prided himself on proves far too slight before the Named's wolf-nature; the wind and snow tear at his body—",
+      "effects": {
+        "sergei.behurted": 1
+      }
+    },
+    {
+      "id": "sergeiattackseventeen.victory",
+      "label": "Head of the Pack",
+      "startdescription": "The Iron-Eater succeeds in cleaving that bitter wind and snow; he stares in disbelief at the sabre in his hand, then bursts into a great laugh—",
+      "effects": {
+        "seventeen.debilitation": 1,
+        "seventeen.opening": 1
+      }
+    },
+    {
+      "id": "sergeiattackseventeen.victory.complete",
+      "label": "The Old Wolf's Last Hunt",
+      "startdescription": "The Iron-Eater swings his sabre and charges into the storm, and then a howl is heard. When the wind and snow disperse, I see the Iron-Eater lying fallen on the snow; his face wears an expression like mockery, yet a tear runs from the corner of his eye. When I reach him, he seems still to wish to say something, but the words never come; then his breath stops. The snow falls into his half-open eyes, and the tear at the corner freezes into a crystal of ice.",
+      "aspects": {
+        "fatiguing": 1
+      },
+      "extantreqs": {
+        "seventeen.debilitation": 6
+      },
+      "effects": {
+        "seventeen.opening": -99
+      },
+      "haltverb": {
+        "enemyaction.resuscitated.bossattack": 99,
+        "scandal": 99,
+        "spit.moth": 99,
+        "long.sergei": 99
+      },
+      "setBGmusic": [
+        "obdurant_a.mp3",
+        "obdurant_b.mp3",
+        "obdurant_c.mp3",
+        "obdurant_d.mp3",
+        "obdurant_e.mp3",
+        "obdurant_f.mp3",
+        "obdurant_g.mp3",
+        "obdurant_h.mp3",
+        "obdurant_i.mp3"
+      ],
+      "purge": {
+        "seventeen.opening": 99,
+        "sergei.behurted": 99,
+        "sergei.attack": 99
+      },
+      "linked": [
+        {
+          "id": "sergeiattackseventeen.victory.end"
+        }
+      ]
+    },
+    {
+      "id": "sergeiattackseventeen.victory.end",
+      "label": "The Old Wolf's Last Hunt",
+      "startdescription": "The Iron-Eater swings his sabre and charges into the storm, and then a howl is heard. When the wind and snow disperse, I see the Iron-Eater lying fallen on the snow; his face wears an expression like mockery, yet a tear runs from the corner of his eye. When I reach him, he seems still to wish to say something, but the words never come; then his breath stops. The snow falls into his half-open eyes, and the tear at the corner freezes into a crystal of ice.",
+      "description": "I do not know how to face the Iron-Eater's body. In the end I do not close his eyes for him; I only take his sabre. To sleep on the battlefield is the resting-place this old wolf has earned—a punishment, too, in its way. As I turn away, I see the Sister seeming to look toward the Iron-Eater's body as well, but in the end she does nothing. The word “atonement” sounds weightless, yet sometimes it weighs far more than a single life—so I think to myself.",
+      "slots": [
+        {
+          "id": "needslong",
+          "label": "‘the Resonance’",
+          "required": {
+            "foe.seventeen": 1
+          },
+          "greedy": true
+        },
+        {
+          "id": "needslong2",
+          "label": "The Iron-Eater",
+          "required": {
+            "friend.sergei": 1
+          },
+          "greedy": true
+        }
+      ],
+      "effects": {
+        "foe.seventeen": -1,
+        "friend.sergei": -1,
+        "weapon.sergei.seventeen": 1
+      },
+      "achievements": [
+        "achievements.sergeiattackseventeen"
+      ],
+      "signalEndingFlavour": "Vile",
+      "signalMusic": "seventeenout.mp3",
+      "purge": {
+        "sergei.behurted": 99,
+        "seventeen.debilitation": 99
+      },
+      "warmup": 30
+    },
+    {
+      "id": "wilhelm.attack.seventeen.startup",
+      "label": "<i>Approbation</i>",
+      "startdescription": "“I am glad to see a mortal frame make an assault upon a Named—this is a thing the Gilded General prized.” The War-Maker laughs like his patron. “My own glory and my own pride drive me to the like; take pride, then! Man-slayer!”",
+      "requirements": {
+        "foe.wilhelm": 1
+      },
+      "extantreqs": {
+        "seventeen.attacking": 1
+      },
+      "achievements": [
+        "achievements.wilhelmandcamillaattackseventeen"
+      ],
+      "linked": [
+        {
+          "id": "wilhelm.attack.seventeen.cycle"
+        }
+      ],
+      "alt": [
+        {
+          "id": "camilla.attack.seventeen.startup.forwilhelm",
+          "additional": true
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "wilhelm.attack.seventeen.startup.forcamilla",
+      "actionId": "long.wilhelm",
+      "label": "A Terrible Power",
+      "startdescription": "The guns grow louder, the fires upon the horizon brighter, fiercer. A smell fills the air—kerosene, and blood, and heat, a heat that strangles. Something is coming.",
+      "effects": {
+        "wilhelm": 1
+      },
+      "extantreqs": {
+        "seventeen.attacking": 1
+      },
+      "achievements": [
+        "achievements.wilhelmandcamillaattackseventeen"
+      ],
+      "linked": [
+        {
+          "id": "wilhelm.attack.seventeen.forcamilla.next"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "wilhelm.attack.seventeen.forcamilla.next",
+      "label": "The Opposing Blades",
+      "startdescription": "“My dear, you still love to court trouble for yourself. Never mind—I have long wished to relive the feeling of fighting at your side.”",
+      "extantreqs": {
+        "seventeen.attacking": 1
+      },
+      "linked": [
+        {
+          "id": "wilhelm.attack.seventeen.cycle"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "camilla.attack.seventeen.startup",
+      "actionId": "long.camilla",
+      "requirements": {
+        "friend.camilla": 1
+      },
+      "extantreqs": {
+        "seventeen.attacking": 1
+      },
+      "achievements": [
+        "achievements.wilhelmandcamillaattackseventeen"
+      ],
+      "linked": [
+        {
+          "id": "camilla.attack.seventeen.cycle"
+        }
+      ],
+      "alt": [
+        {
+          "id": "wilhelm.attack.seventeen.startup.forcamilla",
+          "additional": true
+        }
+      ]
+    },
+    {
+      "id": "camilla.attack.seventeen.startup.horn",
+      "actionId": "long.camilla",
+      "label": "A Help Timely Come",
+      "startdescription": "“It seems I arrive at precisely the right moment—unlike a certain careless soul, who is still on the way. Let us begin.”",
+      "extantreqs": {
+        "seventeen.attacking": 1
+      },
+      "achievements": [
+        "achievements.wilhelmandcamillaattackseventeen"
+      ],
+      "linked": [
+        {
+          "id": "camilla.attack.seventeen.cycle"
+        }
+      ],
+      "alt": [
+        {
+          "id": "wilhelm.attack.seventeen.startup.forcamilla",
+          "additional": true
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "camilla.attack.seventeen.startup.forwilhelm",
+      "actionId": "long.camilla",
+      "label": "The Opposing Blades",
+      "startdescription": "The Opposing Blades, for all that they are foes, are often also partners as close as can be. Under the rules of the Struggle, when the Opposing Blades come together the two wield far greater power than any other of the undying.\n\nNow the War-Maker, in his own fashion, summons his counterpart to come and share in this glorious battle.",
+      "effects": {
+        "friend.camilla": 1
+      },
+      "achievements": [
+        "achievements.wilhelmandcamillaattackseventeen"
+      ],
+      "extantreqs": {
+        "seventeen.attacking": 1
+      },
+      "linked": [
+        {
+          "id": "camilla.attack.seventeen.cycle"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "wilhelm.attack.seventeen.cycle",
+      "label": "The War-Maker Makes Ready",
+      "startdescription": "The Long Winter gives way before heat and flame; the War-Maker is brooding his next attack.",
+      "requirements": {
+        "wilhelm": 1
+      },
+      "linked": [
+        {
+          "id": "wilhelm.attack.seventeen.end"
+        },
+        {
+          "id": "wilhelm.attack.seventeen.attack",
+          "chance": 40
+        },
+        {
+          "id": "wilhelm.attack.seventeen.cycle"
+        }
+      ],
+      "warmup": 5
+    },
+    {
+      "id": "wilhelm.attack.seventeen.end",
+      "label": "The War-Maker Strikes",
+      "startdescription": "The Undying of the Blade are by no means invincible—above all when the foes they face are so vastly strong. The War-Maker, stamping the ground, drives back his adversary, then vanishes into the spray of snow he raises.",
+      "extantreqs": {
+        "wilhelm.behurted": 2,
+        "camilla.behurted": 2
+      },
+      "effects": {
+        "wilhelm": -1,
+        "blocker.wilhelmandcamilla": 1
+      },
+      "purge": {
+        "wilhelm.behurted": 99,
+        "camilla.behurted": 99
+      },
+      "warmup": 30
+    },
+    {
+      "id": "wilhelm.attack.seventeen.attack",
+      "label": "The Undying of the Blade Attacks!",
+      "startdescription": "The War-Maker cleaves a path for himself with flame; he is pressing upon the Resonance.",
+      "requirements": {
+        "wilhelm": 1
+      },
+      "extantreqs": {
+        "wilhelm.attack": -1
+      },
+      "alt": [
+        {
+          "id": "spit.wilhelm.attack.seventeen.attacking",
+          "additional": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "wilhelm.attack.seventeen.end"
+        },
+        {
+          "id": "wilhelm.attack.seventeen.cycle"
+        }
+      ],
+      "warmup": 2
+    },
+    {
+      "id": "spit.wilhelm.attack.seventeen.attacking",
+      "actionId": "wilhelm.attacking",
+      "label": "The War-Maker Strikes",
+      "startdescription": "The War-Maker's fists burn with a mighty fire; the fierce blow he swings at the Resonance makes the cold wind howl―",
+      "effects": {
+        "wilhelm.attack": 1
+      },
+      "warmup": 5
+    },
+    {
+      "id": "wilhelmattackseventeen.startup",
+      "actionId": "web.green",
+      "label": "Fire and Ice",
+      "startdescription": "The War-Maker's fist punches through the armour wrought of cold, and the Resonance answers him with a blow of ice—",
+      "requirements": {
+        "wilhelm.attack": 1
+      },
+      "effects": {
+        "wilhelm.attack": -1
+      },
+      "linked": [
+        {
+          "id": "wilhelmattackseventeen.behurted",
+          "chance": 50
+        },
+        {
+          "id": "wilhelmattackseventeen.victory.complete"
+        },
+        {
+          "id": "wilhelmattackseventeen.victory"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "wilhelmattackseventeen.behurted",
+      "label": "Fire and Ice",
+      "startdescription": "The War-Maker's fist is frozen by the cold, and the Resonance's counter-strike lands upon him.",
+      "effects": {
+        "wilhelm.behurted": 1
+      }
+    },
+    {
+      "id": "wilhelmattackseventeen.victory",
+      "label": "Fire and Ice",
+      "startdescription": "The War-Maker in time parries the Resonance's counter, and his fist sends the Resonance staggering.",
+      "effects": {
+        "seventeen.debilitation": 1,
+        "seventeen.opening": 1
+      }
+    },
+    {
+      "id": "wilhelmattackseventeen.victory.complete",
+      "label": "Fire and Ice",
+      "startdescription": "The War-Maker in time parries the Resonance's counter, and his fist sends the Resonance staggering.",
+      "aspects": {
+        "fatiguing": 1
+      },
+      "extantreqs": {
+        "seventeen.debilitation": 6
+      },
+      "effects": {
+        "seventeen.opening": -99
+      },
+      "haltverb": {
+        "enemyaction.resuscitated.bossattack": 99,
+        "scandal": 99,
+        "spit.moth": 99
+      },
+      "deleteverb": {
+        "long.camilla": 99,
+        "long.wilhelm": 99
+      },
+      "purge": {
+        "seventeen.opening": 99,
+        "camilla.behurted": 99,
+        "wilhelm.behurted": 99,
+        "camilla.attack": 99,
+        "wilhelm.attack": 99
+      },
+      "setBGmusic": [
+        "obdurant_a.mp3",
+        "obdurant_b.mp3",
+        "obdurant_c.mp3",
+        "obdurant_d.mp3",
+        "obdurant_e.mp3",
+        "obdurant_f.mp3",
+        "obdurant_g.mp3",
+        "obdurant_h.mp3",
+        "obdurant_i.mp3"
+      ],
+      "linked": [
+        {
+          "id": "wilhelmattackseventeen.victory.end"
+        }
+      ]
+    },
+    {
+      "id": "wilhelmattackseventeen.victory.end",
+      "label": "Victory in the Struggle",
+      "startdescription": "These two old foes charge side by side into the storm, and then a howl is heard. Who dealt the Resonance the final blow—the War-Maker, or the Enemy of the Continent? When the wind and snow disperse, I see them standing face to face. The War-Maker laughs with great pride; the Enemy of the Continent is more reserved, but her pleasure too is plain to see.",
+      "description": "These two old foes pay their respects to me and the Sister, and then depart together; it seems they mean to find somewhere to celebrate the mighty foe they have brought down. This battle has plainly left them well satisfied—I think I shall not meet them again.",
+      "slots": [
+        {
+          "id": "needslong",
+          "label": "‘the Resonance’",
+          "required": {
+            "foe.seventeen": 1
+          },
+          "greedy": true
+        }
+      ],
+      "effects": {
+        "foe": -1,
+        "wilhelm": -1,
+        "blocker.wilhelmandcamilla": 1
+      },
+      "signalEndingFlavour": "Vile",
+      "signalMusic": "seventeenout.mp3",
+      "purge": {
+        "wilhelm.behurted": 99,
+        "camilla.behurted": 99,
+        "seventeen.debilitation": 99
+      },
+      "warmup": 30
+    },
+    {
+      "id": "camilla.attack.seventeen.cycle",
+      "label": "The Enemy of the Continent Makes Ready",
+      "startdescription": "The chill gleam of blades lies hidden in the wind and snow; the Enemy of the Continent is brooding her next attack.",
+      "requirements": {
+        "friend.camilla": 1
+      },
+      "linked": [
+        {
+          "id": "camilla.attack.seventeen.end"
+        },
+        {
+          "id": "camilla.attack.seventeen.attack",
+          "chance": 40
+        },
+        {
+          "id": "camilla.attack.seventeen.cycle"
+        }
+      ],
+      "warmup": 5
+    },
+    {
+      "id": "camilla.attack.seventeen.end",
+      "label": "The Enemy of the Continent Falls Back",
+      "startdescription": "The Undying of the Blade are by no means invincible—above all when the foes they face are so vastly strong. The Enemy of the Continent unlooses a smoke-bomb at her feet and vanishes into the smoke.",
+      "extantreqs": {
+        "wilhelm.behurted": 2,
+        "camilla.behurted": 2
+      },
+      "effects": {
+        "friend.camilla": -1,
+        "blocker.wilhelmandcamilla": 1
+      },
+      "purge": {
+        "wilhelm.behurted": 99,
+        "camilla.behurted": 99
+      },
+      "warmup": 30
+    },
+    {
+      "id": "camilla.attack.seventeen.attack",
+      "label": "The Undying of the Blade Attacks!",
+      "startdescription": "The Enemy of the Continent appears in the wind and snow; her muzzle is already levelled at the Resonance.",
+      "requirements": {
+        "friend.camilla": 1
+      },
+      "extantreqs": {
+        "camilla.attack": -1
+      },
+      "alt": [
+        {
+          "id": "spit.camilla.attack.seventeen.attacking",
+          "additional": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "camilla.attack.seventeen.end"
+        },
+        {
+          "id": "camilla.attack.seventeen.cycle"
+        }
+      ],
+      "warmup": 2
+    },
+    {
+      "id": "spit.camilla.attack.seventeen.attacking",
+      "actionId": "camilla.attacking",
+      "label": "The Enemy of the Continent Strikes",
+      "startdescription": "The Enemy of the Continent wields the many weapons she wears, and a wave made of steel comes surging upon the Resonance――",
+      "effects": {
+        "camilla.attack": 1
+      },
+      "warmup": 5
+    },
+    {
+      "id": "camillaattackseventeen.startup",
+      "actionId": "web.green",
+      "label": "Steel and Snow",
+      "startdescription": "The Enemy of the Continent's attack cleaves the barrier wrought of cold wind, and the Resonance answers her with a bitter blow—",
+      "requirements": {
+        "camilla.attack": 1
+      },
+      "effects": {
+        "camilla.attack": -1
+      },
+      "linked": [
+        {
+          "id": "camillaattackseventeen.behurted",
+          "chance": 50
+        },
+        {
+          "id": "camillaattackseventeen.victory.complete"
+        },
+        {
+          "id": "camillaattackseventeen.victory"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "camillaattackseventeen.behurted",
+      "label": "Steel and Snow",
+      "startdescription": "The Enemy of the Continent's attack is turned aside by the cold wind, and the Resonance's counter-strike lands upon her.",
+      "effects": {
+        "camilla.behurted": 1
+      }
+    },
+    {
+      "id": "camillaattackseventeen.victory",
+      "label": "Steel and Snow",
+      "startdescription": "The Enemy of the Continent in time dodges the Resonance's counter, and her weapons leave wounds upon the Resonance.",
+      "effects": {
+        "seventeen.debilitation": 1,
+        "seventeen.opening": 1
+      }
+    },
+    {
+      "id": "camillaattackseventeen.victory.complete",
+      "label": "Steel and Snow",
+      "startdescription": "The Enemy of the Continent in time dodges the Resonance's counter, and her weapons leave wounds upon the Resonance.",
+      "aspects": {
+        "fatiguing": 1
+      },
+      "extantreqs": {
+        "seventeen.debilitation": 6
+      },
+      "effects": {
+        "seventeen.opening": -99
+      },
+      "haltverb": {
+        "enemyaction.resuscitated.bossattack": 99,
+        "scandal": 99,
+        "spit.moth": 99
+      },
+      "deleteverb": {
+        "long.camilla": 99,
+        "long.wilhelm": 99
+      },
+      "purge": {
+        "seventeen.opening": 99,
+        "camilla.behurted": 99,
+        "wilhelm.behurted": 99,
+        "camilla.attack": 99,
+        "wilhelm.attack": 99
+      },
+      "setBGmusic": [
+        "obdurant_a.mp3",
+        "obdurant_b.mp3",
+        "obdurant_c.mp3",
+        "obdurant_d.mp3",
+        "obdurant_e.mp3",
+        "obdurant_f.mp3",
+        "obdurant_g.mp3",
+        "obdurant_h.mp3",
+        "obdurant_i.mp3"
+      ],
+      "linked": [
+        {
+          "id": "camillaattackseventeen.victory.end"
+        }
+      ]
+    },
+    {
+      "id": "camillaattackseventeen.victory.end",
+      "label": "Victory in the Struggle",
+      "startdescription": "These two old foes charge side by side into the storm, and then a howl is heard. Who dealt the Resonance the final blow—the War-Maker, or the Enemy of the Continent? When the wind and snow disperse, I see them standing face to face. The War-Maker laughs with great pride; the Enemy of the Continent is more reserved, but her pleasure too is plain to see.",
+      "description": "These two old foes pay their respects to me and the Sister, and then depart together; it seems they mean to find somewhere to celebrate the mighty foe they have brought down. This battle has plainly left them well satisfied—I think I shall not meet them again.",
+      "slots": [
+        {
+          "id": "needslong",
+          "label": "‘the Resonance’",
+          "required": {
+            "foe.seventeen": 1
+          },
+          "greedy": true
+        }
+      ],
+      "effects": {
+        "foe": -1,
+        "friend.camilla": -1,
+        "blocker.wilhelmandcamilla": 1
+      },
+      "purge": {
+        "wilhelm.behurted": 99,
+        "camilla.behurted": 99,
+        "seventeen.debilitation": 99
+      },
+      "signalEndingFlavour": "Vile",
+      "signalMusic": "seventeenout.mp3",
+      "warmup": 30
+    },
+    {
+      "id": "operate.strike.wintername.pre.5",
+      "actionid": "operate",
+      "label": "Resolve and Valour",
+      "startdescription": "What resolve had the Colonel when he defied the Seven-Coils? What valour had the Lion-Smith when he defied Antaeus? Every warrior longs to know the answer to that question, and the best among them give their own answer. Now it is my turn to answer.\n\n[You must bring enough force to break through the Resonance's defence. You may fail, but that is no disgrace.]",
+      "requirements": {
+        "seventeen.opening": 3,
+        "op.suninrags": 1
+      },
+      "extantreqs": {
+        "obdurant.story": 1,
+        "seventeen.debilitation": 5
+      },
+      "$priority": 5,
+      "effects": {
+        "wintername.breakthrough.5": 1
+      },
+      "craftable": true,
+      "linked": [
+        {
+          "id": "operate.strike.wintername"
+        }
+      ]
+    },
+    {
+      "id": "operate.strike.wintername.pre.3",
+      "actionid": "operate",
+      "label": "Resolve and Valour",
+      "startdescription": "What resolve had the Colonel when he defied the Seven-Coils? What valour had the Lion-Smith when he defied Antaeus? Every warrior longs to know the answer to that question, and the best among them give their own answer. Now it is my turn to answer.\n\n[You must bring enough force to break through the Resonance's defence. You may fail, but that is no disgrace.]",
+      "requirements": {
+        "seventeen.opening": 3,
+        "op.suninrags": 1
+      },
+      "extantreqs": {
+        "obdurant.story": 1,
+        "seventeen.debilitation": 3
+      },
+      "$priority": 3,
+      "effects": {
+        "wintername.breakthrough.3": 1
+      },
+      "craftable": true,
+      "linked": [
+        {
+          "id": "operate.strike.wintername"
+        }
+      ]
+    },
+    {
+      "id": "operate.strike.wintername.pre.1",
+      "actionid": "operate",
+      "label": "Resolve and Valour",
+      "startdescription": "What resolve had the Colonel when he defied the Seven-Coils? What valour had the Lion-Smith when he defied Antaeus? Every warrior longs to know the answer to that question, and the best among them give their own answer. Now it is my turn to answer.\n\n[You must bring enough force to break through the Resonance's defence. You may fail, but that is no disgrace.]",
+      "requirements": {
+        "seventeen.opening": 3,
+        "op.suninrags": 1
+      },
+      "extantreqs": {
+        "obdurant.story": 1
+      },
+      "effects": {
+        "wintername.breakthrough.1": 1
+      },
+      "craftable": true,
+      "linked": [
+        {
+          "id": "operate.strike.wintername"
+        }
+      ]
+    },
+    {
+      "id": "operate.strike.wintername",
+      "label": "Resolve and Valour",
+      "startdescription": "I feel destiny seething at my side. In this moment my resolve is as keen as the Colonel's resolve, my valour as hard as the Lion-Smith's valour. This blow is my <i>answer</i>.",
+      "slots": [
+        {
+          "id": "needssomething",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething2",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething3",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "warmup": 15,
+      "alt": [
+        {
+          "id": "operate.strike.wintername.success.needsedgeforgewinter"
+        },
+        {
+          "id": "operate.strike.wintername.success.needsedgeforge"
+        },
+        {
+          "id": "operate.strike.wintername.success.needsedgewinter"
+        },
+        {
+          "id": "operate.strike.wintername.success.needsedge"
+        }
+      ],
+      "linked": [
+        {
+          "id": "operate.strike.wintername.failure"
+        }
+      ]
+    },
+    {
+      "id": "operate.strike.wintername.success.needsedgeforgewinter",
+      "label": "The Long Winter Bleeds",
+      "startdescription": "In that age when iron tools were but newly born, how did the first men drive the Chelonae from the world with blade and fire? The Long Winter bleeds because of me, and I think I have come to know the answer.",
+      "requirements": {
+        "needsedgeforgewinter": 1,
+        "edge": "needsedgeforgewinter"
+      },
+      "grandReqs": {
+        "[forge] - {[needsedgeforgewinter] / 2}": 0,
+        "[winter] - {[needsedgeforgewinter] / 2}": 0
+      },
+      "linked": [
+        {
+          "id": "operate.strike.wintername.failure",
+          "chance": 30
+        },
+        {
+          "id": "operate.strike.wintername.success.complete"
+        },
+        {
+          "id": "operate.strike.wintername.success.startup"
+        }
+      ]
+    },
+    {
+      "id": "operate.strike.wintername.success.needsedgeforge",
+      "$extends": [
+        "operate.strike.wintername.success.needsedgeforgewinter"
+      ],
+      "label": "The Long Winter Bleeds",
+      "startdescription": "In that age when iron tools were but newly born, how did the first men drive the Chelonae from the world with blade and fire? The Long Winter bleeds because of me, and I think I have come to know the answer.",
+      "requirements": {
+        "needsedgeforge": 1,
+        "edge": "needsedgeforge",
+        "forge": "needsedgeforge"
+      }
+    },
+    {
+      "id": "operate.strike.wintername.success.needsedgewinter",
+      "$extends": [
+        "operate.strike.wintername.success.needsedgeforgewinter"
+      ],
+      "label": "The Long Winter Bleeds",
+      "startdescription": "In that age when iron tools were but newly born, how did the first men drive the Chelonae from the world with blade and fire? The Long Winter bleeds because of me, and I think I have come to know the answer.",
+      "requirements": {
+        "needsedgewinter": 1,
+        "edge": "needsedgewinter",
+        "winter": "needsedgewinter"
+      }
+    },
+    {
+      "id": "operate.strike.wintername.success.needsedge",
+      "$extends": [
+        "operate.strike.wintername.success.needsedgeforgewinter"
+      ],
+      "label": "The Long Winter Bleeds",
+      "startdescription": "In that age when iron tools were but newly born, how did the first men drive the Chelonae from the world with blade and fire? The Long Winter bleeds because of me, and I think I have come to know the answer.",
+      "requirements": {
+        "needsedge": 1,
+        "edge": "needsedge"
+      }
+    },
+    {
+      "id": "operate.strike.wintername.failure",
+      "label": "My Edge Blunted for a Time",
+      "startdescription": "I have poured all my resolve and valour into this one blow, yet I could not break through the Resonance's defence—perhaps because my strength was not enough, or perhaps because I had already missed that opening. But I am not disheartened; the Struggle still burns fiercely in my heart.",
+      "aspects": {
+        "fatiguing": 1
+      }
+    },
+    {
+      "id": "operate.strike.wintername.success.startup",
+      "label": "Conquer the Long Winter",
+      "startdescription": "The Resonance cannot truly die, yet too many wounds make its movements sluggish and feeble, and I take the chance to land another heavy blow upon it. This blow plainly has angered it; the wind and snow that wreath it grow abnormally violent, the gale all but pushing me back, and the snow it kicks up gradually hides its form.",
+      "warmup": 10,
+      "aspects": {
+        "killfoe": 1,
+        "killfriend": 1
+      },
+      "linked": [
+        {
+          "id": "operate.strike.wintername.success.end"
+        }
+      ]
+    },
+    {
+      "id": "operate.strike.wintername.success.end",
+      "label": "Conquer the Long Winter",
+      "startdescription": "The Resonance cannot truly die, yet too many wounds make its movements sluggish and feeble, and I take the chance to land another heavy blow upon it. This blow plainly has angered it; the wind and snow that wreath it grow abnormally violent, the gale all but pushing me back, and the snow it kicks up gradually hides its form.",
+      "aspects": {
+        "fatiguing": 1,
+        "dissolution": 1
+      },
+      "effects": {
+        "friend": -99,
+        "seventeen.debilitation": 1
+      }
+    },
+    {
+      "id": "operate.strike.wintername.success.complete",
+      "label": "Conquer the Long Winter",
+      "startdescription": "The Resonance cannot truly die, yet too many wounds make its movements sluggish and feeble, and I take the chance to land another heavy blow upon it. This blow plainly has angered it; the wind and snow that wreath it grow abnormally violent, the gale all but pushing me back, and the snow it kicks up gradually hides its form.",
+      "aspects": {
+        "fatiguing": 1
+      },
+      "extantreqs": {
+        "seventeen.debilitation": 6
+      },
+      "effects": {
+        "seventeen.opening": -99
+      },
+      "haltverb": {
+        "enemyaction.resuscitated.bossattack": 99,
+        "scandal": 99,
+        "spit.moth": 99
+      },
+      "deleteverb": {
+        "long.camilla": 99,
+        "long.wilhelm": 99,
+        "long.sergei": 99
+      },
+      "purge": {
+        "seventeen.opening": 99,
+        "camilla.behurted": 99,
+        "wilhelm.behurted": 99,
+        "sergei.behurted": 99,
+        "camilla.attack": 99,
+        "wilhelm.attack": 99,
+        "sergei.attack": 99
+      },
+      "setBGmusic": [
+        "obdurant_a.mp3",
+        "obdurant_b.mp3",
+        "obdurant_c.mp3",
+        "obdurant_d.mp3",
+        "obdurant_e.mp3",
+        "obdurant_f.mp3",
+        "obdurant_g.mp3",
+        "obdurant_h.mp3",
+        "obdurant_i.mp3"
+      ],
+      "linked": [
+        {
+          "id": "operate.strike.wintername.success.complete.end"
+        },
+        {
+          "id": "operate.strike.wintername.success.complete.endother"
+        }
+      ]
+    },
+    {
+      "id": "operate.strike.wintername.success.complete.end",
+      "label": "Conquer the Long Winter",
+      "startdescription": "The Resonance cannot truly die, yet too many wounds make its movements sluggish and feeble, and I take the chance to land another heavy blow upon it. This blow plainly has angered it; the wind and snow that wreath it grow abnormally violent, the gale all but pushing me back, and the snow it kicks up gradually hides its form.",
+      "slots": [
+        {
+          "id": "needslong",
+          "label": "‘the Resonance’",
+          "required": {
+            "foe.seventeen": 1
+          },
+          "greedy": true
+        }
+      ],
+      "effects": {
+        "seventeen.mark": 1
+      },
+      "maxexecutions": 1,
+      "signalEndingFlavour": "Grand",
+      "signalMusic": "seventeenout.mp3",
+      "linked": [
+        {
+          "id": "operate.strike.wintername.success.end.failure.1"
+        },
+        {
+          "id": "operate.strike.wintername.success.end.failure.2"
+        },
+        {
+          "id": "operate.strike.wintername.success.end.hand"
+        },
+        {
+          "id": "operate.strike.wintername.success.end.hand.failure"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "operate.strike.wintername.success.complete.endother",
+      "label": "Conquer the Long Winter",
+      "startdescription": "The Resonance cannot truly die, yet too many wounds make its movements sluggish and feeble, and I take the chance to land another heavy blow upon it. This blow plainly has angered it; the wind and snow that wreath it grow abnormally violent, the gale all but pushing me back, and the snow it kicks up gradually hides its form.",
+      "slots": [
+        {
+          "id": "needslong",
+          "label": "‘the Resonance’",
+          "required": {
+            "foe.seventeen": 1
+          },
+          "greedy": true
+        }
+      ],
+      "signalEndingFlavour": "Grand",
+      "signalMusic": "seventeenout.mp3",
+      "linked": [
+        {
+          "id": "operate.strike.wintername.success.end.achievements"
+        },
+        {
+          "id": "operate.strike.wintername.success.end.failure.1"
+        },
+        {
+          "id": "operate.strike.wintername.success.end.failure.2"
+        },
+        {
+          "id": "operate.strike.wintername.success.end.hand"
+        },
+        {
+          "id": "operate.strike.wintername.success.end.hand.failure"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "operate.strike.wintername.success.end.achievements",
+      "label": "Conquer the Long Winter",
+      "extantreqs": {
+        "stalingrad.here": 1
+      },
+      "achievements": [
+        "achievements.nameseventeen"
+      ],
+      "linked": [
+        {
+          "id": "operate.strike.wintername.success.end.failure.1"
+        },
+        {
+          "id": "operate.strike.wintername.success.end.failure.2"
+        },
+        {
+          "id": "operate.strike.wintername.success.end.hand"
+        },
+        {
+          "id": "operate.strike.wintername.success.end.hand.failure"
+        }
+      ]
+    },
+    {
+      "id": "operate.strike.wintername.success.end.failure.1",
+      "label": "Conquer the Long Winter",
+      "extantreqs": {
+        "challengenun.failure": 1
+      },
+      "purge": {
+        "challengenun.failure": 99,
+        "mark.shame": 99
+      },
+      "achievements": [
+        "achievements.attackseventeenforshame"
+      ],
+      "linked": [
+        {
+          "id": "operate.strike.wintername.success.end.hand"
+        },
+        {
+          "id": "operate.strike.wintername.success.end.hand.failure"
+        }
+      ]
+    },
+    {
+      "id": "operate.strike.wintername.success.end.failure.2",
+      "label": "Conquer the Long Winter",
+      "extantreqs": {
+        "mark.shame": 1
+      },
+      "purge": {
+        "challengenun.failure": 99,
+        "mark.shame": 99
+      },
+      "achievements": [
+        "achievements.attackseventeenforshame"
+      ],
+      "linked": [
+        {
+          "id": "operate.strike.wintername.success.end.hand"
+        },
+        {
+          "id": "operate.strike.wintername.success.end.hand.failure"
+        }
+      ]
+    },
+    {
+      "id": "operate.strike.wintername.success.end.hand",
+      "label": "The Final Blow?",
+      "startdescription": "The wind and snow grow ever fiercer, yet the chill within them is no longer deadly. I take this as a sign that the Resonance is soon to withdraw; perhaps I can deal it one last blow. But weapons will be turned aside in this storm—I must use the hardest, most indestructible part of myself.",
+      "extantreqs": {
+        "weaponseventeen": -1
+      },
+      "slots": [
+        {
+          "id": "needslong",
+          "label": "The Sacred Wound",
+          "required": {
+            "defiance.consecration.colonel": 1
+          },
+          "forbidden": {
+            "exhausted": 1
+          }
+        }
+      ],
+      "effects": {
+        "foe": -1
+      },
+      "alt": [
+        {
+          "id": "operate.strike.wintername.success.end.hand.victory"
+        }
+      ],
+      "linked": [
+        {
+          "id": "operate.strike.wintername.success.end.hand.failure"
+        }
+      ],
+      "warmup": 15
+    },
+    {
+      "id": "operate.strike.wintername.success.end.hand.victory",
+      "label": "An Unexpected Spoil",
+      "startdescription": "I drive that sacred wound into the wind and snow; I do not strike the Resonance, but I think I touch something like a sword-hilt, and in the last instant before the storm disperses, I manage to draw it forth.",
+      "requirements": {
+        "debilitation.hand.colonel": 1
+      },
+      "aspects": {
+        "fatiguing": 1
+      },
+      "effects": {
+        "weapon.seventeen": 1
+      },
+      "linked": [
+        {
+          "id": "operate.strike.wintername.success.end.hand.failure"
+        }
+      ]
+    },
+    {
+      "id": "operate.strike.wintername.success.end.hand.failure",
+      "label": "Victory!",
+      "startdescription": "The wind and snow disperse, the chill fades, and the battlefield falls utterly still. For a while, I think—<b>for a while</b>—I shall not see the Resonance on this side of the world's skin.",
+      "effects": {
+        "foe": -1
+      }
+    },
+    {
+      "id": "fight.seventeen.startup",
+      "label": "Issue the Challenge with the Rite of the Struggle",
+      "startdescription": "With the ancient rite of the Struggle I declare my intent to the Resonance and defy it to battle. Does it understand my words? I cannot be sure—but plainly it knows my posture. With a roar that deafens, wind, snow and bitter cold settle over the battlefield, and the duel begins.",
+      "requirements": {
+        "foe.seventeen": 1,
+        "mission.seventeen.c": 1,
+        "mission.nunanna.c": 1
+      },
+      "setBGmusic": [
+        "fightwithseventeen.mp3"
+      ],
+      "burnimage": "choosefightseventeen",
+      "aspects": {
+        "zeroseventeen": 1
+      },
+      "mutations": [
+        {
+          "filter": "foe.seventeen",
+          "mutate": "foe.braced",
+          "level": -3,
+          "additive": true
+        },
+        {
+          "filter": "foe.seventeen",
+          "mutate": "weaknesslanternknock",
+          "level": -12,
+          "additive": true
+        }
+      ],
+      "effects": {
+        "seventeen.attacking": 1
+      },
+      "linked": [
+        {
+          "id": "fight.seventeen.cycle.low"
+        }
+      ]
+    },
+    {
+      "id": "fight.seventeen.cycle.low",
+      "label": "The Cold Wind Eases",
+      "startdescription": "The Resonance's attack is like an unending blizzard, but even the cold wind has its moment of easing. Whatever the reason it stands still, I win a brief respite.",
+      "requirements": {
+        "foe.seventeen": 1
+      },
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.camilla.slots.startup"
+        },
+        {
+          "id": "fight.seventeen.attack.camilla"
+        },
+        {
+          "id": "fight.seventeen.attack.wilhelm"
+        },
+        {
+          "id": "fight.seventeen.attack.sergei"
+        },
+        {
+          "id": "fight.seventeen.attack.low",
+          "chance": 40
+        },
+        {
+          "id": "fight.seventeen.cycle.high"
+        },
+        {
+          "id": "fight.seventeen.cycle.med"
+        },
+        {
+          "id": "fight.seventeen.cycle.low"
+        }
+      ],
+      "warmup": 10
+    },
+    {
+      "id": "fight.seventeen.attack.camilla.slots.startup",
+      "label": "The Enemy of the Continent Answers",
+      "startdescription": "“It seems we are both in trouble.” I think I see the Enemy of the Continent give a wry smile, but almost in a breath she is all fire again. “Then let us see whether it can make an end of me—and of <i>us</i>.”",
+      "tablereqs": {
+        "friend.camilla": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething3",
+          "label": "‘the Enemy of the Continent’",
+          "required": {
+            "friend.camilla": 1
+          },
+          "greedy": true
+        }
+      ],
+      "alt": [
+        {
+          "id": "camilla.attack.seventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "friend.camilla": 1
+            },
+            "limit": 1
+          }
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.cycle.high"
+        },
+        {
+          "id": "fight.seventeen.cycle.med"
+        },
+        {
+          "id": "fight.seventeen.cycle.low"
+        }
+      ],
+      "warmup": 30
+    },
+    {
+      "id": "fight.seventeen.attack.camilla",
+      "label": "Reverberation",
+      "startdescription": "The wind and snow about that loathsome thing suddenly turn wild; wind and snow all but condense into blades. I see a drop of the God of Destruction's spittle fall into the Waking—",
+      "tablereqs": {
+        "camilla.attack": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething3",
+          "label": "A Blow with All My Might!",
+          "required": {
+            "camilla.attack": 1
+          },
+          "greedy": true
+        }
+      ],
+      "alt": [
+        {
+          "id": "camillaattackseventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "camilla.attack": 1
+            },
+            "limit": 1
+          }
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.cycle.high"
+        },
+        {
+          "id": "fight.seventeen.cycle.med"
+        },
+        {
+          "id": "fight.seventeen.cycle.low"
+        }
+      ],
+      "warmup": 5
+    },
+    {
+      "id": "fight.seventeen.attack.wilhelm",
+      "label": "Reverberation",
+      "startdescription": "The wind and snow about that loathsome thing suddenly turn wild; wind and snow all but condense into blades. I see a drop of the God of Destruction's spittle fall into the Waking—",
+      "tablereqs": {
+        "wilhelm.attack": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething3",
+          "label": "A Blow with All My Might!",
+          "required": {
+            "wilhelm.attack": 1
+          },
+          "greedy": true
+        }
+      ],
+      "alt": [
+        {
+          "id": "wilhelmattackseventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "wilhelm.attack": 1
+            },
+            "limit": 1
+          }
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.cycle.high"
+        },
+        {
+          "id": "fight.seventeen.cycle.med"
+        },
+        {
+          "id": "fight.seventeen.cycle.low"
+        }
+      ],
+      "warmup": 5
+    },
+    {
+      "id": "fight.seventeen.attack.sergei",
+      "label": "Reverberation",
+      "startdescription": "The wind and snow about that loathsome thing suddenly turn wild; wind and snow all but condense into blades. I see a drop of the God of Destruction's spittle fall into the Waking—",
+      "tablereqs": {
+        "sergei.attack": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething3",
+          "label": "A Blow with All My Might!",
+          "required": {
+            "sergei.attack": 1
+          },
+          "greedy": true
+        }
+      ],
+      "alt": [
+        {
+          "id": "sergeiattackseventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "sergei.attack": 1
+            },
+            "limit": 1
+          }
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.cycle.high"
+        },
+        {
+          "id": "fight.seventeen.cycle.med"
+        },
+        {
+          "id": "fight.seventeen.cycle.low"
+        }
+      ],
+      "warmup": 5
+    },
+    {
+      "id": "fight.seventeen.attack.low",
+      "label": "The Cold Wind Eases",
+      "internaldeck": {
+        "spec": [
+          "seventeen.attack.1",
+          "seventeen.attack.1",
+          "seventeen.attack.1",
+          "seventeen.attack.2",
+          "seventeen.attack.2",
+          "seventeen.attack.3",
+          "seventeen.attack.3"
+        ],
+        "draws": 1,
+        "defaultcard": "seventeen.attack.1",
+        "resetonexhaustion": true
+      },
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.beweakened"
+        },
+        {
+          "id": "fight.seventeen.attack.most.1"
+        },
+        {
+          "id": "fight.seventeen.attack.most.2"
+        },
+        {
+          "id": "fight.seventeen.attack.most.3"
+        },
+        {
+          "id": "fight.seventeen.attack.most.5"
+        },
+        {
+          "id": "fight.seventeen.attack.most.6"
+        }
+      ]
+    },
+    {
+      "id": "fight.seventeen.cycle.med",
+      "label": "Peril in the Balance",
+      "startdescription": "Perhaps because it has long failed to kill me, or perhaps wounds truly do tell upon it—however it be, the Resonance is enraged by me. It begins to leave more openings in its movements, but the time it stands still grows shorter.",
+      "requirements": {
+        "foe.seventeen": 1
+      },
+      "extantreqs": {
+        "seventeen.debilitation": 3
+      },
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.camilla.slots.startup"
+        },
+        {
+          "id": "fight.seventeen.attack.camilla"
+        },
+        {
+          "id": "fight.seventeen.attack.wilhelm"
+        },
+        {
+          "id": "fight.seventeen.attack.sergei"
+        },
+        {
+          "id": "fight.seventeen.attack.med",
+          "chance": 40
+        },
+        {
+          "id": "fight.seventeen.cycle.high"
+        },
+        {
+          "id": "fight.seventeen.cycle.med"
+        }
+      ],
+      "warmup": 5
+    },
+    {
+      "id": "fight.seventeen.attack.med",
+      "label": "Peril in the Balance",
+      "internaldeck": {
+        "spec": [
+          "seventeen.attack.1",
+          "seventeen.attack.1",
+          "seventeen.attack.1",
+          "seventeen.attack.1",
+          "seventeen.attack.2",
+          "seventeen.attack.2",
+          "seventeen.attack.2",
+          "seventeen.attack.3",
+          "seventeen.attack.3",
+          "seventeen.attack.3",
+          "seventeen.attack.4",
+          "seventeen.attack.5",
+          "seventeen.attack.5"
+        ],
+        "draws": 1,
+        "defaultcard": "seventeen.attack.1",
+        "resetonexhaustion": true
+      },
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.beweakened"
+        },
+        {
+          "id": "fight.seventeen.attack.4"
+        },
+        {
+          "id": "fight.seventeen.attack.most.1"
+        },
+        {
+          "id": "fight.seventeen.attack.most.2"
+        },
+        {
+          "id": "fight.seventeen.attack.most.3"
+        },
+        {
+          "id": "fight.seventeen.attack.most.5"
+        },
+        {
+          "id": "fight.seventeen.attack.most.6"
+        }
+      ]
+    },
+    {
+      "id": "fight.seventeen.cycle.high",
+      "label": "The Verdict of the Struggle",
+      "startdescription": "The Resonance begins to bear down on me recklessly, and all I can do is barely hold out and wait for a moment to strike back. Whether I die in this storm, or it falls beneath my blade—let the Struggle decide!",
+      "requirements": {
+        "foe.seventeen": 1
+      },
+      "extantreqs": {
+        "seventeen.debilitation": 5
+      },
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.camilla.slots.startup"
+        },
+        {
+          "id": "fight.seventeen.attack.camilla"
+        },
+        {
+          "id": "fight.seventeen.attack.wilhelm"
+        },
+        {
+          "id": "fight.seventeen.attack.sergei"
+        },
+        {
+          "id": "fight.seventeen.attack.high",
+          "chance": 40
+        },
+        {
+          "id": "fight.seventeen.cycle.high"
+        }
+      ],
+      "warmup": 2
+    },
+    {
+      "id": "fight.seventeen.attack.high",
+      "label": "The Verdict of the Struggle",
+      "internaldeck": {
+        "spec": [
+          "seventeen.attack.1",
+          "seventeen.attack.1",
+          "seventeen.attack.1",
+          "seventeen.attack.1",
+          "seventeen.attack.2",
+          "seventeen.attack.2",
+          "seventeen.attack.2",
+          "seventeen.attack.3",
+          "seventeen.attack.3",
+          "seventeen.attack.3",
+          "seventeen.attack.4",
+          "seventeen.attack.5",
+          "seventeen.attack.5",
+          "seventeen.attack.5",
+          "seventeen.attack.6",
+          "seventeen.attack.6",
+          "seventeen.attack.6",
+          "seventeen.attack.7"
+        ],
+        "draws": 1,
+        "defaultcard": "seventeen.attack.1",
+        "resetonexhaustion": true
+      },
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.beweakened"
+        },
+        {
+          "id": "fight.seventeen.attack.4"
+        },
+        {
+          "id": "fight.seventeen.attack.7"
+        },
+        {
+          "id": "fight.seventeen.attack.most.1"
+        },
+        {
+          "id": "fight.seventeen.attack.most.2"
+        },
+        {
+          "id": "fight.seventeen.attack.most.3"
+        },
+        {
+          "id": "fight.seventeen.attack.most.5"
+        },
+        {
+          "id": "fight.seventeen.attack.most.6"
+        }
+      ]
+    },
+    {
+      "id": "fight.seventeen.attack.beweakened",
+      "label": "Wisdom and Cunning",
+      "startdescription": "I have braced against this attack of the Resonance's; it makes my defence no lighter, but in such a moment the narrowest margin decides life from death.",
+      "tablereqs": {
+        "seventeen.beweakened": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething3",
+          "label": "‘Foresight’",
+          "required": {
+            "seventeen.beweakened": 1
+          },
+          "consumes": true,
+          "greedy": true
+        }
+      ],
+      "mutations": [
+        {
+          "filter": "seventeenattack",
+          "mutate": "needsforgewinter",
+          "level": -4,
+          "additive": true
+        },
+        {
+          "filter": "seventeenattack",
+          "mutate": "needswinterlantern",
+          "level": -4,
+          "additive": true
+        },
+        {
+          "filter": "seventeenattack",
+          "mutate": "needswinterheart",
+          "level": -4,
+          "additive": true
+        },
+        {
+          "filter": "seventeenattack",
+          "mutate": "needsedgewinter",
+          "level": -4,
+          "additive": true
+        },
+        {
+          "filter": "seventeenattack",
+          "mutate": "needsedgeforge",
+          "level": -4,
+          "additive": true
+        },
+        {
+          "filter": "seventeenattack",
+          "mutate": "needswinter",
+          "level": -6,
+          "additive": true
+        },
+        {
+          "filter": "seventeenattack",
+          "mutate": "needsmoth",
+          "level": -6,
+          "additive": true
+        },
+        {
+          "filter": "seventeenattack",
+          "mutate": "needslantern",
+          "level": -6,
+          "additive": true
+        },
+        {
+          "filter": "seventeenattack",
+          "mutate": "needsheart",
+          "level": -6,
+          "additive": true
+        },
+        {
+          "filter": "seventeenattack",
+          "mutate": "needsforge",
+          "level": -6,
+          "additive": true
+        },
+        {
+          "filter": "seventeenattack",
+          "mutate": "needsedge",
+          "level": -45,
+          "additive": true
+        },
+        {
+          "filter": "seventeenattack",
+          "mutate": "needsedgeforgewinter",
+          "level": -4,
+          "additive": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.4"
+        },
+        {
+          "id": "fight.seventeen.attack.7"
+        },
+        {
+          "id": "fight.seventeen.attack.most.1"
+        },
+        {
+          "id": "fight.seventeen.attack.most.2"
+        },
+        {
+          "id": "fight.seventeen.attack.most.3"
+        },
+        {
+          "id": "fight.seventeen.attack.most.5"
+        },
+        {
+          "id": "fight.seventeen.attack.most.6"
+        }
+      ],
+      "warmup": 5
+    },
+    {
+      "id": "fight.seventeen.attack.most.1",
+      "label": "Death Burns Within",
+      "startdescription": "The cold fire burning in the Resonance's eye-sockets leaps suddenly, and I feel a cold burning within my body—it is Death licking at my life—",
+      "requirements": {
+        "seventeen.attack.1": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething2",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething3",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "alt": [
+        {
+          "id": "fight.seventeen.attack.victory.skill.deflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.bedeflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needsforgewinter.1"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needswinterlantern.1"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needswinterheart.1"
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.failure.1"
+        }
+      ],
+      "warmup": 15
+    },
+    {
+      "id": "fight.seventeen.attack.most.2",
+      "label": "The Stave of Death",
+      "startdescription": "The Resonance holds both hands out flat and presses them down as though playing keys unseen. From its fingertips shoot ten threads wrought of pallid cold fire, like two blank staves of music hurtling toward me—",
+      "requirements": {
+        "seventeen.attack.2": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething2",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething3",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "alt": [
+        {
+          "id": "fight.seventeen.attack.victory.skill.deflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.bedeflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needswinter.2"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needsmoth.2"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needslantern.2"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needsheart.2"
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.failure.2"
+        }
+      ],
+      "warmup": 15
+    },
+    {
+      "id": "fight.seventeen.attack.most.3",
+      "label": "The Winter-Singer's Blade",
+      "startdescription": "Pallid flame gathers into the Resonance's broken palm and condenses into a long blade; then it seems to set itself in some sword-stance—",
+      "requirements": {
+        "seventeen.attack.3": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething2",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething3",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "alt": [
+        {
+          "id": "fight.seventeen.attack.victory.skill.deflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.bedeflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needsedgeforgewinter.3"
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.failure.3"
+        }
+      ],
+      "warmup": 15
+    },
+    {
+      "id": "fight.seventeen.attack.most.5",
+      "label": "The Winter-Wolf Takes Shape",
+      "startdescription": "The Resonance throws back its head and gives a howl, half human, half wolf; within the wind and snow about it something begins to take form: first fangs and claws of ice, then a pelt of snow, last a body filled of cold wind. These two wolves of wind and snow come upon me from left and right—",
+      "requirements": {
+        "seventeen.attack.5": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething2",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething3",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "alt": [
+        {
+          "id": "fight.seventeen.attack.victory.skill.deflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.bedeflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needsedgewinter.5"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needsedgeforge.5"
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.failure.5"
+        }
+      ],
+      "warmup": 15
+    },
+    {
+      "id": "fight.seventeen.attack.most.6",
+      "label": "Life Made Fast",
+      "startdescription": "The Resonance gazes upon me with its single eye, burning with cold flame; the chill in the air intensifies in an instant, like an unseen noose tightening on my neck—",
+      "requirements": {
+        "seventeen.attack.6": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething2",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething3",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "alt": [
+        {
+          "id": "fight.seventeen.attack.victory.skill.deflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.bedeflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needswinter.6"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needsheart.6"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needsforge.6"
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.failure.6"
+        }
+      ],
+      "warmup": 15
+    },
+    {
+      "id": "fight.seventeen.attack.4",
+      "label": "<i>DEATH  COLD  DESCENDS</i>",
+      "startdescription": "The Resonance, with silence for its tongue, intones a wolf's prayer; the wind and snow become a great maw and swallow us. The war-chariots stall, the skin cracks, the glassware groans—the Long Winter is digesting our lives—",
+      "requirements": {
+        "seventeen.attack.4": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething2",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething3",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        }
+      ],
+      "alt": [
+        {
+          "id": "fight.seventeen.attack.victory.skill.deflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.bedeflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needslantern.4"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needsforge.4"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needsheart.4"
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.failure.4"
+        }
+      ],
+      "warmup": 15
+    },
+    {
+      "id": "fight.seventeen.attack.7",
+      "label": "<color=red><i>D E S T R U C T I O N</i></color>",
+      "startdescription": "The wind and snow about the Resonance seem to form some vast shape, and that shape gazes upon me with eyes full of malice. I feel my hair stand up, stings running over my skin; some cold thing, cold and ancient in its hatred, has marked me—",
+      "requirements": {
+        "seventeen.attack.7": 1
+      },
+      "slots": [
+        {
+          "id": "needssomething",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1
+          }
+        },
+        {
+          "id": "needssomething2",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1,
+            "damage.body": 1,
+            "damage.mind": 1
+          },
+          "consumes": true
+        },
+        {
+          "id": "needssomething3",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "edgelong": 1,
+            "damage.body": 1,
+            "damage.mind": 1
+          },
+          "consumes": true
+        }
+      ],
+      "alt": [
+        {
+          "id": "fight.seventeen.attack.victory.skill.deflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.bedeflect"
+        },
+        {
+          "id": "fight.seventeen.attack.victory.needsedge.7"
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.failure.7"
+        }
+      ],
+      "warmup": 15
+    },
+    {
+      "id": "fight.seventeen.attack.victory.skill.deflect",
+      "label": "My Defence Is Invulnerable",
+      "startdescription": "The centre of my soul coincides with the centre of my flesh. My scars are my armour. I shall not be harmed.",
+      "requirements": {
+        "skill.deflect": 1
+      },
+      "effects": {
+        "seventeenattack": -99
+      },
+      "alt": [
+        {
+          "id": "expel.opening.seventeen.startup",
+          "additional": true,
+          "chance": 40
+        },
+        {
+          "id": "expel.nothing.seventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "limit": 99,
+            "filter": {
+              "remnant": -1,
+              "moth": 1,
+              "lantern": 1,
+              "forge": 1,
+              "edge": 1,
+              "winter": 1,
+              "heart": 1,
+              "grail": 1,
+              "knock": 1,
+              "lore": 1,
+              "weapon": 1,
+              "tool": 1,
+              "op": 1,
+              "influence": 1,
+              "damage.body": 1,
+              "damage.mind": 1,
+              "memory": 1,
+              "friend": -1
+            }
+          }
+        },
+        {
+          "id": "expel.friend.seventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "limit": 99,
+            "filter": {
+              "remnant": 1,
+              "moth": 1,
+              "lantern": 1,
+              "forge": 1,
+              "edge": 1,
+              "winter": 1,
+              "heart": 1,
+              "grail": 1,
+              "knock": 1,
+              "friend": 1,
+              "damage.body": -1,
+              "damage.mind": -1,
+              "lore": -1,
+              "influence": -1,
+              "weapon": -1,
+              "tool": -1,
+              "memory": -1,
+              "op": -1
+            }
+          }
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.cycle.high"
+        },
+        {
+          "id": "fight.seventeen.cycle.med"
+        },
+        {
+          "id": "fight.seventeen.cycle.low"
+        }
+      ],
+      "warmup": 15
+    },
+    {
+      "id": "fight.seventeen.attack.victory.bedeflect",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "Rouse the Power of the Setting Sun to Weather the Blow",
+      "startdescription": "The talisman shatters in my palm, and dim light and cold flame raise an unseen shield before me. One blow from the Resonance unmakes it, but beneath its shelter I am unharmed.",
+      "requirements": {
+        "seventeen.bedeflect": 1
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needsforgewinter.1",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "The Quietly Burning Flame",
+      "startdescription": "Life is a flame that burns quietly, and the secret of silence and flame makes my flame of life outburn the flame of death.",
+      "requirements": {
+        "seventeen.attack.1": 1,
+        "needsforgewinter": 1,
+        "forge": "needsforgewinter",
+        "winter": "needsforgewinter"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needswinterlantern.1",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "The Sage's Forbearance",
+      "startdescription": "I have discerned where the flame of death lies, and with wisdom and forbearance I guide it out of my body; it can no longer devour my life.",
+      "requirements": {
+        "seventeen.attack.1": 1,
+        "needswinterlantern": 1,
+        "lantern": "needswinterlantern",
+        "winter": "needswinterlantern"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needswinterheart.1",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "The Soundless Pulse",
+      "startdescription": "The pulse, the dance-step of life—fierce in clamour, still in quietness; the pulse raises a barrier within me with soundless tremor, and the flame of death is held without.",
+      "requirements": {
+        "seventeen.attack.1": 1,
+        "needswinterheart": 1,
+        "heart": "needswinterheart",
+        "winter": "needswinterheart"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needswinter.2",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "The Soundless Melody",
+      "startdescription": "I intone my prayer in silence, the power of the Long Winter shelters me, and the threads of cold fire gutter out before they can touch me.",
+      "requirements": {
+        "seventeen.attack.2": 1,
+        "needswinter": 1,
+        "winter": "needswinter"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needsmoth.2",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "Rhapsody",
+      "startdescription": "My steps shift past all predicting; my form is unreal as a reflection among the trees, and the threads of cold fire are bewildered by my movements—they cannot reach me.",
+      "requirements": {
+        "seventeen.attack.2": 1,
+        "needsmoth": 1,
+        "moth": "needsmoth"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needslantern.2",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "Sonata",
+      "startdescription": "The light of wisdom glimmers in my eyes; nothing can escape my sight, the threads' trajectories are already noted by me, and with a sweep of my blade I easily cut them down.",
+      "requirements": {
+        "seventeen.attack.2": 1,
+        "needslantern": 1,
+        "lantern": "needslantern"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needsheart.2",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "Waltz",
+      "startdescription": "My heartbeat resonates with the dance-step of Thunder-Hide; my skin is a trembling armour, and the threads of cold fire cannot pierce me, nor harm me.",
+      "requirements": {
+        "seventeen.attack.2": 1,
+        "needsheart": 1,
+        "heart": "needsheart"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needsedgeforgewinter.3",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "The Blade of Winter's Dawn",
+      "startdescription": "The powers of Silence and of Remaking reach their balance in my force and my skill, and with this I shatter that blade wrought of cold fire.",
+      "requirements": {
+        "seventeen.attack.3": 1,
+        "needsedgeforgewinter": 1,
+        "edge": "needsedgeforgewinter"
+      },
+      "grandReqs": {
+        "[forge] - {[needsedgeforgewinter] / 2}": 0,
+        "[winter] - {[needsedgeforgewinter] / 2}": 0
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needslantern.4",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "By the Forge's Ardour",
+      "startdescription": "The Forge remakes all things with a boundless heat, and now I do likewise, calling up a boundless heat to melt ice and snow; the Long Winter is broken by my power.\n\n<i>[“You serious? Good luck”]</i>",
+      "requirements": {
+        "seventeen.attack.4": 1,
+        "needslantern": 1,
+        "lantern": "needslantern"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needsforge.4",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "By the Night-Watcher's Ruthlessness",
+      "startdescription": "The Night-Watcher is the god who lights the way and drives away the dark, and now I do likewise, with a radiant power scattering the shadows; the Long Winter is driven back before me without mercy.\n\n<i>[“You serious? Good luck”]</i>",
+      "requirements": {
+        "seventeen.attack.4": 1,
+        "needsforge": 1,
+        "forge": "needsforge"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needsheart.4",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "By Thunder-Hide's Unresting Beat",
+      "startdescription": "The beating of Thunder-Hide never ends, and now I do likewise, raising with my dance-step a warding shield; the Long Winter cannot harm us.\n\n<i>[“You serious? Good luck”]</i>",
+      "requirements": {
+        "seventeen.attack.4": 1,
+        "needsheart": 1,
+        "heart": "needsheart"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needsedgewinter.5",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "The Blade of the End",
+      "startdescription": "The arcane of patience gilds my weapon with cold light; I swing my blade and sever its head, I fire and shatter its form, and the wolf-shape of wind and snow is ended before it can touch me.",
+      "requirements": {
+        "seventeen.attack.5": 1,
+        "needsedgewinter": 1,
+        "edge": "needsedgewinter",
+        "winter": "needsedgewinter"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needsedgeforge.5",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "Melt Ice, Shatter Form",
+      "startdescription": "The furious guns tear their forms apart, the scorching flame melts their pelts, and the wolf-shapes of wind and snow collapse before heat and the power of change.",
+      "requirements": {
+        "seventeen.attack.5": 1,
+        "needsedgeforge": 1,
+        "edge": "needsedgeforge",
+        "forge": "needsedgeforge"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needswinter.6",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "Ward Winter with Winter",
+      "startdescription": "The Colonel knows thoroughly the power of the cold, and He taught me the way to rouse winter with patience; so I turn patience into a shield, and the chill cannot freeze me.",
+      "requirements": {
+        "seventeen.attack.6": 1,
+        "needswinter": 1,
+        "winter": "needswinter"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needsheart.6",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "Life Without Ceasing",
+      "startdescription": "The power of continuance seethes within me; my heart drums like a beat of drums—so I cease not, will not cease, and the chill cannot freeze me.",
+      "requirements": {
+        "seventeen.attack.6": 1,
+        "needsheart": 1,
+        "heart": "needsheart"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needsforge.6",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "Rouse the High Summer",
+      "startdescription": "Flame raises a bulwark for me, heat surges in the air like high summer at noonday, ice melts beneath my feet, and the chill cannot freeze me.",
+      "requirements": {
+        "seventeen.attack.6": 1,
+        "needsforge": 1,
+        "forge": "needsforge"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.victory.needsedge.7",
+      "$extends": [
+        "fight.seventeen.attack.victory.skill.deflect"
+      ],
+      "label": "Conquest Walks Here",
+      "startdescription": "I am the living body of conquest; I take no wound, I brook no refusal, and the hatred that comes from the wolf retreats before me.\n\n<i>[“You serious? Good luck”]</i>",
+      "requirements": {
+        "seventeen.attack.7": 1,
+        "needsedge": 1,
+        "edge": "needsedge"
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.failure.1",
+      "label": "The Fuel Burns to Ash",
+      "startdescription": "That flame of death spreads within me; I cannot withstand an assault that comes from within and out, and can only let it burn away a part of my life.",
+      "requirements": {
+        "seventeen.attack.1": 1
+      },
+      "effects": {
+        "seventeenattack": -99,
+        "trauma": 1
+      },
+      "internaldeck": {
+        "spec": [
+          "debilitation.eye",
+          "debilitation.hand",
+          "debilitation.leg",
+          "debilitation.ear"
+        ],
+        "draws": 1,
+        "resetonexhaustion": true
+      },
+      "alt": [
+        {
+          "id": "expel.nothing.seventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "limit": 99,
+            "filter": {
+              "remnant": -1,
+              "moth": 1,
+              "lantern": 1,
+              "forge": 1,
+              "edge": 1,
+              "winter": 1,
+              "heart": 1,
+              "grail": 1,
+              "knock": 1,
+              "lore": 1,
+              "weapon": 1,
+              "tool": 1,
+              "op": 1,
+              "influence": 1,
+              "damage.body": 1,
+              "damage.mind": 1,
+              "memory": 1,
+              "friend": -1
+            }
+          }
+        },
+        {
+          "id": "expel.friend.seventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "limit": 99,
+            "filter": {
+              "remnant": 1,
+              "moth": 1,
+              "lantern": 1,
+              "forge": 1,
+              "edge": 1,
+              "winter": 1,
+              "heart": 1,
+              "grail": 1,
+              "knock": 1,
+              "friend": 1,
+              "damage.body": -1,
+              "damage.mind": -1,
+              "lore": -1,
+              "influence": -1,
+              "weapon": -1,
+              "tool": -1,
+              "memory": -1,
+              "op": -1
+            }
+          }
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.cycle.high"
+        },
+        {
+          "id": "fight.seventeen.cycle.med"
+        },
+        {
+          "id": "fight.seventeen.cycle.low"
+        }
+      ],
+      "warmup": 15
+    },
+    {
+      "id": "fight.seventeen.attack.failure.4",
+      "label": "The Long Winter's Fill",
+      "startdescription": "The Long Winter once again finishes its meal, save that its food has become our lives. A part of my life escapes being digested, but another part of it—and the soldiers swallowed together with me—fare less well.",
+      "requirements": {
+        "seventeen.attack.4": 1
+      },
+      "effects": {
+        "seventeenattack": -99,
+        "trauma": 1
+      },
+      "internaldeck": {
+        "spec": [
+          "wound.eye",
+          "wound.hand",
+          "wound.leg",
+          "wound.ear"
+        ],
+        "draws": 1,
+        "resetonexhaustion": true
+      },
+      "alt": [
+        {
+          "id": "expel.nothing.seventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "limit": 99,
+            "filter": {
+              "remnant": -1,
+              "moth": 1,
+              "lantern": 1,
+              "forge": 1,
+              "edge": 1,
+              "winter": 1,
+              "heart": 1,
+              "grail": 1,
+              "knock": 1,
+              "lore": 1,
+              "weapon": 1,
+              "tool": 1,
+              "op": 1,
+              "influence": 1,
+              "damage.body": 1,
+              "damage.mind": 1,
+              "memory": 1,
+              "friend": -1
+            }
+          }
+        },
+        {
+          "id": "expel.friend.seventeen.startup",
+          "additional": true,
+          "expulsion": {
+            "limit": 99,
+            "filter": {
+              "remnant": 1,
+              "moth": 1,
+              "lantern": 1,
+              "forge": 1,
+              "edge": 1,
+              "winter": 1,
+              "heart": 1,
+              "grail": 1,
+              "knock": 1,
+              "friend": 1,
+              "damage.body": -1,
+              "damage.mind": -1,
+              "lore": -1,
+              "influence": -1,
+              "weapon": -1,
+              "tool": -1,
+              "memory": -1,
+              "op": -1
+            }
+          }
+        }
+      ],
+      "linked": [
+        {
+          "id": "fight.seventeen.cycle.high"
+        },
+        {
+          "id": "fight.seventeen.cycle.med"
+        },
+        {
+          "id": "fight.seventeen.cycle.low"
+        }
+      ],
+      "warmup": 15
+    },
+    {
+      "id": "fight.seventeen.attack.failure.2",
+      "$extends": [
+        "fight.seventeen.attack.failure.1"
+      ],
+      "label": "Burning Notes",
+      "startdescription": "The threads of cold fire are so fine they seem to be nothing at all, yet they can touch the soul. When they pierce me, a part of what is inside me catches fire, and is then swallowed and made one with them.",
+      "requirements": {
+        "seventeen.attack.2": 1
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.failure.3",
+      "$extends": [
+        "fight.seventeen.attack.failure.1"
+      ],
+      "label": "The Blade of Dead Fire",
+      "startdescription": "The long blade wrought of that dead fire is unreal, and no weapon can touch it, yet its coldness is real enough—a part of my life it has already frozen and cut away.",
+      "requirements": {
+        "seventeen.attack.3": 1
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.failure.5",
+      "$extends": [
+        "fight.seventeen.attack.failure.1"
+      ],
+      "label": "Winter's Claw and Fang",
+      "startdescription": "The two wolves' forms are wrought of wind and snow and seem ready at any moment to disperse, yet their claws and fangs are keen as blades and their pelts tough as copper leaf; with all my strength I ward off the one, but the other drives its claw and fang into my flesh.",
+      "requirements": {
+        "seventeen.attack.5": 1
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.failure.6",
+      "$extends": [
+        "fight.seventeen.attack.failure.1"
+      ],
+      "label": "Turned to Amber",
+      "startdescription": "I escape the noose of the cold, but at a grievous cost: a part of my life is frozen by the Long Winter, like a gnat sealed in amber. Perhaps there is a way to thaw it, but for now, lest it hinder my movements, I can only cut away the frozen part.",
+      "requirements": {
+        "seventeen.attack.6": 1
+      }
+    },
+    {
+      "id": "fight.seventeen.attack.failure.7",
+      "$extends": [
+        "fight.seventeen.attack.failure.1"
+      ],
+      "label": "A Vestige of Life",
+      "startdescription": "For some reason the cold, ancient hatred does not wholly destroy me, but the part of my life it has taken is gone forever.",
+      "requirements": {
+        "seventeen.attack.7": 1
+      }
+    },
+    {
+      "id": "expel.nothing.seventeen.startup",
+      "actionid": "spit.moth",
+      "label": "It Fails!",
+      "startdescription": "These stores have spent all their heat and run dry.",
+      "warmup": 10,
+      "aspects": {
+        "fatiguing": 1,
+        "dissolution": 1
+      },
+      "linked": [
+        {
+          "id": "expel.nothing.seventeen.end"
+        }
+      ]
+    },
+    {
+      "id": "expel.nothing.seventeen.end",
+      "label": "It Fails!",
+      "effects": {
+        "memory": -99,
+        "influence": -99,
+        "op": -99
+      }
+    },
+    {
+      "id": "expel.friend.seventeen.startup",
+      "actionid": "spit.resuscitated",
+      "label": "<color=#003153><i>“It  Ends  Ill”</i></color>",
+      "startdescription": "These soldiers, by command, ran to a surely deadly end, and then they stood up again in the way I least care for…\n\n[Any ally committed to the battle of the Seventeenth Night will be slain and turned into Risen troops.]",
+      "warmup": 10,
+      "requirements": {
+        "friend": 1
+      },
+      "aspects": {
+        "killfoe": 1,
+        "killfriend": 1
+      },
+      "linked": [
+        {
+          "id": "expel.friend.seventeen.cycle"
+        }
+      ]
+    },
+    {
+      "id": "expel.friend.seventeen.cycle",
+      "label": "<color=#003153><i>“It  Ends  Ill”</i></color>",
+      "aspects": {
+        "makeresuscitatesoldier": 1
+      },
+      "linked": [
+        {
+          "id": "expel.friend.seventeen.end"
+        }
+      ]
+    },
+    {
+      "id": "expel.friend.seventeen.end",
+      "label": "<color=#003153><i>“It  Ends  Ill”</i></color>",
+      "aspects": {
+        "fatiguing": 1,
+        "dissolution": 1
+      },
+      "effects": {
+        "friend": -99
+      }
+    },
+    {
+      "id": "expel.opening.seventeen.startup",
+      "actionid": "spit.seventeen.opening",
+      "label": "A Crack in the Long Winter",
+      "startdescription": "The Resonance is the living body of winter and death; the super-cold that wreaths it and its ceaseless wind and snow can turn aside even the direct strike of guns. But this shelter of the Long Winter is by no means without its crack, above all after it moves. I will wait patiently for the chance to strike back.",
+      "warmup": 10,
+      "effects": {
+        "seventeen.opening": 1
+      }
+    }
+  ]
+}

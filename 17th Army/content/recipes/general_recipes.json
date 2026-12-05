@@ -1,75 +1,100 @@
 {
   "recipes": [
     {
+      "id": "produce.trauma.resuscitated",
+      "actionid": "despair.more",
+      "label": "<b>Tor   ment</b>",
+      "startdescription": "The Long Winter overflows from the blade with my every motion, gnawing at my body and all around me—<i>so cold</i>…",
+      "description": "The bitter torment carved a deep scar into my memory. I do not know what wielding it further will bring upon me, upon this war, and I am unwilling to recall how it felt to use.\n\n[The cavalry saber leaves you with a near-permanent mental wound.]",
+      "warmup": 15,
+      "effects": {
+        "trauma": 1
+      },
+      "extantreqs": {
+        "sobibor.here": -1
+      },
+      "furthermore": [
+        {
+          "aspects": {
+            "trauma.more": 1
+          }
+        }
+      ]
+    },
+    {
       "id": "recon.wasteland.ironeater.scouts.seventeen",
-      "$extends": ["recon.wasteland.ironeater.scouts"],
-      "label": "Search the Middle of Nowhere?",
-      "startdescription": "The army of the dead has slowed our pace, and the old wolf has vanished into the wilderness without a trace.\n\n[When the Resurgent Army appears in the 'Middle of Nowhere', the Ironeater cannot be found.]",
+      "$extends": [
+        "recon.wasteland.ironeater.scouts"
+      ],
+      "label": "Search the land of neither village nor shop?",
+      "startdescription": "The host of the dead slows our pace, and the old wolf has fled into the wilds, gone without a trace.\n\n[When Risen troops appear in the land of neither village nor shop, the Iron-Eater cannot be found.]",
       "extantreqs": {
         "faction.resuscitated": 1
       },
       "internaldeck": {
-          "spec": [
-            "nothing",
-            "nothing",
-            "nothing",
-            "op.time.dawn",
-            "op.time.noon",
-            "op.time.sunset",
-            "op.time.night",
-            "op.wolves",
-            "op.wolves",
-            "hindrance.snows",
-            "hindrance.snows",
-            "foe.resuscitated.undead",
-            "foe.resuscitated.undead",
-            "foe.resuscitated.soldier"
-          ],
-          "draws": 1,
-          "resetonexhaustion": true
+        "spec": [
+          "nothing",
+          "nothing",
+          "nothing",
+          "op.time.dawn",
+          "op.time.noon",
+          "op.time.sunset",
+          "op.time.night",
+          "op.wolves",
+          "op.wolves",
+          "hindrance.snows",
+          "hindrance.snows",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.soldier"
+        ],
+        "draws": 1,
+        "resetonexhaustion": true
       },
       "alt": [
-          {
-            "id": "uncover.enemy",
-            "additional": true,
-            "chance": 40
-          }
+        {
+          "id": "uncover.enemy",
+          "additional": true,
+          "chance": 40
+        }
       ]
     },
     {
       "id": "recon.wasteland.ironeater.seventeen",
-      "$extends": ["recon.wasteland.ironeater"],
-      "label": "Search the Middle of Nowhere?",
-      "startdescription": "The army of the dead has slowed our pace, and the old wolf has vanished into the wilderness without a trace.\n\n[When the Resurgent Army appears in the 'Middle of Nowhere', the Ironeater cannot be found.]",
+      "$extends": [
+        "recon.wasteland.ironeater"
+      ],
+      "label": "Search the land of neither village nor shop?",
+      "startdescription": "The host of the dead slows our pace, and the old wolf has fled into the wilds, gone without a trace.\n\n[When Risen troops appear in the land of neither village nor shop, the Iron-Eater cannot be found.]",
       "extantreqs": {
         "faction.resuscitated": 1
       },
       "internaldeck": {
-          "spec": [
-            "nothing",
-            "nothing",
-            "nothing",
-            "op.time.dawn",
-            "op.time.noon",
-            "op.time.sunset",
-            "op.time.night",
-            "op.wolves",
-            "op.wolves",
-            "hindrance.snows",
-            "hindrance.snows",
-            "foe.resuscitated.undead",
-            "foe.resuscitated.undead",
-            "foe.resuscitated.soldier"
-          ],
-          "draws": 1,
-          "resetonexhaustion": true
+        "spec": [
+          "nothing",
+          "nothing",
+          "nothing",
+          "op.time.dawn",
+          "op.time.noon",
+          "op.time.sunset",
+          "op.time.night",
+          "op.wolves",
+          "op.wolves",
+          "hindrance.snows",
+          "hindrance.snows",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.undead",
+          "foe.resuscitated.soldier"
+        ],
+        "draws": 1,
+        "resetonexhaustion": true
       },
       "alt": [
-          {
-            "id": "uncover.enemy",
-            "additional": true,
-            "chance": 40
-          }
+        {
+          "id": "uncover.enemy",
+          "additional": true,
+          "chance": 40
+        }
       ]
     },
     {
@@ -85,30 +110,118 @@
       }
     },
     {
+      "id": "produce.pillar.seventeen",
+      "actionId": "enemyaction.resuscitated.out",
+      "label": "A Century of Long Winter",
+      "startdescription": "This Long Winter has endured for a full hundred years, and the Hours await one who can bring it to an end…",
+      "description": "And so I must give my answer.",
+      "effects": {
+        "pillar.seventeen": 1
+      },
+      "extantreqs": {
+        "mission.seventeen.c": 1,
+        "mission.nunanna.c": 1
+      },
+      "maxexecutions": 1,
+      "warmup": 10
+    },
+    {
+      "id": "visit.shrinecolonel.contemplation",
+      "requirements$add": {
+        "pillar.seventeen": -1,
+        "mission.nunanna.b": -1,
+        "mission.seventeen.b": -1
+      }
+    },
+    {
+      "id": "visit.shrinecolonel.contemplation.nunanna",
+      "$extends": [
+        "visit.shrinecolonel.contemplation"
+      ],
+      "label": "Seeking the truth at the shrine of the Iron God",
+      "startdescription": "The wood-owl, an unobtrusive Named of the Struggle, commonly roosting in the unseen places of the shrine of the Hour of the Blade, has a nature fond of gossip; if I recount what I have seen and heard in the shrine of the Colonel, it is sure to pique their interest—of course, I had best bring a fitting reward as well.",
+      "description": "I heard an indistinct whispering from the shadows above, but in the end not a single many-winged one appeared.",
+      "requirements": {
+        "shrinecolonel": 1,
+        "contemplation": 1,
+        "promise": -1,
+        "mission.nunanna.b": 1
+      },
+      "alt": [
+        {
+          "id": "visit.shrinecolonel.contemplation.success.nunanna"
+        }
+      ]
+    },
+    {
+      "id": "visit.shrinecolonel.contemplation.success.nunanna",
+      "$extends": [
+        "visit.shrinecolonel.contemplation.success"
+      ],
+      "label": "A Many-Winged One’s Tidings",
+      "startdescription": "The sound of wings came from the shadows above me—a many-winged one descended to the altar to take my offering, its talons clicking on the stone. It filled its belly in the most graceful way it could manage. When its meal was done, it bade me come closer and whispered: “Killer of men, listen well—this is what we have seen and heard.”",
+      "description": "A many-winged one told me a tale of the past. I heard how the reverend Sister, time and again, tracked the Resonance’s trail; how time and again she saved those about to be swallowed by the Long Winter; and how time and again she made her futile attempts, only to grant her beloved rest. This is the last piece of the truth."
+    },
+    {
+      "id": "visit.shrinecolonel.contemplation.seventeen",
+      "$extends": [
+        "visit.shrinecolonel.contemplation"
+      ],
+      "label": "Seeking the truth at the shrine of the Iron God",
+      "startdescription": "The wood-owl, an unobtrusive Named of the Struggle, commonly roosting in the unseen places of the shrine of the Hour of the Blade, has a nature fond of gossip; if I recount what I have seen and heard in the shrine of the Colonel, it is sure to pique their interest—of course, I had best bring a fitting reward as well.",
+      "description": "I heard an indistinct whispering from the shadows above, but in the end not a single many-winged one appeared.",
+      "requirements": {
+        "shrinecolonel": 1,
+        "contemplation": 1,
+        "promise": -1,
+        "mission.seventeen.b": 1
+      },
+      "alt": [
+        {
+          "id": "visit.shrinecolonel.contemplation.success.seventeen"
+        }
+      ]
+    },
+    {
+      "id": "visit.shrinecolonel.contemplation.success.seventeen",
+      "$extends": [
+        "visit.shrinecolonel.contemplation.success"
+      ],
+      "label": "A Many-Winged One’s Tidings",
+      "startdescription": "The sound of wings came from the shadows above me—a many-winged one descended to the altar to take my offering, its talons clicking on the stone. It filled its belly in the most graceful way it could manage. When its meal was done, it bade me come closer and whispered: “Killer of men, listen well—this is what we have seen and heard.”",
+      "description": "A many-winged one told me a tale of the past. I heard how, a century ago at Białystok, a column of refugees was hunted down by Cossacks—how the column’s leader, one now no longer remembered, rose up in defiance until her throat was cut; and how she rose again amid the flames of the burning pyres, becoming that dread nightmare. This is the last piece of the truth."
+    },
+    {
       "id": "attackenemy.failure",
       "mutations$append": [
-          {
-            "filter": "foe.seventeen",
-            "mutate": "foe.braced",
-            "level": 1,
-            "additive": true
-          }
+        {
+          "filter": "foe.seventeen",
+          "mutate": "foe.braced",
+          "level": 1,
+          "additive": true
+        }
       ]
     },
     {
       "id": "edgelong.cycle",
       "effects$add": {
-          "husk": -99,
-          "foe.chasseur.reviving": -99,
-          "foe.resuscitated.soldier.reviving": -99,
-          "trauma": -99,
-          "influencewinter": -99
-      }
+        "husk": -99,
+        "foe.chasseur.reviving": -99,
+        "foe.resuscitated.soldier.reviving": -99,
+        "trauma": -99,
+        "influencewinter": -99
+      },
+      "alt": [
+        {
+          "id": "neutral.nunanna.withdraw.startup.edgelong",
+          "additional": true
+        }
+      ]
     },
     {
       "id": "conclusion.frienddetected",
       "aspects": {
-          "killmortal": 1
+        "killmortal": 1
       }
     },
     {
@@ -118,33 +231,273 @@
       }
     },
     {
-      "id": "braced.survived",
-      "aspects$add": {
-          "killseventeen": 1
+      "id": "attackenemy.lantern.overwhelm",
+      "requirements$add": {
+        "uqsniezana": -1
       }
     },
-
+    {
+      "id": "attackenemy.winter.overwhelm",
+      "requirements$add": {
+        "uqsniezana": -1
+      }
+    },
+    {
+      "id": "attackenemy.heart.overwhelm",
+      "requirements$add": {
+        "uqsniezana": -1
+      }
+    },
+    {
+      "id": "attackenemy.lantern",
+      "requirements$add": {
+        "uqsniezana": -1
+      }
+    },
+    {
+      "id": "attackenemy.winter",
+      "requirements$add": {
+        "uqsniezana": -1
+      }
+    },
+    {
+      "id": "attackenemy.heart",
+      "requirements$add": {
+        "uqsniezana": -1
+      }
+    },
+    {
+      "id": "enemy.cycle",
+      "extantreqs$add": {
+        "foe.nun": -1
+      }
+    },
+    {
+      "id": "communicate.camilla",
+      "alt$prepend": [
+        {
+          "id": "communicate.camilla.nunanna"
+        },
+        {
+          "id": "communicate.camilla.seventeen"
+        },
+        {
+          "id": "communicate.camilla.pillar.seventeen.promise"
+        },
+        {
+          "id": "communicate.camilla.pillar.seventeen"
+        }
+      ]
+    },
+    {
+      "id": "communicate.camilla.nunanna",
+      "label": "About that Sister…",
+      "startdescription": "“That reverend one—she is still trying to stop that thing,” said the Enemy of the Continent, a touch of wistfulness on her face. “A pity it is not something she can settle alone. I will not help her. I do not wish to be distracted by that thing while facing my great foe—and that thing is far less simple than it seems…”",
+      "description": "“If you are strong enough, then you should be able to help her. But I think you must consider well before deciding. Helping the Sister may succeed, yet it will also set that thing entirely against you—and should it come to that, you will pay a heavy price indeed. There is no shame in making your plans thoroughly and avoiding the enemies you cannot beat.”",
+      "requirements": {
+        "mission.nunanna.c": 1
+      },
+      "maxexecutions": 1,
+      "effects": {
+        "mem.calm": 1
+      }
+    },
+    {
+      "id": "communicate.camilla.seventeen",
+      "label": "About the nightmare on the battlefield…",
+      "startdescription": "“That thing,” the Enemy of the Continent’s expression grew grave, “I fear you have met the worst thing on the battlefield—a thing even I would not care to provoke, though perhaps my great foe is the exception, for he always loves a challenge. I have little counsel for you, but I know someone who might help…”",
+      "description": "“There is a reverend Sister who has long tracked that thing’s trail. She is one of the Undying who serve the Setting Sun; before ever I knew her, she was contriving to give that thing trouble. I would wager she would be glad to help you—only she seldom speaks to anyone. You must prove to her that you are a warrior strong enough, or that you have something to catch her interest.”",
+      "requirements": {
+        "mission.seventeen.c": 1
+      },
+      "maxexecutions": 1,
+      "effects": {
+        "mem.fear": 1
+      }
+    },
+    {
+      "id": "communicate.camilla.pillar.seventeen",
+      "label": "An act of reckless folly",
+      "startdescription": "“Such unwise conduct is no deed of the Chiliarch’s disciples; even the Golden General’s disciples would not be reckless enough to court death of their own will,” the Enemy of the Continent warned me sternly. “Now, put away your unrealistic fantasies, and before I lose patience, speak to me of something more worthwhile—it will be better for us both.”",
+      "description": "The Enemy of the Continent refused my proposal, and with that my plan was wholly undone—to challenge the Resonance on my own strength alone would only be to be crushed by it. I think I must re-plan the road before me.",
+      "requirements": {
+        "pillar.seventeen": 1,
+        "promise.blue": -1
+      },
+      "maxexecutions": 1
+    },
+    {
+      "id": "communicate.camilla.pillar.seventeen.promise",
+      "label": "A mighty aid",
+      "startdescription": "“I would almost take you for a disciple of the Golden General,” the Enemy of the Continent raised a brow; plainly she was startled by my aim. “A mortal challenging a Named of the Wolf? Even with that Sister to shelter you, it would be perilous—utterly. Of course, should you prevail, you would win vast glory; but I think it far likelier you would gain nothing and throw away your life for nothing. I urge you to weigh well whether such a gamble is worth it.”",
+      "description": "“You would have me as your aid?” Having heard my proposal, the Enemy of the Continent pondered for a few minutes, then laughed with relish: “To borrow the strength of the strong to fulfill your own ends—the Chiliarch would surely commend your scheming. Very well. I think my great foe would gladly accept this offer, and so shall I. But I must warn you beforehand: against a foe so mighty, neither I nor my great foe will hold back, nor spare the thought to shield you. Whether you can hold your ground in the fight and win glory at the last will rest with you alone. Now take this; when you challenge that thing, remember to sound it, and I will come at once.”",
+      "requirements": {
+        "pillar.seventeen": 1,
+        "promise.blue": 1
+      },
+      "maxexecutions": 1,
+      "effects": {
+        "local": -1,
+        "camilla.horn.seventeen": 1
+      }
+    },
+    {
+      "id": "contemplation.facechallenge",
+      "alt$prepend": [
+        {
+          "id": "contemplation.success.winterlantern"
+        }
+      ]
+    },
+    {
+      "id": "contemplation.success.winterlantern",
+      "label": "Understanding drawn from Silence and Wisdom",
+      "startdescription": "My dream boils as the truth is set free. An answer is taking shape…",
+      "description": "And so the riddle grew clear.",
+      "requirements": {
+        "needswinterlantern": 1,
+        "winter": "needswinterlantern",
+        "lantern": "needswinterlantern"
+      },
+      "aspects": {
+        "fatiguing": 1,
+        "ascend": 1
+      }
+    },
+    {
+      "id": "dreams.startup",
+      "alt$prepend": [
+        {
+          "id": "contemplation.pillar.seventeen"
+        },
+        {
+          "id": "contemplation.complete.seventeen"
+        },
+        {
+          "id": "contemplation.complete.nunanna"
+        },
+        {
+          "id": "contemplation.seventeen"
+        },
+        {
+          "id": "contemplation.nunanna"
+        }
+      ]
+    },
+    {
+      "id": "contemplation.pillar.seventeen",
+      "label": "The soldier’s reply?",
+      "startdescription": "Before sleep I shall listen to the cold wind’s howl and ponder my answer.",
+      "requirements": {
+        "pillar.seventeen": 1
+      },
+      "linked": [
+        {
+          "id": "contemplation.pillar.seventeen.finish"
+        },
+        {
+          "id": "contemplation.pillar.seventeen.wisdom",
+          "chance": 30
+        },
+        {
+          "id": "contemplation.pillar.seventeen.patience",
+          "chance": 50
+        },
+        {
+          "id": "contemplation.pillar.seventeen.cunning"
+        }
+      ]
+    },
+    {
+      "id": "contemplation.pillar.seventeen.finish",
+      "label": "The answer is given",
+      "startdescription": "I have made my choice; I have spoken my reply to the Long Winter. My fate already waits ahead—now it is time to embrace it.",
+      "requirements": {
+        "pillar.seventeen": 1,
+        "promise.blue": 1
+      }
+    },
+    {
+      "id": "contemplation.pillar.seventeen.wisdom",
+      "label": "Answer with wisdom?",
+      "startdescription": "A warrior should see through the mists of the battlefield and of the heart with his own eyes; and so I ask myself—do I need to stray from the road already chosen, for a yet more elusive goal? Do I hold enough power to support such over-reaching? Do I truly need to abandon my own mission and take up another’s? To choose the road already laid is no shame; perhaps that is the right decision.",
+      "effects": {
+        "wisdom": 1
+      }
+    },
+    {
+      "id": "contemplation.pillar.seventeen.patience",
+      "label": "Answer with patience?",
+      "startdescription": "The Colonel too knows the tongue of the Long Winter, and this signals another road—and now the chance to walk it seems to lie before me. First I must come to know better the secrets of silence and of ending; to that end I must understand more fully the people and things that stand for the Long Winter, and thereby win the recognition of the other Winter Hours. If all goes well, a trial and a charge await to fall upon me.",
+      "effects": {
+        "patience": 1
+      }
+    },
+    {
+      "id": "contemplation.pillar.seventeen.cunning",
+      "label": "Answer with cunning?",
+      "startdescription": "If I would hunt a great beast, I would bind its claws with snares, drain its strength with poison, and at last send a ball into its skull with the rifle. Now a great beast has bared its fangs at me and waits ahead—so where are my snares and my poison? Will my rifle pierce its hide? Only when all is made ready does the hunter commit his fate to the wild woods; so shall I do likewise.",
+      "effects": {
+        "cunning": 1
+      }
+    },
+    {
+      "id": "contemplation.complete.seventeen",
+      "label": "This far and no further?",
+      "startdescription": "This is all of it; I have restored the whole of the truth, and now I should be able to let one of those involved hear what I have to say.",
+      "requirements": {
+        "mission.seventeen.c": 1
+      }
+    },
+    {
+      "id": "contemplation.complete.nunanna",
+      "label": "This far and no further?",
+      "startdescription": "This is all of it; I have restored the whole of the truth, and now I should be able to let one of those involved hear what I have to say.",
+      "requirements": {
+        "mission.nunanna.c": 1
+      }
+    },
+    {
+      "id": "contemplation.seventeen",
+      "label": "No further than this?",
+      "startdescription": "The rest of the truth lies hidden where my dream cannot reach. I must seek other means—perhaps the help of some Hour, or the testimony of those who were there.\n\n[A chill-laced birdsong carries that far-off tale… perhaps you should use this intent elsewhere.]",
+      "requirements": {
+        "mission.seventeen.b": 1
+      }
+    },
+    {
+      "id": "contemplation.nunanna",
+      "label": "No further than this?",
+      "startdescription": "The rest of the truth lies hidden where my dream cannot reach. I must seek other means—perhaps the help of some Hour, or the testimony of those who were there.\n\n[A scout says something is amiss out in the field, perhaps traces left by the Sister… perhaps you should use this intent elsewhere.]",
+      "requirements": {
+        "mission.nunanna.b": 1
+      }
+    },
     {
       "id": "edgelong.attack.allies",
-      "slots$listedit": { 
-      "0$dictedit" : {
-        "required$add" : { "faction.resuscitated": 1 },
-        "forbidden": { "foe.seventeen": 1 }
+      "slots$listedit": {
+        "0$dictedit": {
+          "required$add": {
+            "faction.resuscitated": 1
+          },
+          "forbidden": {
+            "foe.seventeen": 1
+          }
         }
       },
       "aspects$add": {
-          "killresuscitated": 1
+        "killresuscitated": 1
       },
       "alt$prepend": [
-          {
-            "id": "edgelong.attack.allies.seventeen.pre",
-            "chance": 30
-          }
+        {
+          "id": "edgelong.attack.allies.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "edgelong.attack.allies.seventeen.pre",
-      "label": "Two terrible forces...",
+      "label": "Two dread powers…",
       "requirements": {
         "faction.resuscitated": 1,
         "foe.wilhelm": 1
@@ -156,39 +509,39 @@
         "wilhelm.seventeen": 1
       },
       "linked": [
-          {
-            "id": "edgelong.attack.allies.seventeen"
-          }
+        {
+          "id": "edgelong.attack.allies.seventeen"
+        }
       ]
     },
     {
       "id": "edgelong.attack.allies.seventeen",
-      "label": "Two terrible forces...",
-      "startdescription": "The War-Maker's actions have drawn the attention of that nightmare. Frost and flame are converging.",
+      "label": "Two dread powers…",
+      "startdescription": "The War-Maker’s move has drawn the nightmare’s heed; frost and flame are drawing together.",
       "slots": [
-          {
-            "id": "needsfoe",
-            "label": "The Seventeenth Night",
-            "required": {
-                "foe.seventeen": 1
-            },
-            "greedy": true
-          }
+        {
+          "id": "needsfoe",
+          "label": "Seventeenth Night",
+          "required": {
+            "foe.seventeen": 1
+          },
+          "greedy": true
+        }
       ],
       "linked": [
-          {
-            "id": "edgelong.attack.allies.seventeen.end.1"
-          },
-          {
-            "id": "edgelong.expel"
-          }
+        {
+          "id": "edgelong.attack.allies.seventeen.end.1"
+        },
+        {
+          "id": "edgelong.expel"
+        }
       ],
       "warmup": 10
     },
     {
       "id": "edgelong.attack.allies.seventeen.end.1",
-      "label": "Two terrible forces collide!",
-      "startdescription": "The nightmare attacks the War-Maker! Frost and flame clash violently, entwining without cease; the earth trembles from the struggle of these two powers. The armies of both sides flee in terror from their path, and those unable to escape are ground to dust in an instant.",
+      "label": "Two dread powers are colliding!",
+      "startdescription": "The nightmare set upon the War-Maker! Frost and flame clashed violently and would not part, and the earth trembled at the struggle of the two powers. The armies of both sides fled in dread from their lines of march, and all that could not flee was ground to dust in the blink of an eye.",
       "requirements": {
         "foe.seventeen": 1
       },
@@ -201,8 +554,8 @@
     },
     {
       "id": "edgelong.attack.allies.seventeen.end.2",
-      "label": "Flame against frost",
-      "startdescription": "The War-Maker roars and wields his flame, while the nightmare answers with death-bearing winds. The two terrible forces clash again and again, their sound drowning out even the roar of artillery. I believe the War-Maker is at a disadvantage; his flames are always quenched swiftly, but the resilience of a Long is beyond imagination. This battle may yet drag on, or the next clash may decide the victor.",
+      "label": "Flame against Frost",
+      "startdescription": "The War-Maker roared and wielded flame, and the nightmare answered with a cold wind freighted with death. The two dread powers slammed together again and again, a roar that even drowned out the salvo of cannon. I think the War-Maker is at a disadvantage—his kindled flames are ever swiftly quenched—yet the endurance of an Undying passes imagining. This fight may yet stall a while, or the next clash may decide it.",
       "warmup": 30,
       "linked": [
         {
@@ -212,8 +565,8 @@
     },
     {
       "id": "edgelong.attack.allies.seventeen.end.3",
-      "label": "The decisive blow?",
-      "startdescription": "The War-Maker drives the nightmare back once more, but this time he does not press his advantage; I see fierce flames erupt upon his body. With a stomp that cracks the earth, a fist wreathed in flame tears through the freezing wind around the nightmare like a falling star, and then a blinding flash precedes the thunderclap as vast steam swallows them both.",
+      "label": "The blow that decides it?",
+      "startdescription": "The War-Maker drove the nightmare back once more, but this time he did not press the advantage—I saw violent flame kindle upon his body. With a stamp that shook and split the earth, a fist wrapped in flame tore the cold wind wreathing the nightmare like a falling star, and then a blinding flash came before the report, and a great cloud of steam swallowed them both.",
       "warmup": 30,
       "linked": [
         {
@@ -223,8 +576,8 @@
     },
     {
       "id": "edgelong.attack.allies.seventeen.end",
-      "label": "Winter's victory",
-      "startdescription": "The steam is blown away and cooled by the wind, revealing the nightmare's form; it must have been weakened, yet it can still spread cold and death. The War-Maker is nowhere to be seen, but I believe he has only retreated for now. In any case, this battle is over, and we must continue to face the nightmare's harrying.",
+      "label": "Winter’s Victory",
+      "startdescription": "The steam was scattered and chilled by the cold wind, revealing the nightmare’s form—it must have been weakened, yet still it could spread cold and death. The War-Maker was nowhere to be seen, but I think he has only withdrawn for a time. In any case, this fight is over, and we must go on facing the nightmare’s harrying.",
       "effects": {
         "foe.wilhelm": -1
       },
@@ -232,87 +585,151 @@
         "zeroseventeen": 1
       },
       "achievements": [
-          "achievements.wilhelmseventeen"
+        "achievements.wilhelmseventeen"
       ],
       "warmup": 30
     },
-
+    {
+      "id": "braced.survived",
+      "aspects$add": {
+        "killseventeen": 1
+      }
+    },
     {
       "id": "edgelong.sergei.attack.allies",
-      "alt$prepend": [
-          {
-            "id": "edgelong.sergei.attack.seventeen"
+      "slots$listedit": {
+        "0$dictedit": {
+          "required$add": {
+            "neutral": 1
           }
+        }
+      },
+      "aspects$add": {
+        "killsummoned": 1,
+        "killresuscitated": 1
+      },
+      "alt$prepend": [
+        {
+          "id": "edgelong.sergei.attack.nunanna"
+        },
+        {
+          "id": "edgelong.sergei.attack.seventeen"
+        }
       ]
     },
     {
       "id": "edgelong.sergei.attack.seventeen",
-      "label": "The Blade-Long's terror",
+      "label": "The Undying of the Blade’s Horror",
       "requirements": {
-        "foe.seventeen": 1
+        "foe.seventeen": 1,
+        "foe.sergei": 1
       },
       "effects": {
         "sergei.seventeen": 1
       },
       "linked": [
-          {
-            "id": "edgelong.sergei.attack.seventeen.end"
-          }
+        {
+          "id": "edgelong.sergei.attack.seventeen.end"
+        }
       ]
     },
     {
       "id": "edgelong.sergei.attack.seventeen.end",
-      "label": "The Blade-Long's terror",
-      "startdescription": "The Cossack reins in sharply, staring in disbelief at the nightmare before him, then turns his horse and flees before the nightmare can set its sights on him.",
+      "label": "The Undying of the Blade’s Horror",
+      "startdescription": "The Cossack hauled hard on the reins and stared, doubtful and afraid, at the nightmare before him; then he wheeled his horse and fled in panic before the nightmare marked him as its next target.",
       "effects": {
         "foe.sergei": -1
       },
       "achievements": [
-          "achievements.sergeiseventeen"
+        "achievements.sergeiseventeen"
       ],
       "warmup": 30
     },
-
+    {
+      "id": "edgelong.sergei.attack.nunanna",
+      "label": "The Sister’s Fury",
+      "description": "“You damned she-wolf, how dare you go on with your foul deeds! How dare you face it and me again! How dare you!”",
+      "requirements": {
+        "uqsniezana": 1,
+        "foe.sergei": 1
+      },
+      "effects": {
+        "sergei.nunanna": 1
+      },
+      "linked": [
+        {
+          "id": "edgelong.sergei.attack.nunanna.end"
+        }
+      ]
+    },
+    {
+      "id": "edgelong.sergei.attack.nunanna.end",
+      "label": "A bitter fruit of days past",
+      "startdescription": "“This blow is for Sewentyński, this blow is for myself, and this one is for all that you have done!”",
+      "warmup": 10,
+      "linked": [
+        {
+          "id": "edgelong.sergei.attack.nunanna.finality"
+        }
+      ]
+    },
+    {
+      "id": "edgelong.sergei.attack.nunanna.finality",
+      "label": "The Iron-Eater’s defeat",
+      "startdescription": "The Sister swung the candelabrum in her hand; the first jet of flame drove the Iron-Eater back, the second forced him to raise his blade in defence, the third beat him from his horse. Wordless, the Iron-Eater picked up his saber and swung back into the saddle, and the Sister watched him go with hatred on her face.",
+      "effects": {
+        "foe.sergei": -1
+      },
+      "achievements": [
+        "achievements.sergeinunanna"
+      ],
+      "warmup": 30
+    },
     {
       "id": "ascendname.colonel",
       "ending": "",
       "linked": [
-          {
-            "id": "ascendname.colonel.resuscitated"
-          },
-          {
-            "id": "ascendname.colonel.normal"
-          }
-      ]
+        {
+          "id": "ascendname.colonel.resuscitated"
+        },
+        {
+          "id": "ascendname.colonel.normal"
+        }
+      ],
+      "warmup": 5
     },
     {
       "id": "obdurant.ending.high",
       "ending": "",
       "linked": [
-          {
-            "id": "obdurant.ending.high.resuscitated"
-          },
-          {
-            "id": "obdurant.ending.high.normal"
-          }
+        {
+          "id": "obdurant.ending.high.resuscitated"
+        },
+        {
+          "id": "obdurant.ending.high.normal"
+        }
       ]
     },
     {
       "id": "ascendname.colonel.resuscitated",
-      "$extends": ["ascendname.colonel"],
+      "$extends": [
+        "ascendname.colonel"
+      ],
       "extantreqs": {
-          "faction.resuscitated": 1
+        "uqseventeen": 1
       },
       "ending": "majorcolonelvictory",
       "achievements": [
-          "achievements.nameseventeen"
+        "achievements.nameseventeen"
       ],
       "linked": [],
       "warmup": 0
     },
     {
       "id": "ascendname.colonel.normal",
-      "$extends": ["ascendname.colonel"],
+      "$extends": [
+        "ascendname.colonel"
+      ],
       "extantreqs": {},
       "ending": "majorcolonelvictory",
       "achievements": [],
@@ -321,19 +738,23 @@
     },
     {
       "id": "obdurant.ending.high.resuscitated",
-      "$extends": ["obdurant.ending.high"],
+      "$extends": [
+        "obdurant.ending.high"
+      ],
       "extantreqs": {
-          "faction.resuscitated": 1
+        "uqseventeen": 1
       },
       "ending": "obdurant.high",
       "achievements": [
-          "achievements.nameseventeen"
+        "achievements.nameseventeen"
       ],
       "linked": []
     },
     {
       "id": "obdurant.ending.high.normal",
-      "$extends": ["obdurant.ending.high"],
+      "$extends": [
+        "obdurant.ending.high"
+      ],
       "extantreqs": {},
       "ending": "obdurant.high",
       "achievements": [],
@@ -342,17 +763,40 @@
     {
       "id": "find.side.camilla",
       "extantreqs$add": {
-          "faction.resuscitated": -1
+        "faction.resuscitated": -1
+      }
+    },
+    {
+      "id": "travelslot.takefriends",
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "faction.nun": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "travelslot.takefriends.sergei",
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "faction.nun": 1
+          }
+        }
       }
     },
     {
       "id": "travelslot.end",
       "linked": [
         {
+          "id": "travelslot.end.nunanna"
+        },
+        {
           "id": "travelslot.end.obdurant"
         }
       ],
-      "alt$prepend": [
+      "alt$append": [
         {
           "id": "delete.footprint",
           "additional": true
@@ -361,13 +805,13 @@
     },
     {
       "id": "travelslot.end.obdurant",
-      "label": "March outward",
-      "startdescription": "Behind us is war, and ahead is war.",
+      "label": "March Outward",
+      "startdescription": "War behind me, war before me.",
       "extantreqs": {
-          "obdurant.story": 1
+        "obdurant.story": 1
       },
       "effects": {
-          "footprint": 1
+        "footprint": 1
       },
       "tableLeather": "tablecover.obdurant",
       "alt": [
@@ -384,8 +828,8 @@
     {
       "id": "dream.seventeen.startup",
       "actionId": "dream.seventeen",
-      "label": "Dream of snow and wind",
-      "startdescription": "Tonight, I shall dream of something colder than winter itself.",
+      "label": "A dream of wind and snow",
+      "startdescription": "Tonight, I shall dream of something colder than the Long Winter.",
       "maxexecutions": 1,
       "warmup": 30,
       "effects": {
@@ -399,9 +843,9 @@
     },
     {
       "id": "dream.seventeen.end",
-      "label": "Dream of snow and wind",
-      "startdescription": "I walk alone through a blizzard; piano music sounds in the distance. The melody seeps through my skin, invades my veins, and freezes my blood and heartbeat together. I feel my consciousness dragged downward by an icy hand...\n\nThen I see a frost-covered window, and outside it a dark figure. The figure writes five Roman numerals on the pane with withered fingers:\n\n<b><i>“IV VII X XIV XVII”</i></b>",
-      "description": "When I wake, my face is grim – those same numbers appear on the window before me.",
+      "label": "A dream of wind and snow",
+      "startdescription": "I walked alone amid the blizzard, and from afar came the sound of a piano; the melody seeped in through my skin and crept along my veins into my heart, until it froze my blood and my heartbeat alike. I felt my consciousness dragged down by a cold hand, down…\n\nThen I saw a frost-rimed window, and beyond it a dark figure, who with gaunt fingers wrote five Roman numerals on the pane:\n\n<b><i>“IV VII X XIV XVII”</i></b>",
+      "description": "When I woke, my face went very pale—for those same numerals stood upon the window before me as well.",
       "maxexecutions": 1,
       "burnimage": "dreamaboutseventeen",
       "effects": {
@@ -412,46 +856,46 @@
     {
       "id": "delete.footprint",
       "actionId": "spit.moth",
-      "label": "Vanishing tracks",
-      "startdescription": "After entering the Invisible Lake, I look back and see only an empty snowfield. All traces we left have vanished, as if we had never passed this way.",
+      "label": "Vanished tracks",
+      "startdescription": "After entering the lake that may not be seen, I looked back and saw only a featureless stretch of snow. Every trace we had left was gone, as though we had never passed this way at all.",
       "extantreqs": {
         "lake.vision": 1
       },
       "maxexecutions": 1,
       "slots": [
-          {
-            "id": "needsally",
-            "label": "Footprints",
-            "required": {
-                "footprint": 1
-            },
-            "consumes": true,
-            "greedy": true
-          }
+        {
+          "id": "needsally",
+          "label": "Footprints",
+          "required": {
+            "footprint": 1
+          },
+          "consumes": true,
+          "greedy": true
+        }
       ],
       "warmup": 10
     },
     {
       "id": "produce.seventeen.reviving",
       "actionId": "enemyaction.resuscitated.reviving",
-      "label": "The Chill Subsides",
-      "startdescription": "The chill that envelops the battlefield has weakened, but not dispersed. It will not be long before that dread thing returns. Whatever else we must do, we must hasten.",
+      "label": "The chill lessens",
+      "startdescription": "The chill that hemmed in the field has lessened but not dispersed. It will not be long before that dread thing returns—whatever else is to be done, we must quicken our pace.",
       "slots": [
-          {
-            "id": "needsally",
-            "label": "Enemy forces",
-            "required": {
-                "foe.resuscitated.seventeen.17": 1
-            },
-            "forbidden": {
-                "exhausted": 1,
-                "wounded": 1,
-                "damaged": 1,
-                "remnant": 1,
-                "hired": 1
-            },
-            "greedy": true
-          }
+        {
+          "id": "needsally",
+          "label": "Enemy Force",
+          "required": {
+            "foe.resuscitated.seventeen.17": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "remnant": 1,
+            "hired": 1
+          },
+          "greedy": true
+        }
       ],
       "linked": [
         {
@@ -462,150 +906,253 @@
     },
     {
       "id": "produce.seventeen.reviving.end",
-      "label": "The Chill Subsides",
-      "startdescription": "He is back. He has returned from hell.",
+      "label": "The chill lessens",
+      "startdescription": "He has come back. He has come back from hell.",
       "effects": {
         "foe.resuscitated.seventeen.17": -1,
         "foe.resuscitated.seventeen.3": 1
+      },
+      "purge": {
+        "wilhelm.seventeen": 99
+      }
+    },
+    {
+      "id": "produce.winterwolf.reviving",
+      "actionId": "enemyaction.resuscitated.reviving",
+      "label": "Driven off for a time",
+      "startdescription": "A Named is not easily driven out; the piercing chill still lingers over the field. Soon he will return—can we do anything more?",
+      "slots": [
+        {
+          "id": "needsally",
+          "label": "Enemy Force",
+          "required": {
+            "foe.winterwolf.reviving": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "remnant": 1,
+            "hired": 1
+          },
+          "greedy": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "produce.winterwolf.reviving.end"
+        }
+      ],
+      "warmup": 200
+    },
+    {
+      "id": "produce.winterwolf.reviving.end",
+      "label": "Driven off for a time",
+      "startdescription": "The wind and snow swelled suddenly to a great fury, as before. He has come back—the dread Named is back upon the field.",
+      "effects": {
+        "foe.winterwolf.reviving": -1,
+        "foe.winterwolf": 1
       }
     },
     {
       "id": "arrive.marinette",
       "haltverb$add": {
-        "enemyaction.resuscitated.*": 99
+        "enemyaction.resuscitated.*": 99,
+        "neutralaction.*": 99
       }
     },
     {
       "id": "arrive.marinette.whilehiding",
       "haltverb$add": {
-        "enemyaction.resuscitated.*": 99
+        "enemyaction.resuscitated.*": 99,
+        "neutralaction.*": 99
       }
     },
     {
       "id": "travel.sobibor.haltverbs",
       "haltverb$add": {
-        "enemyaction.resuscitated.*": 99
+        "enemyaction.resuscitated.*": 99,
+        "neutralaction.*": 99
       }
     },
     {
       "id": "duel.countdown.success.stopverbs",
       "haltverb$add": {
-        "enemyaction.resuscitated.*": 99
+        "enemyaction.resuscitated.*": 99,
+        "neutralaction.*": 99
       }
     },
     {
       "id": "duel.countdown.success.stopverbs.proterant",
       "haltverb$add": {
-        "enemyaction.resuscitated.*": 99
+        "enemyaction.resuscitated.*": 99,
+        "neutralaction.*": 99
       }
     },
     {
       "id": "travelling.cycle.complete.haltverbs",
       "haltverb$add": {
-        "enemyaction.resuscitated.*": 99
+        "enemyaction.resuscitated.*": 99,
+        "neutralaction.*": 99
       }
     },
     {
       "id": "travelling.cycle.haltverbs",
       "haltverb$add": {
-        "enemyaction.resuscitated.*": 99
+        "enemyaction.resuscitated.*": 99,
+        "neutralaction.*": 99
       }
     },
     {
       "id": "travel.sobibor.purge",
       "deleteverb$add": {
-        "enemyaction.resuscitated.*": 99
+        "enemyaction.resuscitated.*": 99,
+        "neutralaction.*": 99
+      },
+      "purge$add": {
+        "faction.nun": 99,
+        "foe.seventeen": 99,
+        "seventeen.debilitation": 99,
+        "sergei.behurted": 99,
+        "wilhelm.behurted": 99,
+        "camilla.behurted": 99,
+        "sergei.attack": 99,
+        "wilhelm.attack": 99,
+        "camilla.attack": 99
       }
     },
     {
       "id": "travelling.cycle.complete.purge",
       "deleteverb$add": {
-        "enemyaction.resuscitated.*": 99
+        "enemyaction.resuscitated.*": 99,
+        "neutralaction.*": 99
+      },
+      "purge$add": {
+        "faction.nun": 99,
+        "foe.seventeen": 99,
+        "seventeen.debilitation": 99,
+        "sergei.behurted": 99,
+        "wilhelm.behurted": 99,
+        "camilla.behurted": 99,
+        "sergei.attack": 99,
+        "wilhelm.attack": 99,
+        "camilla.attack": 99
       }
     },
     {
       "id": "travelling.cycle.purge",
       "deleteverb$add": {
-        "enemyaction.resuscitated.*": 99
+        "enemyaction.resuscitated.*": 99,
+        "neutralaction.*": 99
+      },
+      "purge$add": {
+        "faction.nun": 99,
+        "foe.seventeen": 99,
+        "seventeen.debilitation": 99,
+        "sergei.behurted": 99,
+        "wilhelm.behurted": 99,
+        "camilla.behurted": 99,
+        "sergei.attack": 99,
+        "wilhelm.attack": 99,
+        "camilla.attack": 99
       }
     },
     {
       "id": "exile.begin.weakenenemy",
-      "slots$listedit": { 
-        "0$dictedit" : {
-          "forbidden$add" : { "foe.unassailable": 1 }
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "foe.unassailable": 1
           }
         }
+      }
     },
     {
-	    "id": "weakenenemies.detect",
-      "slots$listedit": { 
-        "0$dictedit" : {
-          "forbidden$add" : { "foe.unassailable": 1, "faction.resuscitated": 1 }
+      "id": "weakenenemies.detect",
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "foe.unassailable": 1,
+            "faction.resuscitated": 1
           }
         }
+      }
     },
     {
-	    "id": "doubleattack.1.startup",
-      "slots$listedit": { 
-        "0$dictedit" : {
-          "forbidden$add" : { "faction.resuscitated": 1 }
+      "id": "doubleattack.1.startup",
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "faction.resuscitated": 1
           }
         }
+      }
     },
     {
-	    "id": "doubleattack.2.startup",
-      "slots$listedit": { 
-        "0$dictedit" : {
-          "forbidden$add" : { "faction.resuscitated": 1 }
+      "id": "doubleattack.2.startup",
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "faction.resuscitated": 1
           }
         }
+      }
     },
     {
-	    "id": "singleattack.startup",
-      "slots$listedit": { 
-        "0$dictedit" : {
-          "forbidden$add" : { "faction.resuscitated": 1 }
+      "id": "singleattack.startup",
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "faction.resuscitated": 1
           }
         }
+      }
     },
     {
-	    "id": "lake.singleattack.startup",
-      "slots$listedit": { 
-        "0$dictedit" : {
-          "forbidden$add" : { "faction.resuscitated": 1 }
+      "id": "lake.singleattack.startup",
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "faction.resuscitated": 1
           }
         }
+      }
     },
     {
-	    "id": "destroysupplies.startup",
-      "slots$listedit": { 
-        "0$dictedit" : {
-          "forbidden$add" : { "faction.resuscitated": 1 }
+      "id": "destroysupplies.startup",
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "faction.resuscitated": 1
           }
         }
+      }
     },
     {
-	    "id": "hide.startup",
-      "slots$listedit": { 
-        "0$dictedit" : {
-          "forbidden$add" : { "faction.resuscitated": 1 }
+      "id": "hide.startup",
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "faction.resuscitated": 1
           }
         }
+      }
     },
     {
-	    "id": "infrastructure.startup",
-      "slots$listedit": { 
-        "0$dictedit" : {
-          "forbidden$add" : { "faction.resuscitated": 1 }
+      "id": "infrastructure.startup",
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "faction.resuscitated": 1
           }
         }
+      }
     },
     {
       "id": "attackenemy.needsedgeforgewinter.overwhelm",
       "actionid": "operate",
-      "label": "Plan an overwhelming attack with a pushing tactic",
-      "startdescription": "We shall destroy the enemy's resistance with patience, fire and force. Let them try to withstand that.",
+      "label": "Plan an overwhelming assault with advancing tactics",
+      "startdescription": "With patience, flame, and strength we will shatter the Enemy’s resistance. Let them see how they can withstand us.",
       "requirements": {
         "foe": 1,
         "provisions": 1,
@@ -629,8 +1176,8 @@
     {
       "id": "attackenemy.needsedgeforgewinter",
       "actionid": "operate",
-      "label": "Plan an attack with a pushing tactic",
-      "startdescription": "Talk is over. Now it is time to push the line and pressure the enemy.",
+      "label": "Plan an assault with advancing tactics",
+      "startdescription": "So much for talk. Now it is time to advance the line and press the Enemy.",
       "requirements": {
         "foe": 1,
         "provisions": 1,
@@ -657,8 +1204,8 @@
     {
       "id": "attackenemy.needsforgewinter.overwhelm",
       "actionid": "operate",
-      "label": "Plan an overwhelming attack with a dual tactic",
-      "startdescription": "Forge and Winter are the cold dawn. Let them try to withstand that.",
+      "label": "Plan an overwhelming assault with twofold tactics",
+      "startdescription": "The Forge and the Winter are the chill dawn. Let them see how they can withstand us.",
       "requirements": {
         "foe": 1,
         "provisions": 1,
@@ -685,8 +1232,8 @@
     {
       "id": "attackenemy.needsforgewinter",
       "actionid": "operate",
-      "label": "Plan an attack with a dual tactic",
-      "startdescription": "Talk is over. Pragmatism and patience will bring us victory.",
+      "label": "Plan an assault with twofold tactics",
+      "startdescription": "So much for talk. Pragmatism and patience will win us the victory.",
       "requirements": {
         "foe": 1,
         "provisions": 1,
@@ -713,30 +1260,30 @@
     {
       "id": "attackenemy.edgewinter.overwhelm",
       "linked$prepend": [
-          {
-            "id": "attackenemy.success.undead"
-          }
+        {
+          "id": "attackenemy.success.undead"
+        }
       ]
     },
     {
       "id": "attackenemy.edgewinter",
       "linked": [
-          {
-            "id": "attackenemy.complicate",
-            "chance": 30
-          },
-          {
-            "id": "attackenemy.success.undead"
-          },
-          {
-            "id": "attackenemy.success"
-          }
+        {
+          "id": "attackenemy.complicate",
+          "chance": 30
+        },
+        {
+          "id": "attackenemy.success.undead"
+        },
+        {
+          "id": "attackenemy.success"
+        }
       ]
     },
     {
       "id": "attackenemy.success.undead",
       "label": "Victory!",
-      "startdescription": "For them, war never ended. We cannot soothe them, only break them as enemies. Yet we can do one last thing for these wandering sufferers: release them from this agonising march.",
+      "startdescription": "For them the war has never ended; we have no way to soothe them and can only break them as we would enemies. Yet one last thing we can still do for these wandering sufferers—to free them from this march of misery.",
       "aspects": {
         "dissolution": 1,
         "fatiguing": 1
@@ -748,7 +1295,7 @@
     {
       "id": "attackenemy.success.wreckage",
       "label": "Victory!",
-      "startdescription": "The armour cries out its last lament in the fire, and then the prayer banishes it utterly from the mortal world.",
+      "startdescription": "The armour gave one last wail in the fierce fire, and then the prayer drove it wholly from the mortal world.",
       "aspects": {
         "dissolution": 1,
         "fatiguing": 1
@@ -760,17 +1307,17 @@
     {
       "id": "banish.soldier.knockwinter",
       "actionid": "operate",
-      "label": "Annihilate the last remnants of the enemy",
-      "startdescription": "Sometimes, you need to tell someone twice.",
-      "description": "They are dead – this time, they will not rise again.",
+      "label": "Annihilate the Enemy’s last remnant",
+      "startdescription": "Sometimes you have to say a thing to someone twice.",
+      "description": "They are dead—and this time, they will not rise again.",
       "requirements": {
-          "foe.resuscitated.soldier.reviving": 1,
-          "knock": 6,
-          "winter": 6
+        "foe.resuscitated.soldier.reviving": 1,
+        "knock": 6,
+        "winter": 6
       },
       "aspects": {
-          "promotionto_d_knock": 1,
-          "fatiguing": 1
+        "promotionto_d_knock": 1,
+        "fatiguing": 1
       },
       "craftable": true,
       "warmup": 30
@@ -778,17 +1325,17 @@
     {
       "id": "banish.soldier.winterheart",
       "actionid": "operate",
-      "label": "Annihilate the last remnants of the enemy",
-      "startdescription": "Sometimes, you need to tell someone twice.",
-      "description": "They are dead – this time, they will not rise again.",
+      "label": "Annihilate the Enemy’s last remnant",
+      "startdescription": "Sometimes you have to say a thing to someone twice.",
+      "description": "They are dead—and this time, they will not rise again.",
       "requirements": {
-          "foe.resuscitated.soldier.reviving": 1,
-          "heart": 6,
-          "winter": 6
+        "foe.resuscitated.soldier.reviving": 1,
+        "heart": 6,
+        "winter": 6
       },
       "aspects": {
-          "promotionto_d_heart": 1,
-          "fatiguing": 1
+        "promotionto_d_heart": 1,
+        "fatiguing": 1
       },
       "craftable": true,
       "warmup": 30
@@ -796,17 +1343,17 @@
     {
       "id": "banish.soldier.winterlantern",
       "actionid": "operate",
-      "label": "Annihilate the last remnants of the enemy",
-      "startdescription": "Sometimes, you need to tell someone twice.",
-      "description": "They are dead – this time, they will not rise again.",
+      "label": "Annihilate the Enemy’s last remnant",
+      "startdescription": "Sometimes you have to say a thing to someone twice.",
+      "description": "They are dead—and this time, they will not rise again.",
       "requirements": {
-          "foe.resuscitated.soldier.reviving": 1,
-          "lantern": 6,
-          "winter": 6
+        "foe.resuscitated.soldier.reviving": 1,
+        "lantern": 6,
+        "winter": 6
       },
       "aspects": {
-          "promotionto_d_lantern": 1,
-          "fatiguing": 1
+        "promotionto_d_lantern": 1,
+        "fatiguing": 1
       },
       "craftable": true,
       "warmup": 30
@@ -814,19 +1361,20 @@
     {
       "id": "banish.seventeen.lanternknock",
       "actionid": "operate",
-      "label": "Annihilate the last remnants of the enemy",
-      "startdescription": "The power of light and opening is ready. Now is the time to expel that dreadful thing from this world, though we all know it will not be rid of forever.",
+      "label": "Annihilate the Enemy’s last remnant",
+      "startdescription": "The light and the power of the Unbarred are ready; now it is time to drive that dread thing out of this world, though every one of us knows we cannot be rid of it forever.",
       "requirements": {
-          "weaknesslanternknock": 1,
-          "knock": 12,
-          "lantern": 12
+        "weaknesslanternknock": 1,
+        "knock": 12,
+        "lantern": 12,
+        "melody.requiem.active": -1
       },
       "aspects": {
-          "killfoe": 1,
-          "fatiguing": 1
+        "killfoe": 1,
+        "fatiguing": 1
       },
       "achievements": [
-          "achievements.killseventeen"
+        "achievements.killseventeen"
       ],
       "craftable": true,
       "warmup": 30
@@ -834,10 +1382,13 @@
     {
       "id": "defend.opportunity",
       "alt$append": [
-        {			
+        {
+          "id": "defend.exorcism"
+        },
+        {
           "id": "defend.forgewinter"
         },
-        {			
+        {
           "id": "defend.edgeforgewinter"
         }
       ]
@@ -845,85 +1396,162 @@
     {
       "id": "defend.aerial",
       "linked$prepend": [
-          {
-            "id": "foe.impact.attack"
-          }
+        {
+          "id": "foe.impact.attack"
+        }
       ]
     },
     {
       "id": "foe.impact.attack",
-      "label": "Impact!",
-      "startdescription": "The attack of the iron wing is unstoppable; we can only choose whom to sacrifice.",
+      "label": "Charge!",
+      "startdescription": "The assault of those iron wings is unstoppable; all we can choose is whom to sacrifice.",
       "requirements": {
-          "foe.impact": 1
+        "foe.impact": 1
       },
       "aspects": {
-          "makecasualty": 1
+        "makecasualty": 1
       }
     },
     {
+      "id": "defend.opportunity.seventeen.pre.first",
+      "label": "The Seventeenth Night Attacks!",
+      "maxexecutions": 1,
+      "linked": [
+        {
+          "id": "defend.opportunity.seventeen"
+        }
+      ]
+    },
+    {
       "id": "defend.opportunity.seventeen",
-      "$extends": ["defend.opportunity"],
-      "startdescription": "I exchanged a glance with that thing that only wears human shape, and then I knew: <b><i>I am in trouble</i></b>.\n\n[You may commit two cards, and you must meet any one threshold of the enemy to defend successfully; if defence fails, gain <i>a debility</i> and <i>a mental wound</i>]",
+      "$extends": [
+        "defend.opportunity"
+      ],
+      "startdescription": "I met the gaze of that something which had only the shape of a man, and in that moment I knew, <b><i>I am in trouble</i></b>.\n\n[You may commit two cards, and you must reach one of the Enemy’s thresholds to defend successfully; should the defence fail, you will gain <i>a disablement</i> and <i>a mental wound</i>]",
       "slots": [
-          {
-            "id": "needsresponse1",
-            "label": "Defence",
-            "required": {
-                "edge": 1,
-                "winter": 1,
-                "heart": 1,
-                "grail": 1,
-                "moth": 1,
-                "lantern": 1,
-                "forge": 1,
-                "knock": 1
-            },
-            "forbidden": {
-                "exhausted": 1,
-                "wounded": 1,
-                "damaged": 1
-            }
+        {
+          "id": "needsresponse1",
+          "label": "Defence",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
           },
-          {
-            "id": "needsresponse2",
-            "label": "Defence",
-            "required": {
-                "edge": 1,
-                "winter": 1,
-                "heart": 1,
-                "grail": 1,
-                "moth": 1,
-                "lantern": 1,
-                "forge": 1,
-                "knock": 1
-            },
-            "forbidden": {
-                "exhausted": 1,
-                "wounded": 1,
-                "damaged": 1
-            }
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1
           }
+        },
+        {
+          "id": "needsresponse2",
+          "label": "Defence",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1
+          }
+        }
+      ],
+      "alt$prepend": [
+        {
+          "id": "fight.seventeen.startup"
+        },
+        {
+          "id": "spit.mission.seventeen.startup",
+          "additional": true
+        }
+      ]
+    },
+    {
+      "id": "defend.opportunity.winterwolf",
+      "$extends": [
+        "defend.opportunity"
+      ],
+      "startdescription": "A terror clenched my heart, my instincts rang every alarm; from the fire that had lost its warmth I glimpsed the shadow of that dread thing, <b><i>we are about to be in trouble</i></b>.\n\n[You may commit two cards, and you must reach one of the Enemy’s thresholds to defend successfully; should the defence fail, you will gain <i>a disablement</i> and <i>a mental wound</i>]",
+      "slots": [
+        {
+          "id": "needsresponse1",
+          "label": "Defence",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1
+          }
+        },
+        {
+          "id": "needsresponse2",
+          "label": "Defence",
+          "required": {
+            "edge": 1,
+            "winter": 1,
+            "heart": 1,
+            "grail": 1,
+            "moth": 1,
+            "lantern": 1,
+            "forge": 1,
+            "knock": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1
+          }
+        }
+      ],
+      "alt$prepend": [
+        {
+          "id": "spit.mission.seventeen.startup",
+          "additional": true
+        }
       ]
     },
     {
       "id": "attack.conclude",
       "linked$prepend": [
-          {
-            "id": "attack.resuscitated.killed.seventeen"
-          },
-          {
-            "id": "foe.lethal.kill"
-          },
-          {
-            "id": "attack.resuscitated.killed"
-          }
+        {
+          "id": "attack.resuscitated.killed.winterwolf"
+        },
+        {
+          "id": "attack.resuscitated.killed.seventeen"
+        },
+        {
+          "id": "foe.lethal.kill"
+        },
+        {
+          "id": "attack.resuscitated.killed"
+        }
       ]
     },
     {
       "id": "attack.resuscitated.killed",
       "label": "The chill spreads",
-      "startdescription": "The dead have overrun our positions; fallen comrades rise and join their ranks. We must fall back and prepare for the consequences of defeat.",
+      "startdescription": "The dead have stepped over our lines; the fallen allies rise one after another to join their ranks. We must fall back and prepare to face the bitter consequences of defeat.",
       "requirements": {
         "faction.resuscitated": 1
       },
@@ -932,9 +1560,46 @@
       }
     },
     {
+      "id": "attack.resuscitated.killed.winterwolf",
+      "label": "The Long Winter’s harvest",
+      "startdescription": "Heaven knows how I am not yet dead.",
+      "requirements": {
+        "foe.winterwolf": 1
+      },
+      "aspects": {
+        "killfriend": 1
+      },
+      "linked": [
+        {
+          "id": "attack.resuscitated.killed.winterwolf.end"
+        }
+      ]
+    },
+    {
+      "id": "attack.resuscitated.killed.winterwolf.end",
+      "label": "The Long Winter’s harvest",
+      "startdescription": "Heaven knows how I am not yet dead.",
+      "aspects": {
+        "makeresuscitatesoldier": 1
+      },
+      "effects": {
+        "trauma": 1
+      },
+      "internaldeck": {
+        "spec": [
+          "debilitation.eye",
+          "debilitation.hand",
+          "debilitation.leg",
+          "debilitation.ear"
+        ],
+        "draws": 1,
+        "resetonexhaustion": true
+      }
+    },
+    {
       "id": "attack.resuscitated.killed.seventeen",
-      "label": "Winter's harvest",
-      "startdescription": "Heaven knows how I am still alive.",
+      "label": "The Long Winter’s harvest",
+      "startdescription": "Heaven knows how I am not yet dead.",
       "requirements": {
         "foe.seventeen": 1
       },
@@ -949,8 +1614,8 @@
     },
     {
       "id": "attack.resuscitated.killed.seventeen.end",
-      "label": "Winter's harvest",
-      "startdescription": "Heaven knows how I am still alive.",
+      "label": "The Long Winter’s harvest",
+      "startdescription": "Heaven knows how I am not yet dead.",
       "aspects": {
         "makeresuscitatesoldier": 1
       },
@@ -958,20 +1623,20 @@
         "trauma": 1
       },
       "internaldeck": {
-          "spec": [
-            "debilitation.eye",
-            "debilitation.hand",
-            "debilitation.leg",
-            "debilitation.ear"
-          ],
-          "draws": 1,
-          "resetonexhaustion": true
+        "spec": [
+          "debilitation.eye",
+          "debilitation.hand",
+          "debilitation.leg",
+          "debilitation.ear"
+        ],
+        "draws": 1,
+        "resetonexhaustion": true
       }
     },
     {
       "id": "enemy.resuscitated.attack.german.victory.1",
-      "label": "A chilling attack!",
-      "startdescription": "The army of the dead grows... this is not good.",
+      "label": "A Freezing Strike!",
+      "startdescription": "The host of the dead has grown… this is no good thing.",
       "aspects": {
         "makeresuscitatesoldier": 1
       }
@@ -989,510 +1654,536 @@
       }
     },
     {
-      "id": "defend.forgewinter",
-      "$extends" : ["defend.aerial"],
+      "id": "defend.exorcism",
+      "$extends": [
+        "defend.aerial"
+      ],
+      "label": "The End made manifest",
+      "startdescription": "A cold flame burns upon the candelabrum, portending a sorrowful end; this cold flame can quench dead fire, and can bring what has crawled up from dust back to dust. These undead seem not yet ready to meet their end, and so they dare not touch the halo the candlelight casts.",
       "requirements": {
-          "needsforgewinter": 1,
-          "forge": "needsforgewinter",
-          "winter": "needsforgewinter"
-        }
+        "nun.exorcism": "foesummond",
+        "foesummond": 1,
+        "wolfname": -1
+      }
+    },
+    {
+      "id": "defend.forgewinter",
+      "$extends": [
+        "defend.aerial"
+      ],
+      "requirements": {
+        "needsforgewinter": 1,
+        "forge": "needsforgewinter",
+        "winter": "needsforgewinter"
+      }
     },
     {
       "id": "defend.edgeforgewinter",
-      "$extends" : ["defend.aerial"],
+      "$extends": [
+        "defend.aerial"
+      ],
       "requirements": {
-          "needsedgeforgewinter": 1,
-          "edge": "needsedgeforgewinter"
-        },
+        "needsedgeforgewinter": 1,
+        "edge": "needsedgeforgewinter"
+      },
       "grandreqs": {
-          "[forge] - {[needsedgeforgewinter] / 2}": 0,
-          "[winter] - {[needsedgeforgewinter] / 2}": 0
-        }
+        "[forge] - {[needsedgeforgewinter] / 2}": 0,
+        "[winter] - {[needsedgeforgewinter] / 2}": 0
+      }
     },
     {
       "id": "encounternative.lucky",
       "alt": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.special",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.aerial",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.ap",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.edge",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.winter",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.heart",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.grail",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.moth",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.lantern",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.forge",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.knock",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.forgemoth",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.edgelantern",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.edgewinter",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.edgeforge",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.knocklantern",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.forgeheart",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.winterlantern",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.edgeknock",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.edgeheart",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.edgegrail",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.winterheart",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "respondnative.lanternheart",
-      "alt$prepend": [
-          {
-            "id": "detectadditional.seventeen.pre",
-            "chance": 50
-          },
-          {
-            "id": "detectadditional.side.seventeen.pre",
-            "chance": 30
-          }
+      "alt$append": [
+        {
+          "id": "detectadditional.seventeen.pre",
+          "chance": 50
+        },
+        {
+          "id": "detectadditional.side.seventeen.pre",
+          "chance": 30
+        }
       ]
     },
     {
       "id": "detectadditional.seventeen.pre",
       "label": "A shifting battlefield?",
-      "startdescription": "Bad weather, patrolling enemies, things behind the veil – the situation can change in an instant.\n\n[Before each obstacle of the target itself, check if any other enemy or obstacle is present on the field. If so, a random enemy or obstacle becomes a new obstacle for the target.]",
+      "startdescription": "Grim weather, Enemy on patrol, things behind the Veil—a turn of the battle needs but a moment.\n\n[Before each of the target’s own obstacles, it is checked once whether any other Enemy or obstacle is present on the field. If so, a random Enemy or obstacle becomes a new obstacle for the target.]",
       "requirements": {
-          "main": 1
+        "main": 1
       },
       "grandReqs": {
         "[progression] == 1": 1
       },
       "tablereqs": {
-          "foe.seventeen": 1
+        "foe.seventeen": 1
       },
       "effects": {
-          "progression": 1,
-          "foe": -99,
-          "hindrance": -99
+        "progression": 1,
+        "foe": -99,
+        "hindrance": -99
       },
       "linked": [
-          {
-            "id": "detectadditional.seventeen"
-          }
+        {
+          "id": "detectadditional.seventeen"
+        }
       ]
     },
     {
       "id": "detectadditional.side.seventeen.pre",
       "label": "A shifting battlefield?",
-      "startdescription": "Bad weather, patrolling enemies, things behind the veil – the situation can change in an instant.\n\n[Before each obstacle of the target itself, check if any other enemy or obstacle is present on the field. If so, a random enemy or obstacle becomes a new obstacle for the target.]",
+      "startdescription": "Grim weather, Enemy on patrol, things behind the Veil—a turn of the battle needs but a moment.\n\n[Before each of the target’s own obstacles, it is checked once whether any other Enemy or obstacle is present on the field. If so, a random Enemy or obstacle becomes a new obstacle for the target.]",
       "requirements": {
-          "side": 1
+        "side": 1
       },
       "grandReqs": {
         "[progression] == 1": 1
       },
       "tablereqs": {
-          "foe.seventeen": 1
+        "foe.seventeen": 1
       },
       "effects": {
-          "progression": 1,
-          "foe": -99,
-          "hindrance": -99
+        "progression": 1,
+        "foe": -99,
+        "hindrance": -99
       },
       "linked": [
-          {
-            "id": "detectadditional.side.seventeen"
-          }
+        {
+          "id": "detectadditional.side.seventeen"
+        }
       ]
     },
     {
       "id": "detectadditional.seventeen",
       "label": "A shifting battlefield?",
-      "startdescription": "Bad weather, patrolling enemies, things behind the veil – the situation can change in an instant.\n\n[Before each obstacle of the target itself, check if any other enemy or obstacle is present on the field. If so, a random enemy or obstacle becomes a new obstacle for the target.]",
+      "startdescription": "Grim weather, Enemy on patrol, things behind the Veil—a turn of the battle needs but a moment.\n\n[Before each of the target’s own obstacles, it is checked once whether any other Enemy or obstacle is present on the field. If so, a random Enemy or obstacle becomes a new obstacle for the target.]",
       "requirements": {
-          "main": 1,
-          "progression": 2
+        "main": 1,
+        "progression": 2
       },
       "tablereqs": {
-          "foe.seventeen": 1
+        "foe.seventeen": 1
       },
       "slots": [
-          {
-            "id": "needssomething",
-            "label": "Difficulty?",
-            "required": {
-                "foe.seventeen": 1
-            },
-            "forbidden": {
-                "foe.rankofficer": 1,
-                "uqbrood": 1,
-                "foe.exile": 1
-            },
-            "greedy": true
-          }
+        {
+          "id": "needssomething",
+          "label": "A puzzle?",
+          "required": {
+            "foe.seventeen": 1
+          },
+          "forbidden": {
+            "foe.rankofficer": 1,
+            "uqbrood": 1,
+            "foe.exile": 1
+          },
+          "greedy": true
+        }
       ],
       "warmup": 30,
       "linked": [
-          {
-            "id": "makethirdobstacle"
-          },
-          {
-            "id": "makesecondobstacle"
-          },
-          {
-            "id": "makefirstobstacle"
-          }
+        {
+          "id": "makethirdobstacle"
+        },
+        {
+          "id": "makesecondobstacle"
+        },
+        {
+          "id": "makefirstobstacle"
+        }
       ],
       "alt": [
-          {
-            "id": "detectadditional.success.foe"
-          }
+        {
+          "id": "detectadditional.success.foe"
+        }
       ]
     },
     {
       "id": "detectadditional.success.foe",
       "mutations": [
-          {
-            "filter": "foe.seventeen",
-            "mutate": "foe",
-            "level": -1,
-            "additive": true
-          }
+        {
+          "filter": "foe.seventeen",
+          "mutate": "foe",
+          "level": -1,
+          "additive": true
+        }
       ]
     },
     {
       "id": "detectadditional.side.seventeen",
       "label": "A shifting battlefield?",
-      "startdescription": "Bad weather, patrolling enemies, things behind the veil – the situation can change in an instant.\n\n[Before each obstacle of the target itself, check if any other enemy or obstacle is present on the field. If so, a random enemy or obstacle becomes a new obstacle for the target.]",
+      "startdescription": "Grim weather, Enemy on patrol, things behind the Veil—a turn of the battle needs but a moment.\n\n[Before each of the target’s own obstacles, it is checked once whether any other Enemy or obstacle is present on the field. If so, a random Enemy or obstacle becomes a new obstacle for the target.]",
       "requirements": {
-          "side": 1,
-          "progression": 2
+        "side": 1,
+        "progression": 2
       },
       "tablereqs": {
-          "foe.seventeen": 1
+        "foe.seventeen": 1
       },
       "slots": [
-          {
-            "id": "needssomething",
-            "label": "Difficulty?",
-            "required": {
-                "foe.seventeen": 1
-            },
-            "forbidden": {
-                "foe.rankofficer": 1,
-                "uqbrood": 1,
-                "foe.exile": 1
-            },
-            "greedy": true
-          }
+        {
+          "id": "needssomething",
+          "label": "A puzzle?",
+          "required": {
+            "foe.seventeen": 1
+          },
+          "forbidden": {
+            "foe.rankofficer": 1,
+            "uqbrood": 1,
+            "foe.exile": 1
+          },
+          "greedy": true
+        }
       ],
       "warmup": 30,
       "linked": [
-          {
-            "id": "makethirdobstacle"
-          },
-          {
-            "id": "makesecondobstacle"
-          },
-          {
-            "id": "makefirstobstacle"
-          }
+        {
+          "id": "makethirdobstacle"
+        },
+        {
+          "id": "makesecondobstacle"
+        },
+        {
+          "id": "makefirstobstacle"
+        }
       ],
       "alt": [
-          {
-            "id": "detectadditional.success.foe"
-          }
+        {
+          "id": "detectadditional.success.foe"
+        }
       ]
     },
     {
       "id": "detectadditional",
-      "slots$listedit": { 
-        "0$dictedit" : {
-          "forbidden$add" : { "foe.seventeen": 1 }
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "foe.seventeen": 1,
+            "uqwinterwolf": 1
           }
         }
+      }
     },
     {
       "id": "detectadditional.side",
-      "slots$listedit": { 
-        "0$dictedit" : {
-          "forbidden$add" : { "foe.seventeen": 1 }
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "foe.seventeen": 1,
+            "uqwinterwolf": 1
           }
         }
+      }
     },
     {
       "id": "encounteradditional",
       "alt$append": [
-          {
-            "id": "respondadditional.forgewinter"
-          },
-          {
-            "id": "respondadditional.edgeforgewinter"
-          }
+        {
+          "id": "respondadditional.exorcism"
+        },
+        {
+          "id": "respondadditional.forgewinter"
+        },
+        {
+          "id": "respondadditional.edgeforgewinter"
+        }
       ]
     },
     {
@@ -1502,266 +2193,279 @@
       }
     },
     {
+      "id": "respondadditional.exorcism",
+      "$extends": [
+        "respondadditional.aerial"
+      ],
+      "label": "The End made manifest",
+      "startdescription": "A cold flame burns upon the candelabrum, portending a sorrowful end; this cold flame can quench dead fire, and can bring what has crawled up from dust back to dust. These undead seem not yet ready to meet their end, and so they dare not touch the halo the candlelight casts.",
+      "requirements": {
+        "nun.exorcism": "foesummond",
+        "foesummond": 1,
+        "wolfname": -1
+      }
+    },
+    {
       "id": "respondadditional.edgewinter",
       "alt$append": [
-          {
-            "id": "objective.enemy.seventeen",
-            "additional": true,
-            "expulsion": {
-              "filter": {
-                "foe.seventeen": 1
-              },
-              "limit": 99
-            }
+        {
+          "id": "objective.enemy.seventeen",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "foe.seventeen": 1
+            },
+            "limit": 99
           }
+        }
       ]
     },
     {
       "id": "respondadditional.edgeforge",
       "alt$append": [
-          {
-            "id": "objective.enemy.seventeen",
-            "additional": true,
-            "expulsion": {
-              "filter": {
-                "foe.seventeen": 1
-              },
-              "limit": 99
-            }
+        {
+          "id": "objective.enemy.seventeen",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "foe.seventeen": 1
+            },
+            "limit": 99
           }
+        }
       ]
     },
     {
       "id": "respondadditional.forgewinter",
-      "label": "The mountaineer's winter",
-      "startdescription": "At dawn we chant our prayers, and the avalanche answers us in silence.",
+      "label": "The mountaineer’s winter",
+      "startdescription": "At the break of dawn we sing our prayers, and the avalanche answers us in silence.",
       "requirements": {
-          "needsforgewinter": 1,
-          "forge": "needsforgewinter",
-          "winter": "needsforgewinter"
+        "needsforgewinter": 1,
+        "forge": "needsforgewinter",
+        "winter": "needsforgewinter"
       },
       "effects": {
         "foe": -99,
         "hindrance": -99
       },
       "linked": [
-          {
-            "id": "makethirdobstacle"
-          },
-          {
-            "id": "makesecondobstacle"
-          },
-          {
-            "id": "makefirstobstacle"
-          }
+        {
+          "id": "makethirdobstacle"
+        },
+        {
+          "id": "makesecondobstacle"
+        },
+        {
+          "id": "makefirstobstacle"
+        }
       ],
       "alt": [
-          {
-            "id": "producecasualty",
-            "additional": true,
-            "chance": 30,
-            "expulsion": {
-                "limit": 1,
-                "filter": {
+        {
+          "id": "producecasualty",
+          "additional": true,
+          "chance": 30,
+          "expulsion": {
+            "limit": 1,
+            "filter": {
               "friend": 1
-                }
-            }
-          },
-          {
-            "id": "objective.enemy.seventeen",
-            "additional": true,
-            "expulsion": {
-              "filter": {
-                "foe.seventeen": 1
-              },
-              "limit": 99
-            }
-          },
-          {
-            "id": "objective.enemy.weakened",
-            "additional": true,
-            "expulsion": {
-              "filter": {
-                "foe": 1,
-                "hindrance": 1,
-                "foe.seventeen": -1
-              },
-              "limit": 99
             }
           }
+        },
+        {
+          "id": "objective.enemy.seventeen",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "foe.seventeen": 1
+            },
+            "limit": 99
+          }
+        },
+        {
+          "id": "objective.enemy.weakened",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "foe": 1,
+              "hindrance": 1,
+              "foe.seventeen": -1
+            },
+            "limit": 99
+          }
+        }
       ]
     },
     {
       "id": "respondadditional.edgeforgewinter",
-      "label": "Unstoppable force",
-      "startdescription": "We have ample patience, practical weapons, and strength greater than the enemy's. Therefore we shall not be stopped; therefore we shall prevail.",
+      "label": "An unstoppable host",
+      "startdescription": "We have patience enough, serviceable weapons, and strength that surpasses the enemy; and so we shall not be held, and so we shall win.",
       "requirements": {
-          "needsedgeforgewinter": 1,
-          "edge": "needsedgeforgewinter"
+        "needsedgeforgewinter": 1,
+        "edge": "needsedgeforgewinter"
       },
       "effects": {
         "foe": -99,
         "hindrance": -99
       },
-      "grandreqs": { 
-          "[forge] - {[needsedgeforgewinter] / 2}": 0,
-          "[winter] - {[needsedgeforgewinter] / 2}": 0
+      "grandreqs": {
+        "[forge] - {[needsedgeforgewinter] / 2}": 0,
+        "[winter] - {[needsedgeforgewinter] / 2}": 0
       },
       "linked": [
-          {
-            "id": "makethirdobstacle"
-          },
-          {
-            "id": "makesecondobstacle"
-          },
-          {
-            "id": "makefirstobstacle"
-          }
+        {
+          "id": "makethirdobstacle"
+        },
+        {
+          "id": "makesecondobstacle"
+        },
+        {
+          "id": "makefirstobstacle"
+        }
       ],
       "alt": [
-          {
-            "id": "producecasualty",
-            "additional": true,
-            "chance": 30,
-            "expulsion": {
-                "limit": 1,
-                "filter": {
+        {
+          "id": "producecasualty",
+          "additional": true,
+          "chance": 30,
+          "expulsion": {
+            "limit": 1,
+            "filter": {
               "friend": 1
-                }
-            }
-          },
-          {
-            "id": "objective.enemy.seventeen",
-            "additional": true,
-            "expulsion": {
-              "filter": {
-                "foe.seventeen": 1
-              },
-              "limit": 99
-            }
-          },
-          {
-            "id": "objective.enemy.weakened",
-            "additional": true,
-            "expulsion": {
-              "filter": {
-                "foe": 1,
-                "hindrance": 1,
-                "foe.seventeen": -1
-              },
-              "limit": 99
             }
           }
+        },
+        {
+          "id": "objective.enemy.seventeen",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "foe.seventeen": 1
+            },
+            "limit": 99
+          }
+        },
+        {
+          "id": "objective.enemy.weakened",
+          "additional": true,
+          "expulsion": {
+            "filter": {
+              "foe": 1,
+              "hindrance": 1,
+              "foe.seventeen": -1
+            },
+            "limit": 99
+          }
+        }
       ]
     },
     {
-        "id": "objective.enemy.seventeen",
-        "actionId": "pit.underling.attack.success",
-        "label": "Breakthrough!",
-        "startdescription": "We have broken through the obstacle of that dreadful thing and accomplished our objective, but that does not mean we can shake it off.",
-        "mutations": [
-            {
-                "filter": "foe.seventeen",
-                "mutate": "foe",
-                "level": 0
-            }
-        ],
-        "requirements": {
-            "foe.seventeen": 1
-        },
-        "aspects": {
-            "takeadditional": 1
-        },
-        "linked": [
-            {
-                "id": "objective.enemy.seventeen.end"
-            }
-        ],
-        "warmup": 10
+      "id": "objective.enemy.seventeen",
+      "actionId": "enemyaction.resuscitated.out",
+      "label": "Breakthrough!",
+      "startdescription": "We have broken through the barrier of that dread thing and accomplished our goal, yet this does not mean we can be rid of it.",
+      "mutations": [
+        {
+          "filter": "foe.seventeen",
+          "mutate": "foe",
+          "level": 0
+        }
+      ],
+      "requirements": {
+        "foe.seventeen": 1
+      },
+      "aspects": {
+        "takeadditional": 1
+      },
+      "linked": [
+        {
+          "id": "objective.enemy.seventeen.end"
+        }
+      ],
+      "warmup": 10
     },
     {
-        "id": "objective.enemy.seventeen.end",
-        "label": "Breakthrough!",
-        "startdescription": "We have broken through the obstacle of that dreadful thing and accomplished our objective, but that does not mean we can shake it off.",
-        "requirements": {
-          "foe.braced": 1
-        },
-        "aspects": {
-          "killseventeen": 1
-        },
-        "mutations": [
-            {
-                "filter": "foe",
-                "mutate": "foe.braced",
-                "level": -1,
-                "additive": true
-            }
-        ]
+      "id": "objective.enemy.seventeen.end",
+      "label": "Breakthrough!",
+      "startdescription": "We have broken through the barrier of that dread thing and accomplished our goal, yet this does not mean we can be rid of it.",
+      "requirements": {
+        "foe.braced": 1
+      },
+      "aspects": {
+        "killseventeen": 1
+      },
+      "mutations": [
+        {
+          "filter": "foe",
+          "mutate": "foe.braced",
+          "level": -1,
+          "additive": true
+        }
+      ]
     },
     {
       "id": "encounteradditional.failure.nonlethal",
       "mutations": [
-          {
-            "filter": "foe.seventeen",
-            "mutate": "foe",
-            "level": 0
-          }
+        {
+          "filter": "foe.seventeen",
+          "mutate": "foe",
+          "level": 0
+        }
       ]
     },
     {
       "id": "encounteradditional.failure",
       "mutations": [
-          {
-            "filter": "foe.seventeen",
-            "mutate": "foe",
-            "level": 0
-          }
+        {
+          "filter": "foe.seventeen",
+          "mutate": "foe",
+          "level": 0
+        }
       ]
     },
     {
       "id": "encounteradditional.failure.growth",
       "mutations": [
-          {
-            "filter": "foe.seventeen",
-            "mutate": "foe",
-            "level": 0
-          }
+        {
+          "filter": "foe.seventeen",
+          "mutate": "foe",
+          "level": 0
+        }
       ]
     },
     {
       "id": "encounteradditional.failure.growthcontinue",
       "mutations": [
-          {
-            "filter": "foe.seventeen",
-            "mutate": "foe",
-            "level": 0
-          }
+        {
+          "filter": "foe.seventeen",
+          "mutate": "foe",
+          "level": 0
+        }
       ]
     },
     {
       "id": "encounteradditional.failure.makecasualty",
       "mutations": [
-          {
-            "filter": "foe.seventeen",
-            "mutate": "foe",
-            "level": 0
-          }
+        {
+          "filter": "foe.seventeen",
+          "mutate": "foe",
+          "level": 0
+        }
       ]
     },
     {
       "id": "encounteradditional.failure.killfriends",
       "mutations": [
-          {
-            "filter": "foe.seventeen",
-            "mutate": "foe",
-            "level": 0
-          }
+        {
+          "filter": "foe.seventeen",
+          "mutate": "foe",
+          "level": 0
+        }
       ]
     },
     {
       "id": "produce.hindrance.fire",
-      "label": "Raging fire",
-      "startdescription": "The enemy has raised a wall of fire on our path!",
+      "label": "A wildfire on the plain",
+      "startdescription": "The Enemy has thrown up a wall of fire across our path of advance!",
       "actionid": "spit.forge",
       "effects": {
         "hindrance.fire": 1
@@ -1770,25 +2474,26 @@
     },
     {
       "id": "produce.disintegration.fire.startup",
-      "label": "Suicide attack!",
-      "startdescription": "\"Quick! Take cover!\"",
+      "label": "A suicide attack!",
+      "startdescription": "“Quick! Get to cover, quickly!”",
       "actionid": "explosion",
       "slots": [
-          {
-            "id": "needsally",
-            "label": "Enemy forces",
-            "required": {
-                "foe.resuscitated.air": 1
-            },
-            "forbidden": {
-                "exhausted": 1,
-                "wounded": 1,
-                "damaged": 1,
-                "remnant": 1,
-                "hired": 1
-            },
-            "greedy": true
-          }
+        {
+          "id": "needsally",
+          "label": "Enemy Force",
+          "required": {
+            "foe.resuscitated.air": 1,
+            "foe.resuscitated.air.weakened": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "remnant": 1,
+            "hired": 1
+          },
+          "greedy": true
+        }
       ],
       "linked": [
         {
@@ -1802,25 +2507,25 @@
     },
     {
       "id": "produce.disintegration.fire.cycle",
-      "label": "Suicide attack!",
-      "startdescription": "\"Quick! Take cover!\"",
+      "label": "A suicide attack!",
+      "startdescription": "“Quick! Get to cover, quickly!”",
       "requirements": {
-        "foe.resuscitated.air": 1,
+        "faction.resuscitated": 1,
         "friend": -2
       },
       "slots": [
-          {
-            "id": "needsfriend",
-            "label": "Allies",
-            "required": {
-                "friend": 1
-            },
-            "forbidden": {
-                "remnant": 1,
-                "friend.hidden": 1
-            },
-            "greedy": true
-          }
+        {
+          "id": "needsfriend",
+          "label": "Allies",
+          "required": {
+            "friend": 1
+          },
+          "forbidden": {
+            "remnant": 1,
+            "friend.hidden": 1
+          },
+          "greedy": true
+        }
       ],
       "linked": [
         {
@@ -1839,8 +2544,8 @@
     },
     {
       "id": "produce.disintegration.fire.end",
-      "label": "Suicide attack!",
-      "startdescription": "\"Quick! Take cover!\"",
+      "label": "A suicide attack!",
+      "startdescription": "“Quick! Get to cover, quickly!”",
       "aspects": {
         "makecasualty": 1
       },
@@ -1851,7 +2556,9 @@
     },
     {
       "id": "produce.disintegration.fire.kill",
-      "$extends": ["produce.disintegration.fire.end"],
+      "$extends": [
+        "produce.disintegration.fire.end"
+      ],
       "aspects": {
         "killfriend": 1
       }
@@ -1859,74 +2566,107 @@
     {
       "id": "time.cycle",
       "linked$prepend": [
-          {
-             "id": "pre.deadofseventeen"
-          }
+        {
+          "id": "pre.deadofseventeen"
+        }
       ],
       "alt$prepend": [
-          {
-            "id": "conclusion.startup.finality",
-            "additional": true
-          },
-          {
-            "id": "spit.lefttoelements.penalty.finality",
-            "additional": true
-          }
-        ]
+        {
+          "id": "conclusion.startup.finality",
+          "additional": true
+        },
+        {
+          "id": "spit.lefttoelements.penalty.finality",
+          "additional": true
+        }
+      ]
     },
     {
       "id": "pre.deadofseventeen",
-      "label": "Winter's bite",
-      "startdescription": "Limbs grow cold, heartbeat slows, frost seems to form before my eyes. I feel myself being dragged into the great maw of winter, its sharp fangs already piercing my flesh –\n\n[If, when this final time runs out, you have at least five wounds or five mental traumas, you will succumb to the Resurgent army.]",
+      "label": "The Winter’s Bite",
+      "startdescription": "My limbs are cold, my heartbeat slows, and frost seems to condense before my eyes; I feel myself being drawn into the vast maw called the Long Winter, its keen, bone-piercing fangs already sunk into my flesh—\n\n[If, when this last time runs out, you still bear at least five wounds or five mental wounds, you will yield to the Risen troops.]",
       "extantreqs": {
-          "obdurant.story": 1,
-          "faction.resuscitated": 1,
-          "skill.sustain.active": -1
+        "obdurant.story": 1,
+        "faction.resuscitated": 1,
+        "skill.sustain.active": -1
       },
       "grandReqs": {
-          "[~/extant:damage.body] >= 5 || [~/extant:damage.mind] >= 5": 1
+        "[~/extant:damage.body] >= 5 || [~/extant:damage.mind] >= 5": 1
       },
       "warmup": 60,
       "signalEndingFlavour": "Melancholy",
       "signalMusic": "neardeath.mp3",
       "linked": [
-          {
-            "id": "deadofseventeen"
-          },
-          {
-            "id": "time.clear"
-          }
+        {
+          "id": "deadofseventeen"
+        },
+        {
+          "id": "time.clear"
+        }
       ]
     },
     {
       "id": "deadofseventeen",
-      "label": "Winter's bite",
+      "label": "The Winter’s Bite",
       "extantreqs": {
-          "obdurant.story": 1,
-          "faction.resuscitated": 1,
-          "skill.sustain.active": -1
+        "obdurant.story": 1,
+        "faction.resuscitated": 1,
+        "skill.sustain.active": -1
       },
       "grandReqs": {
-          "[~/extant:damage.body] >= 5 || [~/extant:damage.mind] >= 5": 1
+        "[~/extant:damage.body] >= 5 || [~/extant:damage.mind] >= 5": 1
       },
       "ending": "ending.deadofseventeen",
       "achievements": [
-          "achievements.ending.deadofseventeen"
+        "achievements.ending.deadofseventeen"
       ]
     },
     {
-      "id": "conclusion.startup.finality",
-      "$extends": ["conclusion.startup"],
+      "id": "spit.nospace.penalty",
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "faction.nun": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "spit.lefttoelements.penalty",
+      "slots$listedit": {
+        "0$dictedit": {
+          "forbidden$add": {
+            "faction.nun": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "conclusion.startup",
       "extantreqs": {
-        "foe.seventeen": 1
+        "seventeen.mark": -1,
+        "challengenun.victory": -1
+      }
+    },
+    {
+      "id": "conclusion.startup.finality",
+      "$extends": [
+        "conclusion.startup"
+      ],
+      "extantreqs": {
+        "foe.finality": 1,
+        "seventeen.mark": -1,
+        "challengenun.victory": -1
       },
       "requirements": {}
     },
     {
       "id": "spit.lefttoelements.penalty.finality",
-      "$extends": ["spit.lefttoelements.penalty"],
+      "$extends": [
+        "spit.lefttoelements.penalty"
+      ],
       "extantreqs": {
-        "foe.seventeen": 1
+        "foe.finality": 1
       },
       "grandReqs": {}
     }
