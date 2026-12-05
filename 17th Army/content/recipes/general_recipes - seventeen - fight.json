@@ -2,11 +2,23 @@
   "recipes": [
     {
       "id": "communicate.defeated.sergei",
+      "extantreqs": {
+        "mem.fivenumbers": -1
+      }
+    },
+    {
+      "id": "communicate.defeated.sergei.winter",
+      "actionId": "communicate",
       "label": "Speak with the Iron-Eater?",
       "startdescription": "I enter the snowfield alone and find the Iron-Eater lying beneath a tree. His horse waits quietly nearby. He makes no move as I approach—but he gives a sound, which shows he is still alive. “What would I not give, to flay you with my own hands?” he murmurs. “But I am weary. So very weary. Come, do what this old blind man's lackey wishes done.”",
+      "description": "I enter the snowfield alone and find the Iron-Eater lying beneath a tree. His horse waits quietly nearby. He makes no move as I approach—but he gives a sound, which shows he is still alive. “What would I not give, to flay you with my own hands?” he murmurs. “But I am weary. So very weary. Come, do what this old blind man's lackey wishes done.”",
       "extantreqs": {
-        "obdurant.story": 1
+        "obdurant.story": 1,
+        "mem.fivenumbers": 1
       },
+      "requirements": {
+	        "defeated.sergei": 1
+      },  
       "slots": [
         {
           "id": "needschoice",
@@ -16,8 +28,9 @@
           }
         }
       ],
-      "$priority": 3,
-      "effects": {},
+      "warmup": 30,
+      "craftable": true,
+      "$priority": 5,
       "alt": [
         {
           "id": "communicate.defeated.sergei.obdurant"
@@ -67,9 +80,9 @@
         "promise.blue": 1
       },
       "effects": {
-        "defeated.sergei": -99,
         "sergei.horn.seventeen": 1
-      }
+      },
+      "maxexecutions": 1
     },
     {
       "id": "summon.friend.immortal.sergei.seventeen",
@@ -1044,7 +1057,7 @@
     {
       "id": "operate.strike.wintername",
       "label": "Resolve and Valour",
-      "startdescription": "I feel destiny seething at my side. In this moment my resolve is as keen as the Colonel's resolve, my valour as hard as the Lion-Smith's valour. This blow is my <i>answer</i>.",
+      "startdescription": "What resolve had the Colonel when he defied the Seven-Coils? What valour had the Lion-Smith when he defied Antaeus? Every warrior longs to know the answer to that question, and the best among them give their own answer. Now it is my turn to answer.\n\n[You must bring enough force to break through the Resonance's defence. You may fail, but that is no disgrace.]",
       "slots": [
         {
           "id": "needssomething",
@@ -1127,8 +1140,8 @@
     },
     {
       "id": "operate.strike.wintername.success.needsedgeforgewinter",
-      "label": "The Long Winter Bleeds",
-      "startdescription": "In that age when iron tools were but newly born, how did the first men drive the Chelonae from the world with blade and fire? The Long Winter bleeds because of me, and I think I have come to know the answer.",
+      "label": "Resolve and Valour",
+      "startdescription": "I feel destiny seething at my side. In this moment my resolve is as keen as the Colonel's resolve, my valour as hard as the Lion-Smith's valour. This blow is my <i>answer</i>.",
       "requirements": {
         "needsedgeforgewinter": 1,
         "edge": "needsedgeforgewinter"
@@ -1155,8 +1168,8 @@
       "$extends": [
         "operate.strike.wintername.success.needsedgeforgewinter"
       ],
-      "label": "The Long Winter Bleeds",
-      "startdescription": "In that age when iron tools were but newly born, how did the first men drive the Chelonae from the world with blade and fire? The Long Winter bleeds because of me, and I think I have come to know the answer.",
+      "label": "Resolve and Valour",
+      "startdescription": "I feel destiny seething at my side. In this moment my resolve is as keen as the Colonel's resolve, my valour as hard as the Lion-Smith's valour. This blow is my <i>answer</i>.",
       "requirements": {
         "needsedgeforge": 1,
         "edge": "needsedgeforge",
@@ -1168,8 +1181,8 @@
       "$extends": [
         "operate.strike.wintername.success.needsedgeforgewinter"
       ],
-      "label": "The Long Winter Bleeds",
-      "startdescription": "In that age when iron tools were but newly born, how did the first men drive the Chelonae from the world with blade and fire? The Long Winter bleeds because of me, and I think I have come to know the answer.",
+      "label": "Resolve and Valour",
+      "startdescription": "I feel destiny seething at my side. In this moment my resolve is as keen as the Colonel's resolve, my valour as hard as the Lion-Smith's valour. This blow is my <i>answer</i>.",
       "requirements": {
         "needsedgewinter": 1,
         "edge": "needsedgewinter",
@@ -1181,8 +1194,8 @@
       "$extends": [
         "operate.strike.wintername.success.needsedgeforgewinter"
       ],
-      "label": "The Long Winter Bleeds",
-      "startdescription": "In that age when iron tools were but newly born, how did the first men drive the Chelonae from the world with blade and fire? The Long Winter bleeds because of me, and I think I have come to know the answer.",
+      "label": "Resolve and Valour",
+      "startdescription": "I feel destiny seething at my side. In this moment my resolve is as keen as the Colonel's resolve, my valour as hard as the Lion-Smith's valour. This blow is my <i>answer</i>.",
       "requirements": {
         "needsedge": 1,
         "edge": "needsedge"
@@ -1191,15 +1204,18 @@
     {
       "id": "operate.strike.wintername.failure",
       "label": "My Edge Blunted for a Time",
-      "startdescription": "I have poured all my resolve and valour into this one blow, yet I could not break through the Resonance's defence—perhaps because my strength was not enough, or perhaps because I had already missed that opening. But I am not disheartened; the Struggle still burns fiercely in my heart.",
+      "startdescription": "I have poured all my resolve and valour into this one blow, yet I could not break through the Resonance's defence—perhaps because my strength was not enough, or perhaps because I had already missed that opening. But I am not disheartened; the Struggle still burns fiercely in my heart.\n\n[Playing the requiem <i>after being blessed</i> makes attacks always hit.]",
+      "extantreqs": {
+        "melody.requiem.active": -1
+      },
       "aspects": {
         "fatiguing": 1
       }
     },
     {
       "id": "operate.strike.wintername.success.startup",
-      "label": "Conquer the Long Winter",
-      "startdescription": "The Resonance cannot truly die, yet too many wounds make its movements sluggish and feeble, and I take the chance to land another heavy blow upon it. This blow plainly has angered it; the wind and snow that wreath it grow abnormally violent, the gale all but pushing me back, and the snow it kicks up gradually hides its form.",
+      "label": "The Long Winter Bleeds",
+      "startdescription": "In that age when iron tools were but newly born, how did the first men drive the Chelonae from the world with blade and fire? The Long Winter bleeds because of me, and I think I have come to know the answer.",
       "warmup": 10,
       "aspects": {
         "killfoe": 1,
@@ -1213,8 +1229,8 @@
     },
     {
       "id": "operate.strike.wintername.success.end",
-      "label": "Conquer the Long Winter",
-      "startdescription": "The Resonance cannot truly die, yet too many wounds make its movements sluggish and feeble, and I take the chance to land another heavy blow upon it. This blow plainly has angered it; the wind and snow that wreath it grow abnormally violent, the gale all but pushing me back, and the snow it kicks up gradually hides its form.",
+      "label": "The Long Winter Bleeds",
+      "startdescription": "In that age when iron tools were but newly born, how did the first men drive the Chelonae from the world with blade and fire? The Long Winter bleeds because of me, and I think I have come to know the answer.",
       "aspects": {
         "fatiguing": 1,
         "dissolution": 1
@@ -2069,7 +2085,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         },
         {
@@ -2088,7 +2106,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         },
         {
@@ -2107,7 +2127,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         }
       ],
@@ -2159,7 +2181,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         },
         {
@@ -2178,7 +2202,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         },
         {
@@ -2197,7 +2223,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         }
       ],
@@ -2252,7 +2280,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         },
         {
@@ -2271,7 +2301,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         },
         {
@@ -2290,7 +2322,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         }
       ],
@@ -2336,7 +2370,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         },
         {
@@ -2355,7 +2391,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         },
         {
@@ -2374,7 +2412,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         }
       ],
@@ -2423,7 +2463,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         },
         {
@@ -2442,7 +2484,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         },
         {
@@ -2461,7 +2505,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         }
       ],
@@ -2513,7 +2559,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         },
         {
@@ -2532,7 +2580,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         },
         {
@@ -2551,7 +2601,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         }
       ],
@@ -2603,7 +2655,9 @@
             "exhausted": 1,
             "wounded": 1,
             "damaged": 1,
-            "edgelong": 1
+            "edgelong": 1,
+            "foe": 1,
+            "remnant": 1
           }
         },
         {
@@ -2624,7 +2678,9 @@
             "damaged": 1,
             "edgelong": 1,
             "damage.body": 1,
-            "damage.mind": 1
+            "damage.mind": 1,
+            "foe": 1,
+            "remnant": 1
           },
           "consumes": true
         },
@@ -2646,7 +2702,9 @@
             "damaged": 1,
             "edgelong": 1,
             "damage.body": 1,
-            "damage.mind": 1
+            "damage.mind": 1,
+            "foe": 1,
+            "remnant": 1
           },
           "consumes": true
         }
@@ -2880,8 +2938,8 @@
       "$extends": [
         "fight.seventeen.attack.victory.skill.deflect"
       ],
-      "label": "By the Forge's Ardour",
-      "startdescription": "The Forge remakes all things with a boundless heat, and now I do likewise, calling up a boundless heat to melt ice and snow; the Long Winter is broken by my power.\n\n<i>[“You serious? Good luck”]</i>",
+      "label": "By the Night-Watcher's Ruthlessness",
+      "startdescription": "The Night-Watcher is the god who lights the way and drives away the dark, and now I do likewise, with a radiant power scattering the shadows; the Long Winter is driven back before me without mercy.\n\n<i>[“You serious? Good luck”]</i>",
       "requirements": {
         "seventeen.attack.4": 1,
         "needslantern": 1,
@@ -2893,8 +2951,8 @@
       "$extends": [
         "fight.seventeen.attack.victory.skill.deflect"
       ],
-      "label": "By the Night-Watcher's Ruthlessness",
-      "startdescription": "The Night-Watcher is the god who lights the way and drives away the dark, and now I do likewise, with a radiant power scattering the shadows; the Long Winter is driven back before me without mercy.\n\n<i>[“You serious? Good luck”]</i>",
+      "label": "By the Forge's Ardour",
+      "startdescription": "The Forge remakes all things with a boundless heat, and now I do likewise, calling up a boundless heat to melt ice and snow; the Long Winter is broken by my power.\n\n<i>[“You serious? Good luck”]</i>",
       "requirements": {
         "seventeen.attack.4": 1,
         "needsforge": 1,
@@ -3279,7 +3337,13 @@
       "aspects": {
         "makeresuscitatesoldier": 1
       },
+      "effects": {
+        "foe.resuscitated.soldier": "mem.grief"
+      },
       "linked": [
+        {
+          "id": "expel.friend.seventeen.end.sss"
+        },
         {
           "id": "expel.friend.seventeen.end"
         }
@@ -3293,7 +3357,23 @@
         "dissolution": 1
       },
       "effects": {
-        "friend": -99
+        "friend": -99,
+        "mem.grief": -99
+      }
+    },
+    {
+      "id": "expel.friend.seventeen.end.sss",
+      "$depends": ["3775567517"],
+      "label": "<color=#003153><i>“It  Ends  Ill”</i></color>",
+      "requirements": {
+        "uqpolevaya": 1
+      },
+      "aspects": {
+        "fatiguing": 1,
+        "dissolution": 1
+      },
+      "effects": {
+        "mem.grief": -99
       }
     },
     {
