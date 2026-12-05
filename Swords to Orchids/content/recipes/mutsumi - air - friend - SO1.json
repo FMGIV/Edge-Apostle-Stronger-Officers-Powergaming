@@ -103,7 +103,7 @@
       "label": "Our forces are dominating the skies!",
       "startdescription": "The initiative on the battlefield has returned to our hands.\n\n[Place fighters or bombers to launch reconnaissance or bombing missions. If no friendly units are placed, there is a chance to reduce air superiority by one point, to a minimum of one.]",
       "requirements": {
-        "soviet_airsupremacy_self": 1
+        "soviet_airsupremacy_self": 2
       },
       "effects": {
         "airsupremacy.on": -1
@@ -1317,11 +1317,16 @@
     
     {
       "id": "friend.airsupremacy.hint",
+      "actionId": "operate",
       "label": "Initiate an air battle",
-      "startdescription": "The sky is the key to victory.\n\n[Initiate an air battle by placing equal numbers of fighter aircraft and supplies. In the first air battle triggered this way, your fighters will not run out of fuel.]",
+      "startdescription": "The sky is the key to victory.\n\n[Initiate an air battle by placing equal numbers of fighter aircraft and supplies. In the first air battle triggered this way, your fighters will not run out of fuel. It won't trigger if either side has launched an air battle.]",
       "hintonly": true,
       "requirements": {
-        "friendfighter": 1
+        "friendfighter": 1,
+        "foe": -1,
+        "main": -1,
+        "side": -1,
+        "friendengineers": -1
       }
     }
   ]
