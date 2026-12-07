@@ -47,7 +47,123 @@
 	"alt$listedit": { 
 		"1$dictedit" : 	 { "chance": "30 - [~/visible:corrivality.exile] * 20 + [~/visible:corrivality.foe] * 20" }
 		}
-	}
+	},
+	
+	{
+	"id": "op.motherofants.heal", 
+	"$depends": [ "3775567517" ],
+	"actionid": "operate",
+	"label": "Call upon the Mother of Ants to heal an ally",
+	"startdescription": "The merciful mother appears and soothes our wounds. A change occurs...",
+	"description": "Possibilities expand. Back in the Fight.",
+	"requirements": {
+	    "wounded" : 1,
+		"friend" : 1,
+		"op.motherofants" : 1
+	},
+	"aspects": {   
+		"restorehealth" : 1,
+		"refresh" : 1,
+		"refreshally" : 1
+    },
+	"effects": {   
+		"op.motherofants" : -1
+    },
+	"warmup": 30, 
+	"craftable": true,
+	"linked": [
+	    {
+		"id": "op.motherofants.gacha"
+	    }
+	]
+    },
+	
+	{
+	"id": "op.motherofants.gacha", 
+	"$depends": [ "3775567517" ],
+	"warmup": 0, 
+	"craftable": false,
+	"internaldeck": {
+	    "spec": [
+		"pickwinter",
+		"pickedge",
+		"pickknock"
+	    ],
+	    "draws": 1,
+	    "resetonexhaustion": true
+	},
+	"linked": [
+	    {
+		"id": "op.motherofants.wound.*"
+	    }
+	]
+    },
+	
+	{
+	"id": "op.motherofants.wound.edge", 
+	"$depends": [ "3775567517" ],
+	"craftable": false,
+	"requirements": {
+	    "pickedge" : 1
+	},
+	"mutations": [
+	    {
+		"filter": "friend",
+		"mutate": "follower_scar_edge",
+		"level": 1
+	    },
+		
+		{
+		"filter": "friend",
+		"mutate": "edge",
+		"level": 2
+	    }
+	]
+    },
+	
+	{
+	"id": "op.motherofants.wound.winter", 
+	"$depends": [ "3775567517" ],
+	"craftable": false,
+	"requirements": {
+	    "pickwinter" : 1
+	},
+	"mutations": [
+	    {
+		"filter": "friend",
+		"mutate": "follower_scar_winter",
+		"level": 1
+	    },
+		
+		{
+		"filter": "friend",
+		"mutate": "winter",
+		"level": 2
+	    }
+	]
+    },
+	
+	{
+	"id": "op.motherofants.wound.knock", 
+	"$depends": [ "3775567517" ],
+	"craftable": false,
+	"requirements": {
+	    "pickknock" : 1
+	},
+	"mutations": [
+	    {
+		"filter": "friend",
+		"mutate": "follower_scar_knock",
+		"level": 1
+	    },
+		
+		{
+		"filter": "friend",
+		"mutate": "knock",
+		"level": 2
+	    }
+	]
+    }
 	
 ]
 }
