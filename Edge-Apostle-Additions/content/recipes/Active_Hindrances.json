@@ -721,7 +721,6 @@
 		"hindrance.cannibalism": 1
 	},
 	"effects": {
-		"hindrance.cannibalism": -1,
 		"hindrance.cannibalism.retreatblocker": 1
 	},
 	"slots": [
@@ -731,7 +730,8 @@
 		"required": {
 			"mortal": 1,
 			"foe.monster" : 1,
-			"foe.hidden" : 1
+			"foe.hidden" : 1,
+			"otherworldly" : 1
 		},
 		"forbidden": {
 			"remnant" : 1,
@@ -744,11 +744,16 @@
 			"faction.nun" : 1,
 			"faction.resuscitated" : 1,
 			"anno.mark" : 1,
-			"valkyrie.mark" : 1
+			"valkyrie.mark" : 1,
+			"fake.enemy" : 1,
+			"foe.rankofficer": 1
 		},
 		"greedy": true
 	    }
 	],
+	"movements": {  
+    "~/tabletop": "hindrance"  
+	},
 	"linked": [
 	    {
 		"id": "cannibalism.attack.found*"
@@ -757,7 +762,7 @@
 	},
 	
 	{
-	"id": "cannibalism.attack.foundally"
+	"id": "cannibalism.attack.foundally",
 	"label": "Hunger!",
 	"startdescription": "The eyes swim red. The mouth waters. Starving - Someone or something is driven to agression-",
 	"warmup": 15,
@@ -774,6 +779,9 @@
 		"required": {
 			"foe": 1
 		},
+		"forbidden": {
+			"foe.rankofficer": 1
+		},
 		"greedy": true
 	    }
 	],
@@ -785,10 +793,10 @@
 	},
 	
 	{
-	"id": "cannibalism.attack.foundother"
+	"id": "cannibalism.attack.foundother",
 	"label": "Hunger!",
 	"startdescription": "The eyes swim red. The mouth waters. Starving - Someone or something is driven to agression-",
-	"warmup": 15,
+	"warmup": 0,
 	"linked": [
 	    {
 		"id": "cannibalism.attack.enemy.others",
@@ -823,7 +831,7 @@
 	},
 	
 	{
-	"id": "cannibalism.attack.you"
+	"id": "cannibalism.attack.you",
 	"label": "Hunger!",
 	"startdescription": "The eyes swim red. The mouth waters. Starving - Someone or something is driven to agression-",
 	"warmup": 0,
@@ -852,7 +860,7 @@
 	"id": "cannibalism.attack.enemy.others",
 	"label": "Hunger!",
 	"startdescription": "The eyes swim red. The mouth waters. Starving - Someone or something is driven to agression-",
-	"warmup": 30,
+	"warmup": 15,
 	"aspects": {
 	    "revealidentity": 1
 	},
@@ -882,7 +890,6 @@
 		"greedy": true
 	    }
 	],
-	"warmup": 30,
 	"linked": [
 	    {
 		"id": "cannibalism.attack.enemy.others.cont"
