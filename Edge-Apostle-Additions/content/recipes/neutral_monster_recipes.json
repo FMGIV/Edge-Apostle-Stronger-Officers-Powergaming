@@ -57,7 +57,9 @@
 	"linked": [
 	    {
 		"id": "neutral.monster.enemy.executeaction.targetenemy",
-		"chance": "50 + [~/visible:corrivality.exile] * 20 - [~/visible:corrivality.foe] * 20 + [~/visible:anno.mark] * 15 + [~/visible:foe.umiri.mark] * 15 + [~/visible:winterlong] * 15 + [~/visible:wolfname] * 15" },
+		"chance": "50 + [~/visible:corrivality.exile] * 20 - [~/visible:corrivality.foe] * 20 + [~/visible:anno.mark] * 15 + [~/visible:foe.umiri.mark] * 15 + [~/visible:winterlong] * 15 + [~/visible:wolfname] * 15" 
+		},
+		
 	    {
 		"id": "neutral.monster.executeaction"
 	    }
@@ -336,7 +338,7 @@
 	},
 	"mutations": [
                 {
-                    "filter": "foe.monster",
+                    "filter": "monster.attacker",
                     "mutate": "monster.attacker",
                     "level": -1
                 }
@@ -374,7 +376,7 @@
 	"id": "neutral.monster.enemy.targetenemy.0",
 	"label": "The Monsters Prevail!",
 	"grandReqs": { 
-        "[foe.monster] + [german] + [soviet] + [faction.resuscitated] = 2": 1 
+        "[foe.monster] + [german] + [soviet] + [faction.resuscitated] + [faction.nun] = 2": 1 
     },
 	"linked": [
 	    {
@@ -396,8 +398,6 @@
 	"id": "neutral.monster.enemy.targetenemy.victory",
 	"label": "The Monsters Prevail!",
 	"startdescription": "In the distance, something dies. The beasts feast well, tonight.",
-	"requirements": {
-	},
 	"linked": [
 		{
 			"id": "braced.survived"

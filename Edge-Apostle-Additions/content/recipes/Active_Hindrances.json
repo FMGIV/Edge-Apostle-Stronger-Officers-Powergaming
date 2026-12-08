@@ -225,7 +225,7 @@
 		},
 		"greedy": true
 	    }
-	],
+	]
 	},
 	
 	{
@@ -710,6 +710,351 @@
 		"killsummoned" : 1
 	}
 	},
+	
+	{
+	"id": "active.hindrance.found.cannibalism",
+	"actionid": "badweather",
+	"label": "Hunger!",
+	"startdescription": "The eyes swim red. The mouth waters. Starving - Someone or something is driven to agression-",
+	"warmup": 15,
+	"requirements": {
+		"hindrance.cannibalism": 1
+	},
+	"effects": {
+		"hindrance.cannibalism.retreatblocker": 1
+	},
+	"slots": [
+	    {
+		"id": "needssomeone",
+		"label": "Someone?",
+		"required": {
+			"mortal": 1,
+			"foe.monster" : 1,
+			"foe.hidden" : 1,
+			"otherworldly" : 1
+		},
+		"forbidden": {
+			"remnant" : 1,
+			"friend.maccabee" : 1,
+			"allnaval" : 1,
+			"winterlong" : 1,
+			"wolfname" : 1,
+			"edgelong" : 1,
+			"exhausted" : 1,
+			"faction.nun" : 1,
+			"faction.resuscitated" : 1,
+			"anno.mark" : 1,
+			"valkyrie.mark" : 1,
+			"fake.enemy" : 1,
+			"foe.rankofficer": 1
+		},
+		"greedy": true
+	    }
+	],
+	"movements": {  
+    "~/tabletop": "hindrance"  
+	},
+	"linked": [
+	    {
+		"id": "cannibalism.attack.found*"
+	    }
+	]
+	},
+	
+	{
+	"id": "cannibalism.attack.foundally",
+	"label": "Hunger!",
+	"startdescription": "The eyes swim red. The mouth waters. Starving - Someone or something is driven to agression-",
+	"warmup": 15,
+	"requirements": {
+		"friend": 1
+	},
+	"effects": {
+		"provisions": 1
+	},
+	"slots": [
+	    {
+		"id": "needssomeone",
+		"label": "Someone?",
+		"required": {
+			"foe": 1
+		},
+		"forbidden": {
+			"foe.rankofficer": 1
+		},
+		"greedy": true
+	    }
+	],
+	"linked": [
+	    {
+		"id": "attackenemy*"
+	    }
+	]
+	},
+	
+	{
+	"id": "cannibalism.attack.foundother",
+	"warmup": 0,
+	"effects": {
+	    "decision.enemy.singleattack": 1
+	},
+	"linked": [
+	    {
+		"id": "cannibalism.attack.enemy.others",
+		"chance": "50 + [~/visible:corrivality.exile] * 20 - [~/visible:corrivality.foe] * 20 + [~/visible:anno.mark] * 15 + [~/visible:foe.umiri.mark] * 15 + [~/visible:winterlong] * 15 + [~/visible:wolfname] * 15 + [neutral] * 200" 
+	    },
+		
+		{
+		"id": "cannibalism.attack.you"
+	    }
+	],
+	"furthermore": [
+			{
+		"mutations": [
+	    {
+		"filter": "foe",
+		"mutate": "monster.attacker",
+		"level": 1
+	    }
+				]
+			},
+			
+			{
+		"mutations": [
+	    {
+		"filter": "soviet",
+		"mutate": "monster.attacker",
+		"level": 1
+	    }
+					]
+			}
+		]
+	},
+	
+	{
+	"id": "cannibalism.attack.you",
+    "$extends": ["singleattack.startup"],
+	"slots": [],
+	"furthermore": [
+			{
+		"mutations": [
+	    {
+		"filter": "foe",
+		"mutate": "monster.attacker",
+		"level": -1
+	    }
+				]
+			}
+		]
+	},
+	
+    {
+	"id": "cannibalism.attack.enemy.others",
+	"label": "Hunger!",
+	"startdescription": "The eyes swim red. The mouth waters. Starving - Someone or something is driven to agression-",
+	"warmup": 15,
+	"aspects": {
+	    "revealidentity": 1
+	},
+	"slots": [
+	    {
+		"id": "needstarget",
+		"label": "Target",
+		"required": {
+		    "foe": 1,
+			"soviet": 1,
+			"faction.resuscitated" : 1,
+			"faction.anno" : 1,
+			"faction.nun" : 1
+		},
+		"forbidden": {
+		    "foe.rankofficer": 1,
+			"lake.monster.marker" : 1,
+			"uqbrood" : 1,
+			"anno.mark" : 1,
+			"valkyrie.mark" : 1,
+			"allnaval" : 1,
+			"winterlong" : 1,
+			"edgelong" : 1,
+			"foe.seventeen" : 1,
+			"wolfname" : 1
+		},
+		"greedy": true
+	    }
+	],
+	"linked": [
+	    {
+		"id": "cannibalism.attack.enemy.others.cont"
+	    },
+	    {
+		"id": "monster.nonefound"
+	    }
+	], 
+	"furthermore": [
+			{
+		"mutations": [
+	    {
+		"filter": "foe",
+		"mutate": "monster.victim",
+		"level": 1
+	    }
+				]
+			},
+			
+			{
+		"mutations": [
+	    {
+		"filter": "faction.nun",
+		"mutate": "monster.victim",
+		"level": 1
+	    }
+				]
+			},
+			
+			{
+		"mutations": [
+	    {
+		"filter": "soviet",
+		"mutate": "monster.victim",
+		"level": 1
+	    }
+				]
+			},
+			
+			{
+		"mutations": [
+	    {
+		"filter": "monster.attacker",
+		"mutate": "monster.victim",
+		"level": -3
+	    }
+				]
+			}
+		]
+    },
+	
+	{
+	"id": "defend.opportunity_friend.cannibalism.pre", 
+	"$depends": [ "3753135571"],
+	"requirements": {
+		"faction.anno": 1
+	},
+	"aspects": {
+	    "takeadditional": 1
+	},
+	"effects": {
+	    "decision.enemy.attack": 1
+	},
+	"mutations": [
+                {
+                    "filter": "monster.attacker",
+                    "mutate": "monster.attacker",
+                    "level": -1
+                }
+    ],
+	"warmup": 0,
+	"linked": [
+	    {
+		"id": "defend.opportunity_friend.cannibalism"
+	    }
+	]
+	},
+	
+	{
+	"id": "defend.opportunity_friend.cannibalism", 
+	"$depends": [ "3753135571"], 
+	"$extends": [ "defend.opportunity_friend"],
+	"requirements": {},
+	"grandReqs": {},
+	"slots": [],
+	"extantreqs": {},
+	"warmup": 0
+	},
+	
+	{
+	"id": "cannibalism.attack.enemy.others", 
+	"$depends": [ "3753135571"],
+	"linked$prepend": [
+	    {
+		"id": "defend.opportunity_friend.cannibalism.pre"
+	    }
+	]
+	},
+	
+	{
+	"id": "cannibalism.attack.enemy.others.cont",
+	"grandReqs": { 
+        "[foe.monster] + [german] + [soviet] + [faction.resuscitated] + [faction.nun] = 2": 1 
+    },
+	"linked": [
+	    {
+		"id": "friend.wrake.killed"
+	    },
+		
+	    {
+		"id": "cannibalism.attack.enemy.others.success",
+		"chance": "50"
+	    },
+		
+	    {
+		"id": "cannibalism.attack.enemy.others.defeat"
+	    }
+	]
+    },
+	
+    {
+	"id": "cannibalism.attack.enemy.others.success",
+	"label": "Hunger, Sated.",
+	"startdescription": "In the distance, something dies, and is devoured.",
+	"effects": {
+		"monster.victim": -99
+	},
+	"mutations": [
+                {
+                    "filter": "monster.attacker",
+                    "mutate": "monster.attacker",
+                    "level": -1
+                }
+    ],
+	"inductions": [
+	    {
+		"id": "produce.strife",
+		"chance": 30
+	    },
+		
+	    {
+		"id": "produce.strife.contemnant",
+		"chance": 20
+	    }
+	]
+    },
+	
+    {
+	"id": "cannibalism.attack.enemy.others.defeat",
+	"label": "Hunger, Unfulfilled",
+	"startdescription": "Unfulfilled Hunger leads to starvation, and eventually, to death.",
+	"mutations": [
+				{
+                    "filter": "monster.victim",
+                    "mutate": "monster.victim",
+                    "level": -1
+                }
+    ],
+	"effects": {
+		"monster.attacker": -99
+	},
+	"inductions": [
+	    {
+		"id": "produce.strife",
+		"chance": 30
+	    },
+		
+	    {
+		"id": "produce.strife.contemnant",
+		"chance": 20
+	    }
+	]
+    },
 	
 	{
 	"id": "active.hindrance.found.fallback", 
