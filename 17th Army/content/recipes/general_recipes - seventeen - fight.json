@@ -97,15 +97,15 @@
       "extantreqs": {
         "sobibor.here": -1,
         "edgelong": -1,
-        "friend.immortal": -1,
-        "friend.immortal.blocker": -1,
+        "seventeen.beattacked": -1,
         "seventeen.attacking": 1
       },
       "aspects": {
         "fatiguing": 1
       },
       "effects": {
-        "friend.sergei": 1
+        "friend.sergei": 1,
+        "seventeen.beattacked": 1
       },
       "haltverb": {
         "long.sergei": 99
@@ -119,9 +119,10 @@
           "additional": true,
           "expulsion": {
             "filter": {
-              "friend.sergei": 1
+              "friend.sergei": 1,
+              "seventeen.beattacked": 1
             },
-            "limit": 1
+            "limit": 99
           }
         }
       ],
@@ -152,15 +153,15 @@
       "extantreqs": {
         "sobibor.here": -1,
         "edgelong": -1,
-        "friend.immortal": -1,
-        "friend.immortal.blocker": -1,
+        "seventeen.beattacked": -1,
         "seventeen.attacking": 1
       },
       "aspects": {
         "fatiguing": 1
       },
       "effects": {
-        "friend.camilla": 1
+        "friend.camilla": 1,
+        "seventeen.beattacked": 1
       },
       "haltverb": {
         "long.camilla": 99
@@ -174,9 +175,10 @@
           "additional": true,
           "expulsion": {
             "filter": {
-              "friend.camilla": 1
+              "friend.camilla": 1,
+              "seventeen.beattacked": 1
             },
-            "limit": 1
+            "limit": 99
           }
         }
       ],
@@ -239,7 +241,7 @@
           "id": "sergei.escape.seventeen.startup"
         },
         {
-          "id": "wilhelm.attack.seventeen.startup"
+          "id": "wilhelm.attack.seventeen.startup.advance"
         }
       ]
     },
@@ -473,14 +475,33 @@
       "warmup": 30
     },
     {
+      "id": "wilhelm.attack.seventeen.startup.advance",
+      "label": "<i>Approbation</i>",
+      "requirements": {
+        "foe.wilhelm": 1
+      },
+      "extantreqs": {
+        "seventeen.attacking": 1,
+        "seventeen.beattacked": -1
+      },
+      "effects": {
+        "seventeen.beattacked": 1
+      },
+      "achievements": [
+        "achievements.wilhelmandcamillaattackseventeen"
+      ],
+      "linked": [
+        {
+          "id": "wilhelm.attack.seventeen.startup"
+        }
+      ]
+    },
+    {
       "id": "wilhelm.attack.seventeen.startup",
       "label": "<i>Approbation</i>",
       "startdescription": "“I am glad to see a mortal frame make an assault upon a Named—this is a thing the Gilded General prized.” The War-Maker laughs like his patron. “My own glory and my own pride drive me to the like; take pride, then! Man-slayer!”",
       "requirements": {
         "foe.wilhelm": 1
-      },
-      "extantreqs": {
-        "seventeen.attacking": 1
       },
       "achievements": [
         "achievements.wilhelmandcamillaattackseventeen"
@@ -504,7 +525,8 @@
       "label": "A Terrible Power",
       "startdescription": "The guns grow louder, the fires upon the horizon brighter, fiercer. A smell fills the air—kerosene, and blood, and heat, a heat that strangles. Something is coming.",
       "effects": {
-        "wilhelm": 1
+        "wilhelm": 1,
+        "seventeen.beattacked": 1
       },
       "extantreqs": {
         "seventeen.attacking": 1
@@ -1542,7 +1564,7 @@
       },
       "linked": [
         {
-          "id": "fight.seventeen.attack.camilla.slots.startup"
+          "id": "fight.seventeen.attack.camilla.slots.startup.advance"
         },
         {
           "id": "fight.seventeen.attack.camilla"
@@ -1570,6 +1592,24 @@
       "warmup": 10
     },
     {
+      "id": "fight.seventeen.attack.camilla.slots.startup.advance",
+      "label": "The Enemy of the Continent Answers",
+      "tablereqs": {
+        "friend.camilla": 1
+      },
+      "extantreqs": {
+        "seventeen.beattacked": -1
+      },
+      "effects": {
+        "seventeen.beattacked": 1
+      },
+      "linked": [
+        {
+          "id": "fight.seventeen.attack.camilla.slots.startup"
+        }
+      ]
+    },
+    {
       "id": "fight.seventeen.attack.camilla.slots.startup",
       "label": "The Enemy of the Continent Answers",
       "startdescription": "“It seems we are both in trouble.” I think I see the Enemy of the Continent give a wry smile, but almost in a breath she is all fire again. “Then let us see whether it can make an end of me—and of <i>us</i>.”",
@@ -1592,9 +1632,10 @@
           "additional": true,
           "expulsion": {
             "filter": {
-              "friend.camilla": 1
+              "friend.camilla": 1,
+              "seventeen.beattacked": 1
             },
-            "limit": 1
+            "limit": 99
           }
         }
       ],
