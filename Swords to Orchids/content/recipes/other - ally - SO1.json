@@ -1,5 +1,110 @@
 {
     "recipes": [
+	{
+		"id": "use.unmake.foe.aerial.startup",
+		"$extends": ["use.unmake.foe"],
+		"label": "Unmake",
+		"startdescription": "A shadow settles over my soul. An older, deeper hatred than my own surges within me — courses through my veins — yet I need a medium to carry it into the sky.\n\n[You require the 'Shadow of the Divided Wolf' to unmake this aerial target]",
+		"description": "Not enough. It is too far away.",
+		"requirements$add": {
+			"foe.aerial": 1
+		},
+		"slots": [
+			{
+				"id": "needswolf",
+				"label": "Medium",
+				"required": {
+					"op.wolfdivided": 1
+				},
+				"consumes": true
+			}
+		],
+		"alt": [
+			{
+				"id": "use.unmake.foe.aerial.end"
+			}
+		],
+		"linked": []
+	},
+	{
+		"id": "use.unmake.foe.aerial.end",
+		"label": "Unmake",
+		"startdescription": "My hands stretch into the sky, and now I have it —",
+		"description": "Nothing remains. Not a trace.",
+		"requirements": {
+			"op.wolfdivided": 1
+		},
+		"aspects": {
+			"fatiguing": 1
+		},
+		"effects": {
+			"foe.fighter_aircraft.refuel": -99,
+			"foe.bombers.refuel": -99,
+			"foe": -99
+		},
+		"alt": [
+			{
+				"id": "produce.strife.contemnant",
+				"additional": true,
+				"chance": 60
+			}
+		]
+	},
+    {
+      "id": "use.unmake.foe.enemyhidden",
+	  "$extends": ["use.unmake.foe"],
+      "requirements$add": {
+          "foe.umiri.mark": -1,
+          "foe.hidden": -1,
+		  "enemyhidden": 1,
+          "foe.aerial": -1
+      },
+	"alt$append": [
+		{
+			"id": "produce.wound.contemnant.unmake",
+			"additional": true
+		}
+	]
+    },
+    {
+      "id": "use.unmake.foe.ins_german",
+	  "$extends": ["use.unmake.foe"],
+      "requirements$add": {
+          "foe.umiri.mark": -1,
+          "foe.hidden": -1,
+		  "ins_german": 1,
+          "foe.aerial": -1
+      },
+	"alt$append": [
+		{
+			"id": "produce.wound.contemnant.unmake",
+			"additional": true
+		}
+	]
+    },
+    {
+      "id": "use.unmake.foe",
+      "requirements$add": {
+          "foe.umiri.mark": -1,
+          "foe.hidden": -1,
+		  "enemyhidden": -1,
+          "foe.aerial": -1,
+		  "ins_german": -1
+      }
+    },
+	{
+		"id": "produce.wound.contemnant.unmake",
+		"actionid": "explorevault_casualty",
+		"label": "I am Wounded!",
+		"startdescription": "Whether through intelligence or the lay of the land, this band of foes struggles harder than anticipated.\n\n[Unmaking an enemy with Intelligence Advantage or in Ambush will wound you]",
+		"linked": [
+			{
+				"id": "produce.wounds"
+			}
+		],
+		"warmup": 10
+	},
+
     {
 	"id": "repairdamaged.engineers",
 	"requirements": {
