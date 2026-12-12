@@ -125,7 +125,7 @@
       "burnimage": "seventeencoming",
       "playAudioTrack": "seventeencoming.mp3",
       "tableLeather": "tablecover.obdurant.winter",
-      "frost": {"strength":0.3, "coverage":0.2, "count":90,
+      "frost": {"strength":0.3, "background": 0, "coverage":0.2, "count":90,
           "size":[0.05,0.1], "edgeBias":0.75, "softness":0.85, "creep":1}
     },
     {
@@ -398,8 +398,8 @@
       "burnimage": "seventeencoming",
       "playAudioTrack": "seventeencoming.mp3",
       "tableLeather": "tablecover.obdurant.winter",
-      "frost": {"strength":0.6, "coverage":0.2, "count":90,
-          "size":[0.05,0.15], "edgeBias":0.75, "softness":0.85, "creep":1},
+      "frost": {"strength":0.5, "background": 0.65, "coverage":0.2, "count":90,
+          "size":[0.05,0.1], "edgeBias":0.75, "softness":0.85, "creep":1},
       "effects": {
         "foe.resuscitated.seventeen.3": 1,
         "foe.resuscitated.undead": 3,
@@ -434,8 +434,8 @@
       "burnimage": "seventeencoming",
       "playAudioTrack": "seventeencoming.mp3",
       "tableLeather": "tablecover.obdurant.winter",
-      "frost": {"strength":0.6, "coverage":0.2, "count":90,
-          "size":[0.05,0.15], "edgeBias":0.75, "softness":0.85, "creep":1},
+      "frost": {"strength":0.5, "background": 0.65, "coverage":0.2, "count":90,
+          "size":[0.05,0.1], "edgeBias":0.75, "softness":0.85, "creep":1},
       "effects": {
         "foe.resuscitated.seventeen.3": 1,
         "foe.resuscitated.undead": 4,
@@ -471,8 +471,8 @@
       "burnimage": "seventeencoming",
       "playAudioTrack": "seventeencoming.mp3",
       "tableLeather": "tablecover.obdurant.winter",
-      "frost": {"strength":0.6, "coverage":0.2, "count":90,
-          "size":[0.05,0.15], "edgeBias":0.75, "softness":0.85, "creep":1},
+      "frost": {"strength":0.5, "background": 0.65, "coverage":0.2, "count":90,
+          "size":[0.05,0.1], "edgeBias":0.75, "softness":0.85, "creep":1},
       "effects": {
         "foe.resuscitated.seventeen.3": 1,
         "foe.resuscitated.undead": 5,
@@ -508,8 +508,8 @@
       "burnimage": "seventeencoming",
       "playAudioTrack": "seventeencoming.mp3",
       "tableLeather": "tablecover.obdurant.winter",
-      "frost": {"strength":0.6, "coverage":0.2, "count":90,
-          "size":[0.05,0.15], "edgeBias":0.75, "softness":0.85, "creep":1},
+      "frost": {"strength":0.5, "background": 0.65, "coverage":0.2, "count":90,
+          "size":[0.05,0.1], "edgeBias":0.75, "softness":0.85, "creep":1},
       "effects": {
         "foe.resuscitated.seventeen.3": 1,
         "foe.resuscitated.undead": 8,
@@ -544,8 +544,8 @@
       "burnimage": "seventeencoming",
       "playAudioTrack": "seventeencoming.mp3",
       "tableLeather": "tablecover.obdurant.winter",
-      "frost": {"strength":0.6, "coverage":0.2, "count":90,
-          "size":[0.05,0.15], "edgeBias":0.75, "softness":0.85, "creep":1},
+      "frost": {"strength":0.5, "background": 0.65, "coverage":0.2, "count":90,
+          "size":[0.05,0.1], "edgeBias":0.75, "softness":0.85, "creep":1},
       "effects": {
         "foe.resuscitated.seventeen.3": 1,
         "foe.resuscitated.undead": 7,
@@ -748,7 +748,7 @@
         }
       ],
       "extantreqs": {
-        "strife.tracker": 4,
+        "strife.tracker": 2,
         "faction.king": -1,
         "faction.legion": -1,
         "foe.huntingparty": -1,
@@ -788,6 +788,10 @@
         {
           "id": "enemy.resuscitated.cycle.reinforcements.low",
           "chance": 40
+        },
+        {
+          "id": "enemy.resuscitated.attack.seventeen.startup.sevenstrife",
+          "additional": true
         }
       ],
       "linked": [
@@ -807,7 +811,7 @@
       "id": "enemy.resuscitated.cycle.doubleattack",
       "label": "The Chill Gathers",
       "extantreqs": {
-        "strife.tracker": 4
+        "strife.tracker": 2
       },
       "requirements": {
         "decision.enemy.doubleattack": 1
@@ -820,7 +824,7 @@
         {
           "id": "enemy.resuscitated.attack.seventeen.startup",
           "additional": true,
-          "chance": 40
+          "chance": 60
         },
         {
           "id": "enemy.resuscitated.attack.winterwolf.startup",
@@ -908,7 +912,7 @@
         {
           "id": "enemy.resuscitated.attack.seventeen.startup",
           "additional": true,
-          "chance": 40
+          "chance": 60
         },
         {
           "id": "enemy.resuscitated.attack.singleattack.startup",
@@ -986,13 +990,32 @@
       }
     },
     {
+      "id": "enemy.resuscitated.attack.seventeen.startup.sevenstrife",
+      "actionId": "enemyaction.resuscitated.bossattack",
+      "label": "The Seventeenth Night Strikes!",
+      "extantreqs": {
+        "strife.tracker": 7
+      },
+      "tablereqs": {
+        "foe.seventeen": 1
+      },
+      "effects": {
+        "decision.enemy.attack": 1
+      },
+      "linked": [
+        {
+          "id": "enemy.resuscitated.attack.seventeen.startup"
+        }
+      ]
+    },
+    {
       "id": "enemy.resuscitated.attack.seventeen.startup",
       "actionId": "enemyaction.resuscitated.bossattack",
       "label": "The Seventeenth Night Strikes!",
       "startdescription": "As the cold fire spreads across the battlefield, that dread thing begins to move.",
       "description": "No one attacks?",
       "extantreqs": {
-        "strife.tracker": 4
+        "strife.tracker": 2
       },
       "tablereqs": {
         "foe.seventeen": 1

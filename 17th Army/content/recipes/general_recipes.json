@@ -1,6 +1,93 @@
 {
   "recipes": [
     {
+      "id": "use.unmake.foe",
+      "requirements$add": {
+          "foe.seventeen": -1,
+          "foe.nun": -1
+      }
+    },
+    {
+      "id": "use.unmake.neutral",
+      "requirements$add": {
+          "neutral.nun": -1
+      }
+    },
+    {
+    "id": "use.unmake.foe.seventeenth",
+    "actionid": "abandon",
+    "label": "The Wolf's Common Tongue",
+    "startdescription": "Hatred and ruin are the Wolf's speech. I pour my hatred into one face of the Wolf, and It shall surely answer with destruction.\n\n[If you persist, this will initiate an <b>unrefusable</b> duel.]",
+    "description": "It has heard… the Wolf watches this place, until one of the two is unmade.",
+    "requirements": {
+        "skill.unmake": 1,
+        "foe": 1,
+        "foe.seventeen": 1,
+        "foe.officer": -1,
+        "foe.ingluviate.engorged": -1,
+        "foe.marinette": -1,
+        "foe.marinette.hidden": -1
+    },
+    "aspects": {
+        "fatiguing": 1
+    },
+    "effects": {
+      "op.wolfdivided": 1
+    },
+    "$priority": 5,
+    "craftable": true,
+    "warmup": 15,
+    "alt": [
+        {
+            "id": "fight.seventeen.startup.unmake",
+            "additional": true,
+            "expulsion": {
+                "filter": {
+                    "foe.seventeen": 1
+                },
+                "limit": 1
+            }
+        }
+    ]
+    },
+    {
+      "id": "fight.seventeen.startup.unmake",
+      "actionId": "enemyaction.resuscitated.bossattack",
+      "requirements": {
+        "foe.seventeen": 1
+      },
+      "setBGmusic": [
+        "fightwithseventeen.mp3"
+      ],
+      "burnimage": "choosefightseventeen",
+      "aspects": {
+        "zeroseventeen": 1
+      },
+      "mutations": [
+        {
+          "filter": "foe.seventeen",
+          "mutate": "foe.braced",
+          "level": -3,
+          "additive": true
+        },
+        {
+          "filter": "foe.seventeen",
+          "mutate": "weaknesslanternknock",
+          "level": -12,
+          "additive": true
+        }
+      ],
+      "effects": {
+        "seventeen.attacking": 1
+      },
+      "linked": [
+        {
+          "id": "fight.seventeen.cycle.low"
+        }
+      ]
+    },
+
+    {
       "id": "produce.trauma.resuscitated",
       "actionid": "despair.more",
       "label": "<b>Tor   ment</b>",
@@ -2024,7 +2111,7 @@
         "foe.seventeen": 1
       },
       "extantreqs": {
-        "strife.tracker": 4
+        "strife.tracker": 2
       },
       "effects": {
         "progression": 1,
@@ -2051,7 +2138,7 @@
         "foe.seventeen": 1
       },
       "extantreqs": {
-        "strife.tracker": 4
+        "strife.tracker": 2
       },
       "effects": {
         "progression": 1,
