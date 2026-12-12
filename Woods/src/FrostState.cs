@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
@@ -22,8 +22,12 @@ namespace JungleStudyCore
         private static float _display;
         private static float _target;
 
-        private static Texture2D _texture;
+        private static Texture2D _texture;          // 上层：雪花拼贴 / 程序生成
         private static string _textureKey = "";
+
+        private static Texture2D _backgroundTexture; // 底层：images\frost.png
+        private static string _backgroundKey = "";
+        private static bool _backgroundFailed;
 
         private static string _frostImagePath;
         private static string _snowflakePath;
@@ -38,6 +42,7 @@ namespace JungleStudyCore
 
         public static bool HasEffect { get { return _display > 0.002f; } }
         public static Texture2D Texture { get { return _texture; } }
+        public static Texture2D BackgroundTexture { get { return _backgroundTexture; } }
         public static Color Color { get { return _current.Color; } }
         public static float Alpha { get { return Mathf.Clamp01(_display); } }
         public static Vector2 UvOffset { get { return _uvOffset; } }
@@ -100,6 +105,7 @@ namespace JungleStudyCore
                 { "coverage", _current.Coverage },
                 { "softness", _current.Softness },
                 { "creep", _current.Creep },
+                { "background", _current.Background },
                 { "count", _current.Count },
                 { "size", new JArray(_current.SizeMin, _current.SizeMax) },
                 { "edgeBias", _current.EdgeBias },
@@ -167,9 +173,51 @@ namespace JungleStudyCore
 
         private static void EnsureTexture()
         {
+            EnsureBackground();
+
             if (TryCollage()) return;
-            if (TryFrostImage()) return;
+            if (_backgroundTexture != null) return;
+
             BuildProcedural();
+        }
+
+        /// <summary>
+        /// 底层大图与雪花拼贴可以同时存在：大图铺底，拼贴叠在上面。
+        /// </summary>
+        private static void EnsureBackground()
+        {
+            if (_frostImagePath == null || _backgroundFailed) return;
+
+            string key = "bg|" + _frostImagePath;
+            if (_backgroundTexture != null && _backgroundKey == key) return;
+
+            try
+            {
+                byte[] bytes = File.ReadAllBytes(_frostImagePath);
+                Texture2D texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                texture.wrapMode = TextureWrapMode.Clamp;
+                texture.filterMode = FilterMode.Bilinear;
+                texture.name = "WoodsFrostBackground";
+
+                if (!texture.LoadImage(bytes))
+                {
+                    Log.Warn("frost: background image could not be decoded, ignored");
+                    UnityEngine.Object.Destroy(texture);
+                    _backgroundFailed = true;
+                    return;
+                }
+
+                if (_backgroundTexture != null) UnityEngine.Object.Destroy(_backgroundTexture);
+
+                _backgroundTexture = texture;
+                _backgroundKey = key;
+                Log.Info("frost: background image loaded (" + texture.width + "x" + texture.height + ")");
+            }
+            catch (Exception e)
+            {
+                Log.Warn("frost: background load failed (" + e.Message + ")");
+                _backgroundFailed = true;
+            }
         }
 
         // 1) 单朵雪花拼贴
@@ -361,44 +409,6 @@ namespace JungleStudyCore
             float newDist = pushed * half;
             return t < half ? newDist : 1f - newDist;
         }
-        // 2) 现成整张霜图
-        private static bool TryFrostImage()
-        {
-            if (_frostImagePath == null || _frostImageFailed) return false;
-
-            string key = "image|" + _frostImagePath;
-            if (_texture != null && _textureKey == key) return true;
-
-            try
-            {
-                byte[] bytes = File.ReadAllBytes(_frostImagePath);
-                Texture2D texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-                texture.wrapMode = TextureWrapMode.Clamp;
-                texture.filterMode = FilterMode.Bilinear;
-                texture.name = "WoodsFrostImage";
-
-                if (!texture.LoadImage(bytes))
-                {
-                    Log.Warn("frost: frost.png could not be decoded, falling back");
-                    UnityEngine.Object.Destroy(texture);
-                    _frostImageFailed = true;
-                    return false;
-                }
-
-                if (_texture != null) UnityEngine.Object.Destroy(_texture);
-                _texture = texture;
-                _textureKey = key;
-                Log.Info("frost: full image loaded (" + texture.width + "x" + texture.height + ")");
-                return true;
-            }
-            catch (Exception e)
-            {
-                Log.Warn("frost: frost.png failed (" + e.Message + "), falling back");
-                _frostImageFailed = true;
-                return false;
-            }
-        }
-
         // 3) 程序生成
         private static void BuildProcedural()
         {

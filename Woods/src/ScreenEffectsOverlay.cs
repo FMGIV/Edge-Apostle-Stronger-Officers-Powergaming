@@ -157,10 +157,30 @@ namespace JungleStudyCore
         }
 
         /// <summary>玻璃结霜：画在雾之上、暗角之下，像贴在镜头玻璃上的一层霜。</summary>
+        /// <summary>
+        /// 结霜：底层大图（images\frost.png）+ 上层雪花拼贴（images\snowflake.png），两层可同时存在。
+        /// 大图用 frost.background 单独控制浓度，雪花用 frost.strength。
+        /// </summary>
         private static void DrawFrost()
         {
             if (!FrostState.HasEffect) return;
 
+            Rect fullScreen = new Rect(0f, 0f, Screen.width, Screen.height);
+
+            // 1) 底层大图：保留原图颜色，只调透明度
+            Texture2D background = FrostState.BackgroundTexture;
+            if (background != null)
+            {
+                float backgroundAlpha = Mathf.Clamp01(FrostState.Alpha * FrostState.Current.Background);
+
+                if (backgroundAlpha > 0.002f)
+                {
+                    GUI.color = new Color(1f, 1f, 1f, backgroundAlpha);
+                    GUI.DrawTexture(fullScreen, background, ScaleMode.StretchToFill, true);
+                }
+            }
+
+            // 2) 上层雪花拼贴
             Texture2D texture = FrostState.Texture;
             if (texture == null) return;
 
@@ -171,7 +191,7 @@ namespace JungleStudyCore
                 Mathf.Clamp01(FrostState.Alpha * FrostState.Breath));
 
             GUI.DrawTextureWithTexCoords(
-                new Rect(0f, 0f, Screen.width, Screen.height), texture,
+                fullScreen, texture,
                 new Rect(offset.x, offset.y, 1f, 1f), true);
         }
 

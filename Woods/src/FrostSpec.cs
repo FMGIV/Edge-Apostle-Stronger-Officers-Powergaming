@@ -16,6 +16,7 @@ namespace JungleStudyCore
         public const float DefaultCoverage = 0.45f;
         public const float DefaultSoftness = 0.5f;
         public const float DefaultCreep = 0.3f;
+        public const float DefaultBackground = 0.5f;
         public const int DefaultCount = 140;
         public const float DefaultSizeMin = 0.02f;
         public const float DefaultSizeMax = 0.07f;
@@ -27,6 +28,9 @@ namespace JungleStudyCore
         public float Coverage = DefaultCoverage;
         public float Softness = DefaultSoftness;
         public float Creep = DefaultCreep;
+
+        /// <summary>底层大图（images\frost.png）的不透明度倍率。</summary>
+        public float Background = DefaultBackground;
         public Color Color = DefaultColor;
 
         // 雪花拼贴参数（需要 images\snowflake.png）
@@ -45,6 +49,7 @@ namespace JungleStudyCore
                 Coverage = DefaultCoverage,
                 Softness = DefaultSoftness,
                 Creep = DefaultCreep,
+                Background = DefaultBackground,
                 Color = DefaultColor,
                 Count = DefaultCount,
                 SizeMin = DefaultSizeMin,
@@ -80,6 +85,7 @@ namespace JungleStudyCore
                 Coverage = DefaultCoverage,
                 Softness = DefaultSoftness,
                 Creep = DefaultCreep,
+                Background = DefaultBackground,
                 Count = DefaultCount,
                 SizeMin = DefaultSizeMin,
                 SizeMax = DefaultSizeMax,
@@ -104,6 +110,11 @@ namespace JungleStudyCore
                 {
                     float v;
                     if (VignetteSpec.TryFloat(prop.Value, out v)) spec.Softness = v;
+                }
+                else if (string.Equals(name, "background", StringComparison.OrdinalIgnoreCase))
+                {
+                    float v;
+                    if (VignetteSpec.TryFloat(prop.Value, out v)) spec.Background = v;
                 }
                 else if (string.Equals(name, "creep", StringComparison.OrdinalIgnoreCase))
                 {
@@ -187,6 +198,7 @@ namespace JungleStudyCore
             Coverage = Mathf.Clamp(Coverage, 0.05f, 1.2f);
             Softness = Mathf.Clamp(Softness, 0.05f, 1f);
             Creep = Mathf.Clamp01(Creep);
+            Background = Mathf.Clamp01(Background);
             Count = Mathf.Clamp(Count, 10, 400);
             SizeMin = Mathf.Clamp(SizeMin, 0.005f, 0.4f);
             SizeMax = Mathf.Clamp(SizeMax, 0.005f, 0.4f);
@@ -209,6 +221,7 @@ namespace JungleStudyCore
                    " coverage=" + Coverage.ToString("0.##") +
                    " softness=" + Softness.ToString("0.##") +
                    " creep=" + Creep.ToString("0.##") +
+                   " background=" + Background.ToString("0.##") +
                    " color=" + Color.r.ToString("0.##") + "," + Color.g.ToString("0.##") + "," + Color.b.ToString("0.##") +
                    " count=" + Count +
                    " size=" + SizeMin.ToString("0.##") + "~" + SizeMax.ToString("0.##") +
