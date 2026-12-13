@@ -90,13 +90,17 @@ namespace JungleStudyCore
                 FogSpec fog;
                 FrostSpec frost;
                 FlareSpec flare;
+                SeaSpec sea;
+                GlassSpec glass;
 
                 bool hasVignette = ContentLibrary.TryGetVignette(id, out vignette);
                 bool hasFog = ContentLibrary.TryGetFog(id, out fog);
                 bool hasFrost = ContentLibrary.TryGetFrost(id, out frost);
                 bool hasFlare = ContentLibrary.TryGetFlare(id, out flare);
+                bool hasSea = ContentLibrary.TryGetSea(id, out sea);
+                bool hasGlass = ContentLibrary.TryGetGlass(id, out glass);
 
-                if (!hasVignette && !hasFog && !hasFrost && !hasFlare) return;
+                if (!hasVignette && !hasFog && !hasFrost && !hasFlare && !hasSea && !hasGlass) return;
 
                 float now = Time.unscaledTime;
                 float last;
@@ -127,6 +131,18 @@ namespace JungleStudyCore
                 {
                     Log.Info("recipe '" + id + "' completed -> flare " + flare);
                     FlareState.Apply(flare);
+                }
+
+                if (hasSea)
+                {
+                    Log.Info("recipe '" + id + "' completed -> sea " + sea);
+                    SeaState.Apply(sea);
+                }
+
+                if (hasGlass)
+                {
+                    Log.Info("recipe '" + id + "' completed -> glass " + glass);
+                    GlassState.Apply(glass);
                 }
             }
             catch (Exception e)

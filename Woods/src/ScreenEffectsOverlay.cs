@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 
 namespace JungleStudyCore
@@ -45,6 +45,8 @@ namespace JungleStudyCore
                 FogState.Tick(Time.unscaledDeltaTime);
                 FrostState.Tick(Time.unscaledDeltaTime);
                 FlareState.Tick(Time.unscaledDeltaTime);
+                SeaState.Tick(Time.unscaledDeltaTime);
+                GlassState.Tick(Time.unscaledDeltaTime);
 
                 if (Time.unscaledTime < _nextTabletopCheck) return;
 
@@ -82,7 +84,13 @@ namespace JungleStudyCore
                 DrawVignette();
                 GUI.color = previous;
 
+                DrawSea();
+                GUI.color = previous;
+
                 DrawFlare();
+                GUI.color = previous;
+
+                DrawGlass();
                 GUI.color = previous;
             }
             catch (Exception e)
@@ -281,6 +289,161 @@ namespace JungleStudyCore
             GUI.DrawTexture(
                 new Rect(center.x - width * 0.5f, center.y - height * 0.5f, width, height),
                 texture, ScaleMode.StretchToFill, true);
+        }
+
+        /// <summary>
+        /// 深海/洪水：深蓝水体 → 浑浊 → 两层水纹 → 侧向光柱 → 深度压暗 → 水下颗粒。
+        /// 画在暗角之上、光晕之下（光晕代表穿透水面的阳光）。
+        /// </summary>
+        private static void DrawSea()
+        {
+            if (!SeaState.HasEffect) return;
+
+            SeaSpec spec = SeaState.Current;
+            float alpha = SeaState.Alpha;
+            if (alpha <= 0.002f) return;
+
+            float width = Screen.width;
+            float height = Screen.height;
+            Rect fullScreen = new Rect(0f, 0f, width, height);
+
+            Vector2 wobble = SeaState.WobbleOffset;
+
+            // 1) 深蓝水体
+            GUI.color = new Color(spec.Color.r, spec.Color.g, spec.Color.b, Mathf.Clamp01(alpha * 0.55f));
+            GUI.DrawTexture(fullScreen, Texture2D.whiteTexture, ScaleMode.StretchToFill, true);
+
+            // 2) 浑浊：低频噪声大尺度平铺
+            Texture2D murk = SeaState.Murk;
+            if (murk != null && spec.Murky > 0.001f)
+            {
+                Vector2 mo = SeaState.MurkOffset + wobble;
+                GUI.color = new Color(0.75f, 0.85f, 0.95f, Mathf.Clamp01(alpha * spec.Murky * 0.22f));
+                GUI.DrawTextureWithTexCoords(fullScreen, murk, new Rect(mo.x, mo.y, 1.2f, 1.2f), true);
+            }
+
+            // 3) 水纹：两层不同尺度与速度
+            Texture2D ripple = SeaState.Ripple;
+            if (ripple != null && spec.Ripples > 0.001f)
+            {
+                Vector2 r1 = SeaState.RippleOffsetA + wobble * 1.5f;
+                GUI.color = new Color(0.85f, 0.95f, 1f, Mathf.Clamp01(alpha * spec.Ripples * 0.16f));
+                GUI.DrawTextureWithTexCoords(fullScreen, ripple, new Rect(r1.x, r1.y, 2.2f, 1.4f), true);
+
+                Vector2 r2 = SeaState.RippleOffsetB + wobble * 2.2f;
+                GUI.color = new Color(0.80f, 0.92f, 1f, Mathf.Clamp01(alpha * spec.Ripples * 0.11f));
+                GUI.DrawTextureWithTexCoords(fullScreen, ripple, new Rect(r2.x, r2.y, 3.4f, 2.2f), true);
+            }
+
+            // 4) 侧向光柱：按 rayAngle 旋转，从上方射入
+            Texture2D ray = SeaState.Ray;
+            if (ray != null && spec.Rays > 0.001f)
+            {
+                Matrix4x4 previousMatrix = GUI.matrix;
+                Vector2 pivot = new Vector2(width * 0.5f, 0f);
+
+                GUIUtility.RotateAroundPivot(spec.RayAngle, pivot);
+
+                float beamWidth = width * 0.9f;
+                float beamHeight = height * 1.8f;
+                Rect beam = new Rect(pivot.x - beamWidth * 0.5f, 0f, beamWidth, beamHeight);
+
+                GUI.color = new Color(0.80f, 0.92f, 1f, Mathf.Clamp01(alpha * spec.Rays * 0.20f));
+                GUI.DrawTexture(beam, ray, ScaleMode.StretchToFill, true);
+
+                GUI.matrix = previousMatrix;
+            }
+
+            // 5) 深度压暗：四周 + 底部
+            Texture2D depth = SeaState.DepthMask;
+            if (depth != null && spec.Depth > 0.001f)
+            {
+                GUI.color = new Color(spec.Color.r * 0.5f, spec.Color.g * 0.5f, spec.Color.b * 0.6f,
+                    Mathf.Clamp01(alpha * spec.Depth * 0.75f));
+                GUI.DrawTexture(fullScreen, depth, ScaleMode.StretchToFill, true);
+            }
+
+            // 6) 水下颗粒
+            Texture2D grain = SeaState.Grain;
+            if (grain != null && spec.Grain > 0.001f)
+            {
+                float scroll = (Time.unscaledTime * 0.6f * spec.Speed) % 1f;
+                GUI.color = new Color(0.9f, 0.95f, 1f, Mathf.Clamp01(alpha * spec.Grain * 0.10f));
+                GUI.DrawTextureWithTexCoords(fullScreen, grain, new Rect(0.31f, scroll, 3f, 2f), true);
+            }
+        }
+
+        /// <summary>
+        /// 隔玻璃观看：色偏 → 边缘反光斜带 → 灰尘污渍 → 边缘厚度（折射感）。
+        /// 画在最上层——它是镜头前的那层玻璃，连光晕也在它后面。
+        /// </summary>
+        private static void DrawGlass()
+        {
+            if (!GlassState.HasEffect) return;
+
+            GlassSpec spec = GlassState.Current;
+            float alpha = GlassState.Alpha;
+            if (alpha <= 0.002f) return;
+
+            float width = Screen.width;
+            float height = Screen.height;
+            Rect fullScreen = new Rect(0f, 0f, width, height);
+
+            // 1) 玻璃色偏
+            GUI.color = new Color(spec.Color.r, spec.Color.g, spec.Color.b, Mathf.Clamp01(alpha * 0.16f));
+            GUI.DrawTexture(fullScreen, Texture2D.whiteTexture, ScaleMode.StretchToFill, true);
+
+            // 2) 边缘反光：斜向柔带
+            Texture2D sheen = GlassState.Sheen;
+            if (sheen != null && spec.Reflection > 0.001f)
+            {
+                Matrix4x4 previousMatrix = GUI.matrix;
+                Vector2 pivot = new Vector2(width * 0.5f, height * 0.5f);
+
+                GUIUtility.RotateAroundPivot(-18f, pivot);
+
+                float diagonal = Mathf.Sqrt(width * width + height * height);
+                Rect rotated = new Rect(pivot.x - diagonal * 0.5f, pivot.y - diagonal * 0.5f, diagonal, diagonal);
+
+                GUI.color = new Color(1f, 1f, 1f, Mathf.Clamp01(alpha * spec.Reflection * 0.35f));
+                GUI.DrawTexture(rotated, sheen, ScaleMode.StretchToFill, true);
+
+                GUI.matrix = previousMatrix;
+            }
+
+            // 3) 灰尘与污渍
+            Texture2D dirt = GlassState.Dirt;
+            if (dirt != null && spec.Dirt > 0.001f)
+            {
+                Vector2 offset = GlassState.DirtOffset;
+                GUI.color = new Color(1f, 1f, 1f, Mathf.Clamp01(alpha * spec.Dirt * 0.22f));
+                GUI.DrawTextureWithTexCoords(fullScreen, dirt, new Rect(offset.x, offset.y, 2.5f, 2.5f), true);
+            }
+
+            // 4) 边缘厚度：玻璃边缘的折射/发白感
+            Texture2D edge = GlassState.EdgeMask;
+            if (edge != null && spec.Refraction > 0.001f)
+            {
+                GUI.color = new Color(
+                    Mathf.Clamp01(spec.Color.r * 1.1f),
+                    Mathf.Clamp01(spec.Color.g * 1.1f),
+                    Mathf.Clamp01(spec.Color.b * 1.1f),
+                    Mathf.Clamp01(alpha * spec.Refraction * 0.45f));
+
+                GUI.DrawTexture(fullScreen, edge, ScaleMode.StretchToFill, true);
+            }
+
+            // 5) 白色块状反光：随相机位置位移（相机不动则不动）
+            Texture2D blocks = GlassState.Blocks;
+            if (blocks != null && spec.Blocks > 0.001f)
+            {
+                Vector2 offset = GlassState.BlocksOffset;
+
+                GUI.color = new Color(1f, 1f, 1f, Mathf.Clamp01(alpha * spec.Blocks * 0.30f));
+                GUI.DrawTextureWithTexCoords(
+                    fullScreen, blocks,
+                    new Rect(offset.x, offset.y, 1.2f, 1.2f), true);
+            }
         }
 
         private static void DrawVignette()

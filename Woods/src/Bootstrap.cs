@@ -21,7 +21,9 @@ namespace JungleStudyCore
                 Log.Info("ready: " + ContentLibrary.VignetteCount + " vignette / " +
                          ContentLibrary.FogCount + " fog / " +
                          ContentLibrary.FrostCount + " frost / " +
-                         ContentLibrary.FlareCount + " flare recipe(s) armed");
+                         ContentLibrary.FlareCount + " flare / " +
+                         ContentLibrary.SeaCount + " sea / " +
+                         ContentLibrary.GlassCount + " glass recipe(s) armed");
             }
             catch (Exception e)
             {

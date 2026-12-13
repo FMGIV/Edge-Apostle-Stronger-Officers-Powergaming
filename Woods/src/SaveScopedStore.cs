@@ -88,13 +88,17 @@ namespace JungleStudyCore
                 JToken fog = FogState.Snapshot();
                 JToken frost = FrostState.Snapshot();
                 JToken flare = FlareState.Snapshot();
+                JToken sea = SeaState.Snapshot();
+                JToken glass = GlassState.Snapshot();
 
                 JObject obj = new JObject
                 {
                     { "vignette", vignette ?? (JToken)JValue.CreateNull() },
                     { "fog", fog ?? (JToken)JValue.CreateNull() },
                     { "frost", frost ?? (JToken)JValue.CreateNull() },
-                    { "flare", flare ?? (JToken)JValue.CreateNull() }
+                    { "flare", flare ?? (JToken)JValue.CreateNull() },
+                    { "sea", sea ?? (JToken)JValue.CreateNull() },
+                    { "glass", glass ?? (JToken)JValue.CreateNull() }
                 };
 
                 File.WriteAllText(Path.Combine(_directory, key + ".json"), obj.ToString());
@@ -133,6 +137,8 @@ namespace JungleStudyCore
                 FogState.Restore(obj["fog"]);
                 FrostState.Restore(obj["frost"]);
                 FlareState.Restore(obj["flare"]);
+                SeaState.Restore(obj["sea"]);
+                GlassState.Restore(obj["glass"]);
 
                 Log.Info("save store: loaded '" + key + "'");
             }
@@ -149,6 +155,8 @@ namespace JungleStudyCore
             FogState.Reset();
             FrostState.Reset();
             FlareState.Reset();
+            SeaState.Reset();
+            GlassState.Reset();
         }
     }
 }

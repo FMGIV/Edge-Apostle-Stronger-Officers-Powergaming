@@ -154,21 +154,76 @@
 
 参考 `examples\flare_example.json`。
 
----
+### 深海 / 洪水 `sea`
 
-## 四、从源码重建
+整屏「泡在深水里」的氛围：深蓝水体 + 浑浊 + 水纹波动 + 侧向光柱 + 边缘压暗 + 水下颗粒。
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+```jsonc
+"sea": 0.8
+"sea": 0
+"sea": {
+  "strength": 0.85,
+  "color": [0.06, 0.18, 0.32],
+  "ripples": 0.6,
+  "speed": 0.4,
+  "murky": 0.55,
+  "rays": 0.65,
+  "rayAngle": 22,
+  "depth": 0.55,
+  "wobble": 0.18,
+  "grain": 0.3
+}
 ```
 
-需要 .NET SDK（用自带 Roslyn `csc`），脚本里 `$GameManaged` 指向游戏 `cultistsimulator_Data\Managed`，换盘符请改。
-`lib\0Harmony.dll` 随包附带（Harmony 2.2.1，MIT），构建后会自动复制到 `dll\` 下。
+| 字段 | 含义 | 范围 | 默认 |
+|---|---|---|---|
+| `strength` | 水体整体浓度 | 0～1 | 0.8 |
+| `color` | 水色（0～1 或 0～255） | — | 深蓝 `0.06,0.18,0.32` |
+| `ripples` | 水纹强度 | 0～1 | 0.6 |
+| `speed` | 水流快慢 | 0～2 | 0.4 |
+| `murky` | 浑浊度 | 0～1 | 0.5 |
+| `rays` | 侧向光柱强度，0 = 关闭 | 0～1 | 0.6 |
+| `rayAngle` | 光柱入射角（度，正值向右倾） | -80～80 | 20 |
+| `depth` | 压抑感（四周与底部压暗） | 0～1 | 0.5 |
+| `wobble` | 隔水观看的微晃 | 0～1 | 0.15 |
+| `grain` | 水下颗粒 | 0～1 | 0.3 |
 
----
+渲染顺序：雾 → 霜 → 暗角 → **海水** → 光晕（光晕代表穿透水面的阳光）。
 
-## 五、改名注意事项
+参考 `examples\sea_example.json`。
 
-模组名与 DLL 内的入口类名是硬绑定：游戏按「显示名去掉非字母数字」找类，DLL 文件名也必须与之一致。
-改 `synopsis.json` 的 `name`（或改文件夹名）后，必须同步改 `src/Entry.cs` 的类名并重新 `build.ps1`，
-否则模组能加载、但 `Initialise` 不会被调用，所有效果失效。
+### 隔玻璃观看 `glass`
+
+在镜头前加一层玻璃（不含窗框）：轻微色偏 + 边缘反光 + 灰尘污渍 + 边缘厚度（折射感）。
+
+```jsonc
+"glass": 0.6
+"glass": 0
+"glass": {
+  "strength": 0.6,
+  "color": [0.74, 0.86, 0.82],
+  "reflection": 0.4,
+  "dirt": 0.35,
+  "refraction": 0.25
+}
+```
+
+| 字段 | 含义 | 范围 | 默认 |
+|---|---|---|---|
+| `strength` | 玻璃整体浓度 | 0～1 | 0.6 |
+| `color` | 玻璃色（微偏青绿，0～1 或 0～255） | — | `0.74,0.86,0.82` |
+| `reflection` | 边缘斜向反光强度 | 0～1 | 0.4 |
+| `dirt` | 灰尘与污渍 | 0～1 | 0.35 |
+| `refraction` | 边缘厚度/折射感 | 0～1 | 0.25 |
+| `blocks` | 白色块状反光（模拟映出的窗框/墙面亮部，遮挡内部） | 0～1 | 0.45 |
+| `parallax` | 视差跟随强度：相机移动时反光位移倍率，0 = 不跟 | 0～2 | 1.0 |
+| `blockCount` | 反光块数量 | 0～80 | 14 |
+| `blockAngle` | 反光块倾角（度） | -90～90 | 0 |
+| `blockWidth` | 反光块长度，数字或 `[min,max]`（占画面宽度比） | 0.005～1 | `[0.05,0.21]` |
+| `blockHeight` | 反光块粗细，数字或 `[min,max]`（占画面高度比） | 0.005～1 | `[0.04,0.14]` |
+| `blockShape` | 形状：`rect` 硬边矩形 / `round` 圆角椭圆 | — | `rect` |
+
+绘制顺序：雾 → 霜 → 暗角 → 海水 → 光晕 → **玻璃**（玻璃是镜头前最后一层，连光晕都在它后面）。
+
+参考 `examples\glass_example.json`。
+

@@ -19,6 +19,8 @@ namespace JungleStudyCore
         private const string FogKeyword = "fog";
         private const string FrostKeyword = "frost";
         private const string FlareKeyword = "flare";
+        private const string SeaKeyword = "sea";
+        private const string GlassKeyword = "glass";
         private const long MaxFileBytes = 16L * 1024 * 1024;
 
         private static readonly Dictionary<string, VignetteSpec> VignettesById =
@@ -33,10 +35,18 @@ namespace JungleStudyCore
         private static readonly Dictionary<string, FlareSpec> FlaresById =
             new Dictionary<string, FlareSpec>(StringComparer.OrdinalIgnoreCase);
 
+        private static readonly Dictionary<string, SeaSpec> SeasById =
+            new Dictionary<string, SeaSpec>(StringComparer.OrdinalIgnoreCase);
+
+        private static readonly Dictionary<string, GlassSpec> GlassesById =
+            new Dictionary<string, GlassSpec>(StringComparer.OrdinalIgnoreCase);
+
         public static int VignetteCount { get { return VignettesById.Count; } }
         public static int FogCount { get { return FogsById.Count; } }
         public static int FrostCount { get { return FrostsById.Count; } }
         public static int FlareCount { get { return FlaresById.Count; } }
+        public static int SeaCount { get { return SeasById.Count; } }
+        public static int GlassCount { get { return GlassesById.Count; } }
 
         public static bool TryGetVignette(string recipeId, out VignetteSpec spec)
         {
@@ -66,12 +76,28 @@ namespace JungleStudyCore
             return FlaresById.TryGetValue(recipeId.Trim(), out spec);
         }
 
+        public static bool TryGetSea(string recipeId, out SeaSpec spec)
+        {
+            spec = null;
+            if (string.IsNullOrEmpty(recipeId)) return false;
+            return SeasById.TryGetValue(recipeId.Trim(), out spec);
+        }
+
+        public static bool TryGetGlass(string recipeId, out GlassSpec spec)
+        {
+            spec = null;
+            if (string.IsNullOrEmpty(recipeId)) return false;
+            return GlassesById.TryGetValue(recipeId.Trim(), out spec);
+        }
+
         public static void Reload(Mod mod)
         {
             VignettesById.Clear();
             FogsById.Clear();
             FrostsById.Clear();
             FlaresById.Clear();
+            SeasById.Clear();
+            GlassesById.Clear();
 
             List<string> roots = CollectRoots(mod);
             int fileCount = 0;
@@ -79,6 +105,8 @@ namespace JungleStudyCore
             int fogHits = 0;
             int frostHits = 0;
             int flareHits = 0;
+            int seaHits = 0;
+            int glassHits = 0;
 
             foreach (string root in roots)
             {
@@ -101,12 +129,14 @@ namespace JungleStudyCore
                     fileCount++;
                     try
                     {
-                        int v, f, fr, fl;
-                        ScanFile(path, out v, out f, out fr, out fl);
+                        int v, f, fr, fl, se, gl;
+                        ScanFile(path, out v, out f, out fr, out fl, out se, out gl);
                         vignetteHits += v;
                         fogHits += f;
                         frostHits += fr;
                         flareHits += fl;
+                        seaHits += se;
+                        glassHits += gl;
                     }
                     catch (Exception e)
                     {
@@ -119,7 +149,9 @@ namespace JungleStudyCore
                      "vignette: " + VignettesById.Count + " recipe(s) from " + vignetteHits + " match(es); " +
                      "fog: " + FogsById.Count + " recipe(s) from " + fogHits + " match(es); " +
                      "frost: " + FrostsById.Count + " recipe(s) from " + frostHits + " match(es); " +
-                     "flare: " + FlaresById.Count + " recipe(s) from " + flareHits + " match(es).");
+                     "flare: " + FlaresById.Count + " recipe(s) from " + flareHits + " match(es); " +
+                     "sea: " + SeasById.Count + " recipe(s) from " + seaHits + " match(es); " +
+                     "glass: " + GlassesById.Count + " recipe(s) from " + glassHits + " match(es).");
 
             foreach (KeyValuePair<string, VignetteSpec> kv in VignettesById)
             {
@@ -134,6 +166,16 @@ namespace JungleStudyCore
             foreach (KeyValuePair<string, FrostSpec> kv in FrostsById)
             {
                 Log.Info("  frost    '" + kv.Key + "' -> " + kv.Value);
+            }
+
+            foreach (KeyValuePair<string, GlassSpec> kv in GlassesById)
+            {
+                Log.Info("  glass    '" + kv.Key + "' -> " + kv.Value);
+            }
+
+            foreach (KeyValuePair<string, SeaSpec> kv in SeasById)
+            {
+                Log.Info("  sea      '" + kv.Key + "' -> " + kv.Value);
             }
 
             foreach (KeyValuePair<string, FlareSpec> kv in FlaresById)
@@ -192,12 +234,14 @@ namespace JungleStudyCore
             return roots;
         }
 
-        private static void ScanFile(string path, out int vignettes, out int fogs, out int frosts, out int flares)
+        private static void ScanFile(string path, out int vignettes, out int fogs, out int frosts, out int flares, out int seas, out int glasses)
         {
             vignettes = 0;
             fogs = 0;
             frosts = 0;
             flares = 0;
+            seas = 0;
+            glasses = 0;
 
             FileInfo info = new FileInfo(path);
             if (info.Length <= 0 || info.Length > MaxFileBytes) return;
@@ -207,7 +251,9 @@ namespace JungleStudyCore
             bool maybeFog = text.IndexOf(FogKeyword, StringComparison.OrdinalIgnoreCase) >= 0;
             bool maybeFrost = text.IndexOf(FrostKeyword, StringComparison.OrdinalIgnoreCase) >= 0;
             bool maybeFlare = text.IndexOf(FlareKeyword, StringComparison.OrdinalIgnoreCase) >= 0;
-            if (!maybeVignette && !maybeFog && !maybeFrost && !maybeFlare) return;
+            bool maybeSea = text.IndexOf("\"" + SeaKeyword + "\"", StringComparison.OrdinalIgnoreCase) >= 0;
+            bool maybeGlass = text.IndexOf("\"" + GlassKeyword + "\"", StringComparison.OrdinalIgnoreCase) >= 0;
+            if (!maybeVignette && !maybeFog && !maybeFrost && !maybeFlare && !maybeSea && !maybeGlass) return;
 
             JToken token;
             try
@@ -219,10 +265,10 @@ namespace JungleStudyCore
                 return;
             }
 
-            Walk(token, path, ref vignettes, ref fogs, ref frosts, ref flares);
+            Walk(token, path, ref vignettes, ref fogs, ref frosts, ref flares, ref seas, ref glasses);
         }
 
-        private static void Walk(JToken token, string path, ref int vignettes, ref int fogs, ref int frosts, ref int flares)
+        private static void Walk(JToken token, string path, ref int vignettes, ref int fogs, ref int frosts, ref int flares, ref int seas, ref int glasses)
         {
             JObject obj = token as JObject;
             if (obj == null)
@@ -232,7 +278,7 @@ namespace JungleStudyCore
 
                 foreach (JToken child in arr)
                 {
-                    Walk(child, path, ref vignettes, ref fogs, ref frosts, ref flares);
+                    Walk(child, path, ref vignettes, ref fogs, ref frosts, ref flares, ref seas, ref glasses);
                 }
 
                 return;
@@ -243,6 +289,8 @@ namespace JungleStudyCore
             JToken fogToken = null;
             JToken frostToken = null;
             JToken flareToken = null;
+            JToken seaToken = null;
+            JToken glassToken = null;
 
             foreach (JProperty prop in obj.Properties())
             {
@@ -266,6 +314,14 @@ namespace JungleStudyCore
                 else if (string.Equals(prop.Name, FlareKeyword, StringComparison.OrdinalIgnoreCase))
                 {
                     flareToken = prop.Value;
+                }
+                else if (string.Equals(prop.Name, SeaKeyword, StringComparison.OrdinalIgnoreCase))
+                {
+                    seaToken = prop.Value;
+                }
+                else if (string.Equals(prop.Name, GlassKeyword, StringComparison.OrdinalIgnoreCase))
+                {
+                    glassToken = prop.Value;
                 }
             }
 
@@ -359,9 +415,53 @@ namespace JungleStudyCore
                 }
             }
 
+            if (seaToken != null)
+            {
+                if (!hasId)
+                {
+                    Log.Warn("sea found without a sibling \"id\" in " + path + " (ignored)");
+                }
+                else
+                {
+                    string error;
+                    SeaSpec spec = SeaSpec.Parse(seaToken, out error);
+                    if (spec != null)
+                    {
+                        SeasById[id.Trim()] = spec;
+                        seas++;
+                    }
+                    else
+                    {
+                        Log.Warn("sea for '" + id + "' ignored (" + error + ") in " + path);
+                    }
+                }
+            }
+
+            if (glassToken != null)
+            {
+                if (!hasId)
+                {
+                    Log.Warn("glass found without a sibling \"id\" in " + path + " (ignored)");
+                }
+                else
+                {
+                    string error;
+                    GlassSpec spec = GlassSpec.Parse(glassToken, out error);
+                    if (spec != null)
+                    {
+                        GlassesById[id.Trim()] = spec;
+                        glasses++;
+                    }
+                    else
+                    {
+                        Log.Warn("glass for '" + id + "' ignored (" + error + ") in " + path);
+                    }
+                }
+            }
+
             foreach (JProperty prop in obj.Properties())
             {
-                Walk(prop.Value, path, ref vignettes, ref fogs, ref frosts, ref flares);
+                Walk(prop.Value, path, ref vignettes, ref fogs, ref frosts, ref flares, ref seas, ref glasses);
             }
         }
     }
