@@ -231,7 +231,7 @@
     },
     {
       "id": "produce.pillar.seventeen",
-      "actionId": "enemyaction.resuscitated.out",
+      "actionId": "enemyaction.resuscitated.pillar",
       "label": "A Century of Long Winter",
       "startdescription": "This Long Winter has endured for a full hundred years, and the Hours await one who can bring it to an end…",
       "description": "And so I must give my answer.",
@@ -243,7 +243,7 @@
         "mission.nunanna.c": 1
       },
       "maxexecutions": 1,
-      "warmup": 10
+      "warmup": 15
     },
     {
       "id": "visit.shrinecolonel.contemplation",
@@ -255,9 +255,6 @@
     },
     {
       "id": "visit.shrinecolonel.contemplation.nunanna",
-      "$extends": [
-        "visit.shrinecolonel.contemplation"
-      ],
       "label": "Seeking the truth at the shrine of the Iron God",
       "startdescription": "The wood-owl, an unobtrusive Named of the Struggle, commonly roosting in the unseen places of the shrine of the Hour of the Blade, has a nature fond of gossip; if I recount what I have seen and heard in the shrine of the Colonel, it is sure to pique their interest—of course, I had best bring a fitting reward as well.",
       "description": "I heard an indistinct whispering from the shadows above, but in the end not a single many-winged one appeared.",
@@ -271,22 +268,46 @@
         {
           "id": "visit.shrinecolonel.contemplation.success.nunanna"
         }
-      ]
+      ],
+      "actionid": "mobilize",
+      "slots": [
+          {
+        "id": "needsoffering",
+        "label": "Offering",
+        "required": {
+            "foe.corpses": 1,
+            "foe.corpse.unnatural": 1
+        }
+          }
+      ],
+      "warmup": 60,
+      "craftable": true
     },
     {
       "id": "visit.shrinecolonel.contemplation.success.nunanna",
-      "$extends": [
-        "visit.shrinecolonel.contemplation.success"
-      ],
       "label": "A Many-Winged One’s Tidings",
       "startdescription": "The sound of wings came from the shadows above me—a many-winged one descended to the altar to take my offering, its talons clicking on the stone. It filled its belly in the most graceful way it could manage. When its meal was done, it bade me come closer and whispered: “Killer of men, listen well—this is what we have seen and heard.”",
-      "description": "A many-winged one told me a tale of the past. I heard how the reverend Sister, time and again, tracked the Resonance’s trail; how time and again she saved those about to be swallowed by the Long Winter; and how time and again she made her futile attempts, only to grant her beloved rest. This is the last piece of the truth."
+      "description": "A many-winged one told me a tale of the past. I heard how the reverend Sister, time and again, tracked the Resonance’s trail; how time and again she saved those about to be swallowed by the Long Winter; and how time and again she made her futile attempts, only to grant her beloved rest. This is the last piece of the truth.",
+      "alt": [
+        {
+          "id": "produce.pillar.seventeen",
+          "additional": true
+        }
+      ],
+      "actionid": "mobilize",
+      "requirements": {
+          "remnant": 1
+      },
+      "aspects": {
+          "ascend": 1
+      },
+      "effects": {
+          "shrinecolonel": -99,
+          "remnant": -99
+      }
     },
     {
       "id": "visit.shrinecolonel.contemplation.seventeen",
-      "$extends": [
-        "visit.shrinecolonel.contemplation"
-      ],
       "label": "Seeking the truth at the shrine of the Iron God",
       "startdescription": "The wood-owl, an unobtrusive Named of the Struggle, commonly roosting in the unseen places of the shrine of the Hour of the Blade, has a nature fond of gossip; if I recount what I have seen and heard in the shrine of the Colonel, it is sure to pique their interest—of course, I had best bring a fitting reward as well.",
       "description": "I heard an indistinct whispering from the shadows above, but in the end not a single many-winged one appeared.",
@@ -300,16 +321,43 @@
         {
           "id": "visit.shrinecolonel.contemplation.success.seventeen"
         }
-      ]
+      ],
+      "actionid": "mobilize",
+      "slots": [
+          {
+        "id": "needsoffering",
+        "label": "Offering",
+        "required": {
+            "foe.corpses": 1,
+            "foe.corpse.unnatural": 1
+        }
+          }
+      ],
+      "warmup": 60,
+      "craftable": true
     },
     {
       "id": "visit.shrinecolonel.contemplation.success.seventeen",
-      "$extends": [
-        "visit.shrinecolonel.contemplation.success"
-      ],
       "label": "A Many-Winged One’s Tidings",
       "startdescription": "The sound of wings came from the shadows above me—a many-winged one descended to the altar to take my offering, its talons clicking on the stone. It filled its belly in the most graceful way it could manage. When its meal was done, it bade me come closer and whispered: “Killer of men, listen well—this is what we have seen and heard.”",
-      "description": "A many-winged one told me a tale of the past. I heard how, a century ago at Białystok, a column of refugees was hunted down by Cossacks—how the column’s leader, one now no longer remembered, rose up in defiance until her throat was cut; and how she rose again amid the flames of the burning pyres, becoming that dread nightmare. This is the last piece of the truth."
+      "description": "A many-winged one told me a tale of the past. I heard how, a century ago at Białystok, a column of refugees was hunted down by Cossacks—how the column’s leader, one now no longer remembered, rose up in defiance until her throat was cut; and how she rose again amid the flames of the burning pyres, becoming that dread nightmare. This is the last piece of the truth.",
+      "alt": [
+        {
+          "id": "produce.pillar.seventeen",
+          "additional": true
+        }
+      ],
+      "actionid": "mobilize",
+      "requirements": {
+          "remnant": 1
+      },
+      "aspects": {
+          "ascend": 1
+      },
+      "effects": {
+          "shrinecolonel": -99,
+          "remnant": -99
+      }
     },
     {
       "id": "attackenemy.failure",
