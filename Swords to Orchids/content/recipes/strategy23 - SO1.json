@@ -1571,7 +1571,7 @@
             ],
             "linked": [
                 {
-                    "id": "foe.umiri.attack.tactics3_one.attack"
+                    "id": "foe.umiri.attack.tactics3_one.attack.play"
                 }
             ]
         },
@@ -1589,7 +1589,7 @@
                     "chance": 50
                 },
                 {
-                    "id": "foe.umiri.attack.tactics3_one.attack",
+                    "id": "foe.umiri.attack.tactics3_one.attack.play",
                     "chance": 100
                 }
             ],
@@ -1638,7 +1638,12 @@
             },
             "linked": [
                 {
-                    "id": "foe.umiri.attack.tactics3_one.setback"
+                    "id": "foe.umiri.attack.tactics3_one.setback",
+                    "chance": 50
+                },
+                {
+                    "id": "foe.umiri.attack.tactics3_one.attack.play",
+                    "chance": 100
                 }
             ],
             "alt": [
@@ -1691,7 +1696,7 @@
                     "chance": 50
                 },
                 {
-                    "id": "foe.umiri.attack.tactics3_one.attack"
+                    "id": "foe.umiri.attack.tactics3_one.attack.play"
                 }
             ],
             "alt": [
@@ -1867,9 +1872,8 @@
             ]
         },
         {
-        "id": "foe.umiri.attack.tactics3_one.attack",
+        "id": "foe.umiri.attack.tactics3_one.attack.play",
         "label": "The enemy is launching an overwhelming tactical bombing!",
-        "startdescription": "Smoke and dust slowly settle. Nothing intact remains here—only rubble and twisted metal as far as the eye can see.",
         "aspects": {
             "destroy": 1,
             "dissolution": 1,
@@ -1892,6 +1896,40 @@
         "completeverb": {
             "pinceroffensive": 1
         },
+        "playsound": {
+        "files": ["cannon1.mp3", "cannon2.mp3", "cannon3.mp3", "cannon4.mp3", "cannon5.mp3"],
+        "duration": 18,
+        "volume": [0.3, 0.7],
+        "interval": [0.7, 1.5],
+        "shake": [4,4,0,0.2],
+        "pulse": true
+        },
+        "haltverb": {
+	        "main": 99,
+            "side": 99,
+            "side.2": 99,
+            "side.3": 99,
+            "operation.heart": 99,
+            "operation.edge": 99
+        },
+        "xpans": {
+            "stop_goal": 1
+        },
+        "linked": [
+            {
+            "id": "foe.umiri.attack.tactics3_one.attack"
+            }
+        ]
+        },
+        {
+        "id": "foe.umiri.attack.tactics3_one.attack",
+        "label": "The enemy is launching an overwhelming tactical bombing!",
+        "startdescription": "Smoke and dust slowly settle. Nothing intact remains here—only rubble and twisted metal as far as the eye can see.",
+        "aspects": {
+            "destroy": 1,
+            "dissolution": 1,
+            "fatiguing": 1
+        },
         "slots": [
             {
             "id": "needsinfrastructure",
@@ -1904,7 +1942,7 @@
             "greedy": true
             },
             {
-            "id": "needsinfrastructure",
+            "id": "needsinfrastructure2",
             "label": "infrastructure",
             "required": {
                 "infrastructure": 1,
@@ -1914,7 +1952,7 @@
             "greedy": true
             },
             {
-            "id": "needsinfrastructure",
+            "id": "needsinfrastructure3",
             "label": "infrastructure",
             "required": {
                 "infrastructure": 1,
@@ -1924,20 +1962,9 @@
             "greedy": true
             }
         ],
-        "haltverb": {
-	        "main": 99,
-            "side": 99,
-            "side.2": 99,
-            "side.3": 99,
-            "operation.heart": 99,
-            "operation.edge": 99
-        },
         "effects": {
             "infrastructure": -99,
             "infrastructure.destroyed": -99
-        },
-        "xpans": {
-            "stop_goal": 1
         },
         "warmup": 10,
         "linked": [
@@ -2476,7 +2503,7 @@
             ],
             "linked": [
                 {
-                    "id": "foe.umiri.attack.tactics3b_one.attack",
+                    "id": "foe.umiri.attack.tactics3b_one.attack.play",
                     "chance": 100
                 }
             ]
@@ -2495,7 +2522,7 @@
                     "chance": 50
                 },
                 {
-                    "id": "foe.umiri.attack.tactics3b_one.attack",
+                    "id": "foe.umiri.attack.tactics3b_one.attack.play",
                     "chance": 100
                 }
             ],
@@ -2597,7 +2624,7 @@
                     "chance": 50
                 },
                 {
-                    "id": "foe.umiri.attack.tactics3b_one.attack",
+                    "id": "foe.umiri.attack.tactics3b_one.attack.play",
                     "chance": 100
                 }
             ],
@@ -2656,10 +2683,8 @@
             "id": "foe.umiri.attack.tactics3b_one.needsaerial",
             "$extends": ["foe.umiri.attack.tactics3b_one.friend.immortal"],
             "requirements": {
-                "foe.aerial": 1
-            },
-            "grandReqs": {
-                "([foe.aerial] / 2) * [anti_air_friendly] + [friend.aerial]": "foe.aerial"
+                "foe.aerial": 1,
+                "friend.aerial": "foe.aerial"
             }
         },
         {
@@ -2682,6 +2707,39 @@
             ]
         },
         {
+        "id": "foe.umiri.attack.tactics3b_one.attack.play",
+        "label": "The enemy is launching an overwhelming tactical bombing!",
+        "aspects": {
+            "destroy": 1,
+            "dissolution": 1,
+            "fatiguing": 1
+        },
+        "playsound": {
+        "files": ["bombers.mp3"],
+        "volume": "0.1",
+        "planes": {"count": 24, "duration": 18, "angle": 25, "spread": 0, "size": 0.4, "speed": 5, "opacity": 0.4, "interval": [1.5, 4]}
+        },
+        "completeverb": {
+            "pinceroffensive": 1
+        },
+        "haltverb": {
+	        "main": 99,
+            "side": 99,
+            "side.2": 99,
+            "side.3": 99,
+            "operation.heart": 99,
+            "operation.edge": 99
+        },
+        "xpans": {
+            "stop_goal": 1
+        },
+        "linked": [
+            {
+            "id": "foe.umiri.attack.tactics3b_one.attack"
+            }
+        ]
+        },
+        {
         "id": "foe.umiri.attack.tactics3b_one.attack",
         "label": "The enemy is launching an overwhelming tactical bombing!",
         "startdescription": "Smoke and dust slowly settle. Nothing intact remains here—only rubble and twisted metal as far as the eye can see.",
@@ -2702,7 +2760,7 @@
             "greedy": true
             },
             {
-            "id": "needsinfrastructure",
+            "id": "needsinfrastructure2",
             "label": "infrastructure",
             "required": {
                 "infrastructure": 1,
@@ -2712,7 +2770,7 @@
             "greedy": true
             },
             {
-            "id": "needsinfrastructure",
+            "id": "needsinfrastructure3",
             "label": "infrastructure",
             "required": {
                 "infrastructure": 1,
@@ -2722,20 +2780,6 @@
             "greedy": true
             }
         ],
-        "completeverb": {
-            "pinceroffensive": 1
-        },
-        "haltverb": {
-	        "main": 99,
-            "side": 99,
-            "side.2": 99,
-            "side.3": 99,
-            "operation.heart": 99,
-            "operation.edge": 99
-        },
-        "xpans": {
-            "stop_goal": 1
-        },
         "warmup": 10,
         "linked": [
             {
