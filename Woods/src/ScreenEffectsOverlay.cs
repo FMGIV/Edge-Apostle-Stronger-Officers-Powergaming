@@ -47,6 +47,9 @@ namespace JungleStudyCore
                 FlareState.Tick(Time.unscaledDeltaTime);
                 SeaState.Tick(Time.unscaledDeltaTime);
                 GlassState.Tick(Time.unscaledDeltaTime);
+                PulseState.Tick(Time.unscaledDeltaTime);
+                PlaneState.Tick(Time.unscaledDeltaTime);
+                SoundPlayer.Tick();
 
                 if (Time.unscaledTime < _nextTabletopCheck) return;
 
@@ -56,6 +59,15 @@ namespace JungleStudyCore
                 if (active == _onTabletop) return;
 
                 _onTabletop = active;
+
+                if (!active)
+                {
+                    // 离开牌桌：连发音效立刻掐断、泛色归零、飞机影子清空，避免漏到菜单
+                    SoundPlayer.StopAll();
+                    PulseState.Reset();
+                    PlaneState.Reset();
+                }
+
                 Log.Info("overlay: tabletop " + (active ? "entered" : "left") +
                          " (vignette=" + VignetteState.Current + " | fog=" + FogState.Current + ")");
             }
@@ -92,11 +104,40 @@ namespace JungleStudyCore
 
                 DrawGlass();
                 GUI.color = previous;
+
+                DrawPlanes();
+                GUI.color = previous;
+
+                DrawPulse();
+                GUI.color = previous;
             }
             catch (Exception e)
             {
                 Log.Warn("overlay: draw failed :: " + e.Message);
             }
+        }
+
+        /// <summary>飞机影子：灰色半透明剪影，画在玻璃之上、瞬态泛色之下。</summary>
+        private static void DrawPlanes()
+        {
+            if (!PlaneState.HasEffect) return;
+
+            PlaneState.Draw();
+        }
+
+        /// <summary>瞬态泛色（屏幕闪红等）：最上层，触发后按 duration 淡出。</summary>
+        private static void DrawPulse()
+        {
+            if (!PulseState.HasEffect) return;
+
+            Texture2D texture = PulseState.Texture;
+            if (texture == null) return;
+
+            Color color = PulseState.Color;
+
+            GUI.color = new Color(color.r, color.g, color.b, Mathf.Clamp01(PulseState.Alpha));
+            GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), texture,
+                ScaleMode.StretchToFill, true);
         }
 
         private static void DrawFog()

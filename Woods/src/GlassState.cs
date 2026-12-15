@@ -54,9 +54,9 @@ namespace JungleStudyCore
                 }
 
                 Vector3 delta = camera.transform.position - _cameraBaseline;
-                float k = 0.02f * _current.Parallax;
 
-                return new Vector2(delta.x * k, delta.y * k);
+                // Parallax 直接就是「每单位位移对应的屏幕比例」，低端刻度更细腻
+                return new Vector2(delta.x * _current.Parallax, delta.y * _current.Parallax);
             }
         }
         public static Vector2 DirtOffset { get { return _dirtOffset; } }

@@ -216,7 +216,7 @@
 | `dirt` | 灰尘与污渍 | 0～1 | 0.35 |
 | `refraction` | 边缘厚度/折射感 | 0～1 | 0.25 |
 | `blocks` | 白色块状反光（模拟映出的窗框/墙面亮部，遮挡内部） | 0～1 | 0.45 |
-| `parallax` | 视差跟随强度：相机移动时反光位移倍率，0 = 不跟 | 0～2 | 1.0 |
+| `parallax` | 视差灵敏度：相机每移动 1 单位，反光偏移多少屏幕比例；0 = 不动 | 0～0.5 | 0.02 |
 | `blockCount` | 反光块数量 | 0～80 | 14 |
 | `blockAngle` | 反光块倾角（度） | -90～90 | 0 |
 | `blockWidth` | 反光块长度，数字或 `[min,max]`（占画面宽度比） | 0.005～1 | `[0.05,0.21]` |
@@ -227,3 +227,103 @@
 
 参考 `examples\glass_example.json`。
 
+
+### 镜头抖动 `playshake`
+
+配方完成时让镜头（找不到相机时退回根 Canvas）短暂抖动一次。
+
+```jsonc
+"playshake": true               // 默认 [8, 8, 0, 0.6]
+"playshake": [10, 10, 0, 0.6]   // [x, y, z, 时长秒]
+"playshake": false              // 明确关闭
+```
+
+| 写法 | 含义 |
+|---|---|
+| `true` / `false` | 默认抖动 / 关闭 |
+| `[x, y]` | 位移，z = 0，时长 0.6 秒 |
+| `[x, y, z]` | 位移 + 缩放脉冲，时长 0.6 秒 |
+| `[x, y, z, p]` | 同上，时长 p 秒（0.05～10） |
+
+`x` / `y` 钳制 ±400，`z` 钳制 ±0.5，衰减按 p 归一化（开头最猛、末尾归零）。
+
+参考 `examples\playshake_example.json`。
+
+### 音效 `playsound`
+
+```jsonc
+"playsound": "cannon.ogg"                          // 单发
+"playsound": ["cannon1.ogg", "cannon2.ogg"]        // 随机挑一个，单发
+"playsound": {                                      // 连发（炮击）
+  "files": ["cannon1.ogg", "cannon2.ogg"],
+  "duration": 6.0,
+  "volume": [0.5, 0.9],
+  "interval": [0.15, 0.4]
+}
+```
+
+| 字段 | 含义 | 范围 | 默认 |
+|---|---|---|---|
+| `files` / `file` | 音频文件名 | 相对 `audio\` | 必填 |
+| `duration` | 连发总时长；写了才连发 | 0.05～60 秒 | 不写 = 播一次 |
+| `volume` | 音量，数字或 `[min,max]` | 0～1 | 1 |
+| `interval` | 两声间隔，数字或 `[min,max]` | 0.05～5 秒 | 0.3 |
+| `shake` | 每发音效联动镜头抖动 | `true` / `[x,y,z,p]` / `"volume"` / `{vector,byVolume}` | 不写 = 不抖 |
+| `pulse` | 每发音效触发一次瞬态泛色（见下） | 同 `playpulse` | 不写 = 不闪 |
+
+音频文件放在**任意模组**的 `audio\` 目录下（支持子目录）。支持 `.wav` / `.ogg` / `.mp3` / `.aiff`。
+连发时每发独立随机文件与音量；离开牌桌立即停止；不写存档。
+
+参考 `examples\playsound_example.json`。
+
+### 瞬态泛色 `playpulse`
+
+配方完成时画面四周**闪一次**然后自动淡出（屏幕闪红就用这个）。
+
+```jsonc
+"playpulse": true                                   // 默认暗红 strength 0.85 / 0.4 秒
+"playpulse": "red"
+"playpulse": "black"
+"playpulse": {"color":[0.55,0.05,0.05], "strength":0.85, "duration":0.4}
+```
+
+参数与 `playsound` 里的 `pulse` 一致（那个是每发音效触发，这个是配方完成触发一次）。
+瞬态、不写存档；离开牌桌自动归零。
+
+参考 `examples\playpulse_example.json`。
+### 飞机影子 `planes`
+
+灰色半透明剪影从画面外飞入、穿过镜头、再飞出。贴图放到 **`mods\Woods\images\plane.png`**（透明底 PNG，机头朝右）。
+
+```jsonc
+"planes": true                                    // 默认 5 架
+"planes": {"count":6, "duration":8, "size":0.35, "speed":5, "angle":180, "spread":25, "opacity":0.45}
+```
+
+| 字段 | 含义 | 范围 | 默认 |
+|---|---|---|---|
+| `image` | 剪影文件名（相对 `images\`） | — | `plane.png` |
+| `count` | 影子架数 | 0～60 | 5 |
+| `duration` | 整段演出时长（秒），期间随机放飞 | 0.05～120 | 6 |
+| `size` | 单个影子高度（占屏幕高度比） | 0.02～3 | 0.35 |
+| `speed` | 飞过整屏所需秒数（越小越快） | 0.3～60 | 5 |
+| `angle` | 航向（度，0=向右，90=向下） | — | 不写 = 每架随机 |
+| `spread` | 随机航向的散布范围（±度） | 0～180 | 25 |
+| `opacity` | 半透明浓度 | 0～1 | 0.45 |
+| `interval` | 相邻两架的间隔范围，数字或 `[min,max]` | 0.02～20 | `[0.2, 1.2]` |
+| `color` | 剪影颜色 `[r,g,b]` | — | `[0.14,0.14,0.16]` |
+
+也可以写在 `playsound` 里，让飞机在音效播放期间飞过：
+
+```jsonc
+"playsound": {
+  "files": ["bomber.ogg"], "duration": 6,
+  "planes": {"count": 5, "size": 0.4, "speed": 4}
+}
+```
+
+（`playsound` 里的 `planes` 若没写 `duration`，默认覆盖整段音效时长。）
+
+绘制顺序：雾 → 霜 → 暗角 → 海水 → 光晕 → 玻璃 → **飞机影子** → 瞬态泛色；离开牌桌自动清空。
+
+参考 `examples\planes_example.json`。

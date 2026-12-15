@@ -17,7 +17,7 @@ namespace JungleStudyCore
         public const float DefaultDirt = 0.35f;
         public const float DefaultRefraction = 0.25f;
         public const float DefaultBlocks = 0.45f;
-        public const float DefaultParallax = 1.0f;
+        public const float DefaultParallax = 0.02f;   // 每 1 个世界单位位移对应的屏幕比例
         public const int DefaultBlockCount = 14;
         public const float DefaultBlockAngle = 0f;
         public const float DefaultBlockWidthMin = 0.05f;
@@ -36,7 +36,10 @@ namespace JungleStudyCore
         /// <summary>白色块状反光强度（模拟映出的窗框/墙亮部，遮挡内部场景）。</summary>
         public float Blocks = DefaultBlocks;
 
-        /// <summary>视差跟随强度：相机移动时反光位移的倍率。</summary>
+        /// <summary>
+        /// 视差灵敏度：相机每移动 1 个世界单位，反光块偏移多少「屏幕比例」。
+        /// 0 = 完全不动；0.005 = 极轻微；0.02 = 默认；0.05 以上 = 很敏感。
+        /// </summary>
         public float Parallax = DefaultParallax;
 
         // 反光块几何
@@ -220,7 +223,7 @@ namespace JungleStudyCore
             Dirt = Mathf.Clamp01(Dirt);
             Refraction = Mathf.Clamp01(Refraction);
             Blocks = Mathf.Clamp01(Blocks);
-            Parallax = Mathf.Clamp(Parallax, 0f, 2f);
+            Parallax = Mathf.Clamp(Parallax, 0f, 0.5f);
             BlockCount = Mathf.Clamp(BlockCount, 0, 80);
             BlockAngle = Mathf.Clamp(BlockAngle, -90f, 90f);
             BlockWidthMin = Mathf.Clamp(BlockWidthMin, 0.005f, 1f);

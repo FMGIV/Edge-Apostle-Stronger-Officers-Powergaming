@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using SecretHistories.Infrastructure.Modding;
 
 namespace JungleStudyCore
@@ -18,12 +18,21 @@ namespace JungleStudyCore
                 RecipeHook.Install();
                 ScreenEffectsOverlay.EnsureHost();
 
+                // 音效播放器需要宿主组件（AudioSource 池）与模组根目录（audio\ 兜底路径）
+                ShakeRunner.EnsureHost();
+                SoundPlayer.Init(ShakeRunner.HostBehaviour, mod != null ? mod.ModRootFolder : null);
+                PlaneState.Init(mod != null ? mod.ModRootFolder : null);
+
                 Log.Info("ready: " + ContentLibrary.VignetteCount + " vignette / " +
                          ContentLibrary.FogCount + " fog / " +
                          ContentLibrary.FrostCount + " frost / " +
                          ContentLibrary.FlareCount + " flare / " +
                          ContentLibrary.SeaCount + " sea / " +
-                         ContentLibrary.GlassCount + " glass recipe(s) armed");
+                         ContentLibrary.GlassCount + " glass / " +
+                         ContentLibrary.ShakeCount + " playshake / " +
+                         ContentLibrary.SoundCount + " playsound / " +
+                         ContentLibrary.PulseCount + " playpulse / " +
+                         ContentLibrary.PlaneCount + " planes recipe(s) armed");
             }
             catch (Exception e)
             {

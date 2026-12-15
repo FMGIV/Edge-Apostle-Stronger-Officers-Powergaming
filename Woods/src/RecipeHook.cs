@@ -92,6 +92,10 @@ namespace JungleStudyCore
                 FlareSpec flare;
                 SeaSpec sea;
                 GlassSpec glass;
+                ShakeSpec shake;
+                SoundSpec sound;
+                PulseSpec pulse;
+                PlaneSpec planes;
 
                 bool hasVignette = ContentLibrary.TryGetVignette(id, out vignette);
                 bool hasFog = ContentLibrary.TryGetFog(id, out fog);
@@ -99,8 +103,13 @@ namespace JungleStudyCore
                 bool hasFlare = ContentLibrary.TryGetFlare(id, out flare);
                 bool hasSea = ContentLibrary.TryGetSea(id, out sea);
                 bool hasGlass = ContentLibrary.TryGetGlass(id, out glass);
+                bool hasShake = ContentLibrary.TryGetShake(id, out shake);
+                bool hasSound = ContentLibrary.TryGetSound(id, out sound);
+                bool hasPulse = ContentLibrary.TryGetPulse(id, out pulse);
+                bool hasPlanes = ContentLibrary.TryGetPlanes(id, out planes);
 
-                if (!hasVignette && !hasFog && !hasFrost && !hasFlare && !hasSea && !hasGlass) return;
+                if (!hasVignette && !hasFog && !hasFrost && !hasFlare && !hasSea && !hasGlass &&
+                    !hasShake && !hasSound && !hasPulse && !hasPlanes) return;
 
                 float now = Time.unscaledTime;
                 float last;
@@ -143,6 +152,30 @@ namespace JungleStudyCore
                 {
                     Log.Info("recipe '" + id + "' completed -> glass " + glass);
                     GlassState.Apply(glass);
+                }
+
+                if (hasSound)
+                {
+                    Log.Info("recipe '" + id + "' completed -> playsound " + sound);
+                    SoundPlayer.Play(sound);
+                }
+
+                if (hasPulse)
+                {
+                    Log.Info("recipe '" + id + "' completed -> playpulse " + pulse);
+                    PulseState.Trigger(pulse);
+                }
+
+                if (hasShake)
+                {
+                    Log.Info("recipe '" + id + "' completed -> playshake " + shake);
+                    ShakeRunner.Play(shake);
+                }
+
+                if (hasPlanes)
+                {
+                    Log.Info("recipe '" + id + "' completed -> planes " + planes);
+                    PlaneState.Trigger(planes, 0f);
                 }
             }
             catch (Exception e)

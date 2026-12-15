@@ -21,6 +21,10 @@ namespace JungleStudyCore
         private const string FlareKeyword = "flare";
         private const string SeaKeyword = "sea";
         private const string GlassKeyword = "glass";
+        private const string ShakeKeyword = "playshake";
+        private const string SoundKeyword = "playsound";
+        private const string PulseKeyword = "playpulse";
+        private const string PlanesKeyword = "planes";
         private const long MaxFileBytes = 16L * 1024 * 1024;
 
         private static readonly Dictionary<string, VignetteSpec> VignettesById =
@@ -41,12 +45,28 @@ namespace JungleStudyCore
         private static readonly Dictionary<string, GlassSpec> GlassesById =
             new Dictionary<string, GlassSpec>(StringComparer.OrdinalIgnoreCase);
 
+        private static readonly Dictionary<string, ShakeSpec> ShakesById =
+            new Dictionary<string, ShakeSpec>(StringComparer.OrdinalIgnoreCase);
+
+        private static readonly Dictionary<string, SoundSpec> SoundsById =
+            new Dictionary<string, SoundSpec>(StringComparer.OrdinalIgnoreCase);
+
+        private static readonly Dictionary<string, PulseSpec> PulsesById =
+            new Dictionary<string, PulseSpec>(StringComparer.OrdinalIgnoreCase);
+
+        private static readonly Dictionary<string, PlaneSpec> PlanesById =
+            new Dictionary<string, PlaneSpec>(StringComparer.OrdinalIgnoreCase);
+
         public static int VignetteCount { get { return VignettesById.Count; } }
         public static int FogCount { get { return FogsById.Count; } }
         public static int FrostCount { get { return FrostsById.Count; } }
         public static int FlareCount { get { return FlaresById.Count; } }
         public static int SeaCount { get { return SeasById.Count; } }
         public static int GlassCount { get { return GlassesById.Count; } }
+        public static int ShakeCount { get { return ShakesById.Count; } }
+        public static int SoundCount { get { return SoundsById.Count; } }
+        public static int PulseCount { get { return PulsesById.Count; } }
+        public static int PlaneCount { get { return PlanesById.Count; } }
 
         public static bool TryGetVignette(string recipeId, out VignetteSpec spec)
         {
@@ -90,6 +110,34 @@ namespace JungleStudyCore
             return GlassesById.TryGetValue(recipeId.Trim(), out spec);
         }
 
+        public static bool TryGetShake(string recipeId, out ShakeSpec spec)
+        {
+            spec = null;
+            if (string.IsNullOrEmpty(recipeId)) return false;
+            return ShakesById.TryGetValue(recipeId.Trim(), out spec);
+        }
+
+        public static bool TryGetSound(string recipeId, out SoundSpec spec)
+        {
+            spec = null;
+            if (string.IsNullOrEmpty(recipeId)) return false;
+            return SoundsById.TryGetValue(recipeId.Trim(), out spec);
+        }
+
+        public static bool TryGetPulse(string recipeId, out PulseSpec spec)
+        {
+            spec = null;
+            if (string.IsNullOrEmpty(recipeId)) return false;
+            return PulsesById.TryGetValue(recipeId.Trim(), out spec);
+        }
+
+        public static bool TryGetPlanes(string recipeId, out PlaneSpec spec)
+        {
+            spec = null;
+            if (string.IsNullOrEmpty(recipeId)) return false;
+            return PlanesById.TryGetValue(recipeId.Trim(), out spec);
+        }
+
         public static void Reload(Mod mod)
         {
             VignettesById.Clear();
@@ -98,6 +146,10 @@ namespace JungleStudyCore
             FlaresById.Clear();
             SeasById.Clear();
             GlassesById.Clear();
+            ShakesById.Clear();
+            SoundsById.Clear();
+            PulsesById.Clear();
+            PlanesById.Clear();
 
             List<string> roots = CollectRoots(mod);
             int fileCount = 0;
@@ -107,6 +159,10 @@ namespace JungleStudyCore
             int flareHits = 0;
             int seaHits = 0;
             int glassHits = 0;
+            int shakeHits = 0;
+            int soundHits = 0;
+            int pulseHits = 0;
+            int planeHits = 0;
 
             foreach (string root in roots)
             {
@@ -129,14 +185,18 @@ namespace JungleStudyCore
                     fileCount++;
                     try
                     {
-                        int v, f, fr, fl, se, gl;
-                        ScanFile(path, out v, out f, out fr, out fl, out se, out gl);
+                        int v, f, fr, fl, se, gl, sh, so, pu, pl;
+                        ScanFile(path, out v, out f, out fr, out fl, out se, out gl, out sh, out so, out pu, out pl);
                         vignetteHits += v;
                         fogHits += f;
                         frostHits += fr;
                         flareHits += fl;
                         seaHits += se;
                         glassHits += gl;
+                        shakeHits += sh;
+                        soundHits += so;
+                        pulseHits += pu;
+                        planeHits += pl;
                     }
                     catch (Exception e)
                     {
@@ -151,7 +211,11 @@ namespace JungleStudyCore
                      "frost: " + FrostsById.Count + " recipe(s) from " + frostHits + " match(es); " +
                      "flare: " + FlaresById.Count + " recipe(s) from " + flareHits + " match(es); " +
                      "sea: " + SeasById.Count + " recipe(s) from " + seaHits + " match(es); " +
-                     "glass: " + GlassesById.Count + " recipe(s) from " + glassHits + " match(es).");
+                     "glass: " + GlassesById.Count + " recipe(s) from " + glassHits + " match(es); " +
+                     "playshake: " + ShakesById.Count + " from " + shakeHits + "; " +
+                     "playsound: " + SoundsById.Count + " from " + soundHits + "; " +
+                     "playpulse: " + PulsesById.Count + " from " + pulseHits + "; " +
+                     "planes: " + PlanesById.Count + " from " + planeHits + ".");
 
             foreach (KeyValuePair<string, VignetteSpec> kv in VignettesById)
             {
@@ -181,6 +245,26 @@ namespace JungleStudyCore
             foreach (KeyValuePair<string, FlareSpec> kv in FlaresById)
             {
                 Log.Info("  flare    '" + kv.Key + "' -> " + kv.Value);
+            }
+
+            foreach (KeyValuePair<string, ShakeSpec> kv in ShakesById)
+            {
+                Log.Info("  shake    '" + kv.Key + "' -> " + kv.Value);
+            }
+
+            foreach (KeyValuePair<string, SoundSpec> kv in SoundsById)
+            {
+                Log.Info("  sound    '" + kv.Key + "' -> " + kv.Value);
+            }
+
+            foreach (KeyValuePair<string, PulseSpec> kv in PulsesById)
+            {
+                Log.Info("  pulse    '" + kv.Key + "' -> " + kv.Value);
+            }
+
+            foreach (KeyValuePair<string, PlaneSpec> kv in PlanesById)
+            {
+                Log.Info("  planes   '" + kv.Key + "' -> " + kv.Value);
             }
         }
 
@@ -234,7 +318,7 @@ namespace JungleStudyCore
             return roots;
         }
 
-        private static void ScanFile(string path, out int vignettes, out int fogs, out int frosts, out int flares, out int seas, out int glasses)
+        private static void ScanFile(string path, out int vignettes, out int fogs, out int frosts, out int flares, out int seas, out int glasses, out int shakes, out int sounds, out int pulses, out int planes)
         {
             vignettes = 0;
             fogs = 0;
@@ -242,6 +326,10 @@ namespace JungleStudyCore
             flares = 0;
             seas = 0;
             glasses = 0;
+            shakes = 0;
+            sounds = 0;
+            pulses = 0;
+            planes = 0;
 
             FileInfo info = new FileInfo(path);
             if (info.Length <= 0 || info.Length > MaxFileBytes) return;
@@ -253,7 +341,11 @@ namespace JungleStudyCore
             bool maybeFlare = text.IndexOf(FlareKeyword, StringComparison.OrdinalIgnoreCase) >= 0;
             bool maybeSea = text.IndexOf("\"" + SeaKeyword + "\"", StringComparison.OrdinalIgnoreCase) >= 0;
             bool maybeGlass = text.IndexOf("\"" + GlassKeyword + "\"", StringComparison.OrdinalIgnoreCase) >= 0;
-            if (!maybeVignette && !maybeFog && !maybeFrost && !maybeFlare && !maybeSea && !maybeGlass) return;
+            bool maybeShake = text.IndexOf(ShakeKeyword, StringComparison.OrdinalIgnoreCase) >= 0;
+            bool maybeSound = text.IndexOf(SoundKeyword, StringComparison.OrdinalIgnoreCase) >= 0;
+            bool maybePulse = text.IndexOf(PulseKeyword, StringComparison.OrdinalIgnoreCase) >= 0;
+            bool maybePlanes = text.IndexOf("\"" + PlanesKeyword + "\"", StringComparison.OrdinalIgnoreCase) >= 0;
+            if (!maybeVignette && !maybeFog && !maybeFrost && !maybeFlare && !maybeSea && !maybeGlass && !maybeShake && !maybeSound && !maybePulse && !maybePlanes) return;
 
             JToken token;
             try
@@ -265,10 +357,12 @@ namespace JungleStudyCore
                 return;
             }
 
-            Walk(token, path, ref vignettes, ref fogs, ref frosts, ref flares, ref seas, ref glasses);
+            string modRoot = FindModRoot(path);
+
+            Walk(token, path, modRoot, ref vignettes, ref fogs, ref frosts, ref flares, ref seas, ref glasses, ref shakes, ref sounds, ref pulses, ref planes);
         }
 
-        private static void Walk(JToken token, string path, ref int vignettes, ref int fogs, ref int frosts, ref int flares, ref int seas, ref int glasses)
+        private static void Walk(JToken token, string path, string modRoot, ref int vignettes, ref int fogs, ref int frosts, ref int flares, ref int seas, ref int glasses, ref int shakes, ref int sounds, ref int pulses, ref int planes)
         {
             JObject obj = token as JObject;
             if (obj == null)
@@ -278,7 +372,7 @@ namespace JungleStudyCore
 
                 foreach (JToken child in arr)
                 {
-                    Walk(child, path, ref vignettes, ref fogs, ref frosts, ref flares, ref seas, ref glasses);
+                    Walk(child, path, modRoot, ref vignettes, ref fogs, ref frosts, ref flares, ref seas, ref glasses, ref shakes, ref sounds, ref pulses, ref planes);
                 }
 
                 return;
@@ -291,6 +385,10 @@ namespace JungleStudyCore
             JToken flareToken = null;
             JToken seaToken = null;
             JToken glassToken = null;
+            JToken shakeToken = null;
+            JToken soundToken = null;
+            JToken pulseToken = null;
+            JToken planesToken = null;
 
             foreach (JProperty prop in obj.Properties())
             {
@@ -322,6 +420,22 @@ namespace JungleStudyCore
                 else if (string.Equals(prop.Name, GlassKeyword, StringComparison.OrdinalIgnoreCase))
                 {
                     glassToken = prop.Value;
+                }
+                else if (string.Equals(prop.Name, ShakeKeyword, StringComparison.OrdinalIgnoreCase))
+                {
+                    shakeToken = prop.Value;
+                }
+                else if (string.Equals(prop.Name, SoundKeyword, StringComparison.OrdinalIgnoreCase))
+                {
+                    soundToken = prop.Value;
+                }
+                else if (string.Equals(prop.Name, PulseKeyword, StringComparison.OrdinalIgnoreCase))
+                {
+                    pulseToken = prop.Value;
+                }
+                else if (string.Equals(prop.Name, PlanesKeyword, StringComparison.OrdinalIgnoreCase))
+                {
+                    planesToken = prop.Value;
                 }
             }
 
@@ -459,10 +573,178 @@ namespace JungleStudyCore
                 }
             }
 
+            if (shakeToken != null)
+            {
+                if (!hasId)
+                {
+                    Log.Warn("playshake found without a sibling \"id\" in " + path + " (ignored)");
+                }
+                else
+                {
+                    ShakeSpec spec = ParseShake(shakeToken, path);
+                    if (spec != null)
+                    {
+                        ShakesById[id.Trim()] = spec;
+                        shakes++;
+                    }
+                }
+            }
+
+            if (soundToken != null)
+            {
+                if (!hasId)
+                {
+                    Log.Warn("playsound found without a sibling \"id\" in " + path + " (ignored)");
+                }
+                else
+                {
+                    string soundError;
+                    SoundSpec soundSpec = SoundSpec.Parse(soundToken, out soundError);
+                    if (soundSpec != null)
+                    {
+                        soundSpec.SourceRoot = modRoot;
+                        SoundsById[id.Trim()] = soundSpec;
+                        sounds++;
+                    }
+                    else
+                    {
+                        Log.Warn("playsound for '" + id + "' ignored (" + soundError + ") in " + path);
+                    }
+                }
+            }
+
+            if (pulseToken != null)
+            {
+                if (!hasId)
+                {
+                    Log.Warn("playpulse found without a sibling \"id\" in " + path + " (ignored)");
+                }
+                else
+                {
+                    string pulseError;
+                    PulseSpec pulseSpec = PulseSpec.Parse(pulseToken, out pulseError);
+                    if (pulseSpec != null)
+                    {
+                        PulsesById[id.Trim()] = pulseSpec;
+                        pulses++;
+                    }
+                    else
+                    {
+                        Log.Warn("playpulse for '" + id + "' ignored (" + pulseError + ") in " + path);
+                    }
+                }
+            }
+
+            if (planesToken != null)
+            {
+                if (!hasId)
+                {
+                    Log.Warn("planes found without a sibling \"id\" in " + path + " (ignored)");
+                }
+                else
+                {
+                    string planesError;
+                    PlaneSpec planesSpec = PlaneSpec.Parse(planesToken, out planesError);
+                    if (planesSpec != null)
+                    {
+                        PlanesById[id.Trim()] = planesSpec;
+                        planes++;
+                    }
+                    else
+                    {
+                        Log.Warn("planes for '" + id + "' ignored (" + planesError + ") in " + path);
+                    }
+                }
+            }
+
             foreach (JProperty prop in obj.Properties())
             {
-                Walk(prop.Value, path, ref vignettes, ref fogs, ref frosts, ref flares, ref seas, ref glasses);
+                Walk(prop.Value, path, modRoot, ref vignettes, ref fogs, ref frosts, ref flares, ref seas, ref glasses, ref shakes, ref sounds, ref pulses, ref planes);
             }
+        }
+
+        /// <summary>
+        /// playshake: bool 或 [x, y, z, duration]。
+        /// </summary>
+        private static ShakeSpec ParseShake(JToken value, string path)
+        {
+            if (value == null) return null;
+
+            if (value.Type == JTokenType.Boolean)
+            {
+                if (!(bool)value) return null;
+                ShakeSpec d = ShakeSpec.Default();
+                d.SourceFile = path;
+                return d;
+            }
+
+            JArray arr = value as JArray;
+            if (arr == null)
+            {
+                Log.Warn("playshake must be a bool or a number array (in " + path + "), got " + value.Type);
+                return null;
+            }
+
+            if (arr.Count < 2)
+            {
+                Log.Warn("playshake array needs at least [x, y] (in " + path + ")");
+                return null;
+            }
+
+            float[] n = new float[4];
+            n[0] = 0f; n[1] = 0f; n[2] = 0f; n[3] = ShakeSpec.DefaultDuration;
+
+            int count = Math.Min(arr.Count, 4);
+            for (int i = 0; i < count; i++)
+            {
+                float v;
+                if (!VignetteSpec.TryFloat(arr[i], out v))
+                {
+                    Log.Warn("playshake[" + i + "] is not a number (in " + path + ")");
+                    return null;
+                }
+                n[i] = v;
+            }
+
+            return new ShakeSpec
+            {
+                X = ClampTo(n[0], -ShakeSpec.MaxTranslation, ShakeSpec.MaxTranslation),
+                Y = ClampTo(n[1], -ShakeSpec.MaxTranslation, ShakeSpec.MaxTranslation),
+                Z = ClampTo(n[2], -ShakeSpec.MaxScale, ShakeSpec.MaxScale),
+                Duration = ShakeSpec.ClampDuration(n[3]),
+                SourceFile = path
+            };
+        }
+
+        private static float ClampTo(float v, float min, float max)
+        {
+            if (float.IsNaN(v)) return 0f;
+            if (v < min) return min;
+            if (v > max) return max;
+            return v;
+        }
+
+        /// <summary>从 content 里的 json 向上找到所属模组根目录（含 synopsis.json 的那一层）。</summary>
+        private static string FindModRoot(string jsonPath)
+        {
+            try
+            {
+                DirectoryInfo dir = new FileInfo(jsonPath).Directory;
+
+                while (dir != null)
+                {
+                    if (File.Exists(Path.Combine(dir.FullName, "synopsis.json")))
+                    {
+                        return dir.FullName;
+                    }
+                    dir = dir.Parent;
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return null;
         }
     }
 }
