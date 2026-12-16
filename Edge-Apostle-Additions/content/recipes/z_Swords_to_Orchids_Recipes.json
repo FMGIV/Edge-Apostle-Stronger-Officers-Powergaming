@@ -2267,6 +2267,336 @@
 		"obdurant.story": 1,
 		"lake.here": 1
 	}
+	},
+	
+	{
+	"id": "foe.umiri.attack.tactics2", 
+	"$depends": [ "3713855248" ], 
+	"linked$prepend": [
+	    {
+		"id": "foe.umiri.attack.tactics2_one.versusmonster",
+		"chance": "20 + [~/visible:corrivality.exile] * 10 - [~/visible:corrivality.foe] * 10 + [~/visible:faction.resuscitated] * 3 + [~/exterior:foe.monster] * 3" 
+	    }
+	]
+	},
+	
+	{
+	"id": "foe.umiri.attack.tactics2_one.versusmonster", 
+	"$depends": [ "3713855248" ], 
+	"$extends": [ "enemy.targetothers" ],
+	"tablereqs": {
+		"foe.monster": 1
+	},
+	"linked": [
+		{
+		"id": "friend.wrake.killed"
+	    },
+		
+	    {
+		"id": "enemy.targetothers.victory.tactics2",
+		"chance": 100
+	    },
+		
+	    {
+		"id": "enemy.nonefound"
+	    }
+	]
+	},
+	
+	{
+	"id": "enemy.targetothers.victory.tactics2", 
+	"$depends": [ "3713855248" ], 
+	"$extends": [ "enemy.targetothers.victory" ],
+	"linked": [
+	    {
+		"id": "foe.umiri.attack.tactics2_two.pre.versusmonster"
+	    }
+	]
+	},
+	
+	{
+	"id": "foe.umiri.attack.tactics2_two.pre.versusmonster", 
+	"$depends": [ "3713855248" ], 
+	"$extends": [ "foe.umiri.attack.tactics2_two.pre" ],
+	"linked": [
+	    {
+		"id": "foe.umiri.attack.tactics2_two.versusmonster"
+	    }
+	]
+	},
+	
+	{
+	"id": "foe.umiri.attack.tactics2_two.versusmonster", 
+	"$depends": [ "3713855248" ], 
+	"$extends": [ "foe.umiri.attack.tactics2_one.versusmonster" ],
+	"linked": [
+	    {
+		"id": "foe.umiri.attack.tactics2_two.pre.versusmonster"
+	    }
+	],
+	"linked": [
+		{
+		"id": "friend.wrake.killed"
+	    },
+		
+	    {
+		"id": "enemy.targetothers.victory.tactics2.second"
+	    },
+		
+	    {
+		"id": "enemy.nonefound"
+	    }
+	]
+	},
+	
+	{
+	"id": "enemy.targetothers.victory.tactics2.second", 
+	"$depends": [ "3713855248" ], 
+	"$extends": [ "enemy.targetothers.victory" ],
+	"linked": [
+	    {
+		"id": "foe.umiri.attack.tactics2_three.pre"
+	    }
+	],
+	"effects": {
+	    "foe.monster": -99,
+		"attackmonstermarker": 1
+	}
+	},
+	
+	{
+	"id": "foe.umiri.attack.tactics2_three.forge", 
+	"$depends": [ "3713855248" ],
+	"linked$prepend": [
+	    {
+		"id": "foe.umiri.attack.tactics2_three.versusmonster"
+	    }
+	]
+	},
+	
+	{
+	"id": "foe.umiri.attack.tactics2_three.versusmonster", 
+	"$depends": [ "3713855248" ], 
+	"$extends": [ "enemy.targetothers" ],
+	"requirements": {
+	    "attackmonstermarker": 1
+	},
+    "mutations": [
+        {
+            "filter": "foe",
+            "mutate": "needsedge",
+            "level": 2,
+            "additive": true
+        },
+        {
+            "filter": "foe",
+            "mutate": "needsforge",
+            "level": 99,
+            "additive": true
+        },
+        {
+            "filter": "foe",
+            "mutate": "strategy.tactics2.had1",
+            "level": 0
+        },
+        {
+            "filter": "foe",
+            "mutate": "strategy.tactics2.had2",
+            "level": 0
+        }
+    ],
+	"linked": [
+		{
+		"id": "friend.wrake.killed"
+	    },
+		
+	    {
+		"id": "enemy.targetothers.victory"
+	    },
+		
+	    {
+		"id": "enemy.targetothers.defeat"
+	    },
+		
+	    {
+		"id": "enemy.nonefound"
+	    }
+	]
+	},
+	
+	{
+	"id": "foe.umiri.attack.tactics3a", 
+	"$depends": [ "3713855248" ], 
+	"linked$prepend": [
+	    {
+		"id": "foe.umiri.attack.tactics3a.versusmonster",
+		"chance": "20 + [~/visible:corrivality.exile] * 10 - [~/visible:corrivality.foe] * 10 + [~/visible:faction.resuscitated] * 3 + [~/exterior:foe.monster] * 3" 
+	    }
+	]
+	},
+	
+	{
+	"id": "foe.umiri.attack.tactics3b", 
+	"$depends": [ "3713855248" ], 
+	"linked$prepend": [
+	    {
+		"id": "foe.umiri.attack.tactics3b.versusmonster",
+		"chance": "20 + [~/visible:corrivality.exile] * 10 - [~/visible:corrivality.foe] * 10 + [~/visible:faction.resuscitated] * 3 + [~/exterior:foe.monster] * 3" 
+	    }
+	]
+	},
+	
+	{
+	"id": "foe.umiri.attack.tactics3a.versusmonster", 
+	"$depends": [ "3713855248" ], 
+	"$extends": [ "enemy.targetothers" ],
+	"tablereqs": {
+		"foe.monster": 1
+	},
+	"slots": [
+	    {
+		"id": "needstarget",
+		"label": "Target",
+		"required": {
+		    "foe.monster": 1,
+			"faction.resuscitated": 1,
+			"uqbrood" : 1
+		},
+		"forbidden": {
+			"wolfname" : 1
+		},
+		"greedy": true
+	    },
+		
+		{
+		"id": "needstarget2",
+		"label": "Target",
+		"required": {
+		    "foe.monster": 1,
+			"faction.resuscitated": 1,
+			"uqbrood" : 1
+		},
+		"forbidden": {
+			"wolfname" : 1
+		},
+		"greedy": true
+	    },
+		
+		{
+		"id": "needstarget3",
+		"label": "Target",
+		"required": {
+		    "foe.monster": 1,
+			"faction.resuscitated": 1,
+			"uqbrood" : 1
+		},
+		"forbidden": {
+			"wolfname" : 1
+		},
+		"greedy": true
+	    }
+	],
+	"mutations": [
+		{
+			"filter": "foeartillery",
+			"mutate": "needsedge",
+			"level": 4,
+			"additive": true
+		},
+		{
+			"filter": "foeartillery",
+			"mutate": "needsforgemoth",
+			"level": 2,
+			"additive": true
+		}
+	],
+	"linked": [
+		{
+		"id": "friend.wrake.killed"
+	    },
+		
+	    {
+		"id": "enemy.targetothers.victory"
+	    },
+		
+	    {
+		"id": "enemy.nonefound"
+	    }
+	]
+	},
+	
+	{
+	"id": "foe.umiri.attack.tactics3b.versusmonster", 
+	"$depends": [ "3713855248" ], 
+	"$extends": [ "foe.umiri.attack.tactics3a.versusmonster" ],
+	"mutations": [
+		{
+			"filter": "foebombers",
+			"mutate": "needsedge",
+			"level": 4,
+			"additive": true
+		}
+	]
+	},
+	
+	{
+	"id": "singleattack.handtoattack.startup", 
+	"$depends": [ "3713855248" ], 
+	"linked$prepend": [
+	    {
+		"id": "enemy.targetothers.umirihand",
+		"chance": "20 + [~/visible:corrivality.exile] * 10 - [~/visible:corrivality.foe] * 10 + [~/visible:faction.resuscitated] * 3 + [~/exterior:foe.monster] * 3" 
+	    }
+	]
+	},
+	
+	{
+	"id": "enemy.targetothers.umirihand", 
+	"$depends": [ "3713855248" ], 
+	"$extends": [ "enemy.targetothers" ],
+	"tablereqs": {
+		"foe.monster" : 1
+		}
+	},
+	
+	{
+	"id": "foe.umiri.eyetoweakened",
+	"$depends": [ "3713855248" ],
+    "slots$listedit": { 
+		"0$dictedit" : { 
+			"label": "Ally/Monster",
+			"required$add" : { "foe.monster" : 1, "foe.resuscitated" : 1 },
+			"forbidden$add" : { "wolfname" : 1 } 
+			}
+		},
+	"aspects$add" : {"weaken": 1}, 
+	"linked$prepend": [
+	    {
+		"id": "enemy.targetothers.umirieye"
+	    }
+	]
+	},
+	
+	{
+	"id": "enemy.targetothers.umirieye", 
+	"$depends": [ "3713855248" ], 
+	"$extends": [ "enemy.targetothers" ],
+	"grandReqs" : {
+		"([foe.monster] || [foe.resuscitated])": 1,
+		},
+	"slots": [
+	    {
+		"id": "needsgerman",
+		"label": "German",
+		"required": {
+			"german" : 1
+		},
+		"forbidden": {
+			"wolfname" : 1
+		},
+		"greedy": true
+	    }
+	]
 	}
 	
 ]
