@@ -1701,11 +1701,14 @@
         "german": 1,
         "friend": 1
       },
-      "warmup": 10,
+      "effects": {
+        "hasbeendamagedgermanfighter": 1
+      },
+      "warmup": 5,
       "linked": [
         {
           "id": "airsupremacy.more",
-          "chance": 10
+          "chance": 15
         }
       ]
     },
@@ -1713,19 +1716,39 @@
       "id": "friend.airsupremacy.makecasualty",
       "$extends": ["foe.airsupremacy.makecasualty"],
       "label": "Shot Down!",
-      "startdescription": "Fighters are merely a more expensive consumable than infantry."
+      "startdescription": "Fighters are merely a more expensive consumable than infantry.",
+      "effects": {
+        "hasbeendamagedsovietfighter": 1
+      }
     },
     {
       "id": "airsupremacy.more",
       "label": "Killed!",
       "startdescription": "Fighters are merely a more expensive consumable than infantry.",
-      "requirements": {
-        "german": 1
-      },
       "aspects": {
         "makecasualty": 1,
         "makecasualty_air": 1
-      }
+      },
+      "linked": [
+        {
+          "id": "airsupremacy.more.ace_pilot"
+        }
+      ]
+    },
+    {
+      "id": "airsupremacy.more.ace_pilot",
+      "$extends": ["airsupremacy.more"],
+      "extantreqs": {
+        "hasbeendamagedsovietfighter": -1
+      },
+      "requirements": {
+        "foe.corpses": 1
+      },
+      "aspects": {},
+      "achievements": [
+          "achievement.ace_pilot"
+      ],
+      "linked": []
     },
     {
       "id": "foe.airsupremacy.exhausted",
@@ -1740,7 +1763,7 @@
         "german": 1,
         "german.provisions": -1
       },
-      "warmup": 10
+      "warmup": 5
     },
     {
       "id": "friend.airsupremacy.exhausted",
