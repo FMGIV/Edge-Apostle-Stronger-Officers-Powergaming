@@ -43,7 +43,7 @@
 		"icon": "sylvia.worm",
 		"resaturate": true
 	},
-    /*{
+    {
 		"id": "lake.vision",
 		"xtriggers$dictEdit": {
 			"arriving$append":[
@@ -54,14 +54,13 @@
 				}
 			]
 		},
-	},*/
+	},
     {
 		"id": "worm.tool",
-		"label": "A jar of Worms",
+		"label": "Worm Jar",
 		"description": "<b>Very dangerous</b>—even the Hours might fall victim to it. What troubles me is that even if I abandon it, it will still return to my side.",
 		"aspects": {
 			"tool":1,
-			"contemplation":1,
 			"poison":3,
 			"moth":4,
 			"winter":4,
@@ -84,16 +83,16 @@
 	},
 // 蠕虫行者/蠕虫印记性相
     {
-		"id":"worm.walker",
+		"id":"mark.worm.friend",
 		"label": "Worm-Walker",
-		"description": "Still worms dwelling within a human. The difference is that, for the time being, both the worms and the human answer to my command.",
+		"description": "Still worms dwelling within a human. The difference is that, for the time being, both the worms and the human answer to my command.[The Worm-Walker possesses three wondrous traits. You shall discover them.]",
 		"isAspect":true
 	},
     {
-		"id":"mark.worm.walker",
+		"id":"mark.worm.player",
 		"label": "Worm Mark",
 		"description": "To gain the recognition of Nowhere, you must collect at least five.",
-		"icon":"worm.walker",
+		"icon":"mark.worm.friend",
 		"isAspect":true
 	},
     {
@@ -165,6 +164,264 @@
 				}		
 			}
 		],
-	},		
+	},
+// 伤疤奕会来信
+	{
+		"id": "letter.fromscarcult",
+		"inherits": "letter.fromcamilla",
+		"label": "A stern, arrogant letter",
+		"description": "“In light of the fact that you helped the worms—— more precisely, a Tragulari who offered sacrifice to the worms—— we will be obliged to pronounce judgment: to erase you from this History. Accept the judgment of your fate with composure, man-slayer. Do not make this too difficult for us—— the Scar Gambit Council”",
+		"decayTo":"rage",
+		"lifetime":60,
+		"icon":"letter.fromexile"
+	},
+// 伤疤奕会敌军&补给
+	{
+		"id": "foe.scarcult",
+		"label": "Hostile forces: the Scar Gambit Council",
+		"description": "An organization claiming to be tasked with carrying out the Colonel’s orders—but rumors say they use this as a pretext to satisfy their own desires.",
+		"isAspect":true,
+		"icon":"shrine.colonel"
+	},
+	{
+		"id": "scar.guard",
+		"label": "Mutual Bulwark",
+		"description": "Attacking Scarred Assembly forces that possess this Aspect will exact a heavy toll.",
+		"isAspect":true,
+		"icon":"friend"
+	},
+	{
+		"id": "scar.advancement",
+		"label": "Promotion",
+		"description": "Experience is the foundation of victory, and now this pawn has gained experience. [When two Scar Gambit Council Reserves have a combined total of seven promotions, one of them will be promoted.]",
+		"isAspect":true,
+		"icon":"advancement"
+	},	
+	{
+		"id": "foe.scarpawn",
+		"label": "Scar Gambit Council Reserves",
+		"description": "If you wish, you may also call them the lowliest congregants. Do not underestimate their talents—anyone can rise.",
+		"aspects": {
+			"foe.scarcult":1,
+			"mark.worm.slain":1
+		},
+		"slots": [
+			{
+				"id": "needsresources1",
+				"label": "Ally",
+				"required": {
+					"friend":1
+				},
+				"forbidden": {
+					"exhausted":1,
+					"wounded":1,
+					"damaged":1
+				}
+			},
+			{
+				"id": "needsresources2",
+				"label": "Ally",
+				"required": {
+					"friend":1
+				},
+				"forbidden": {
+					"exhausted":1,
+					"wounded":1,
+					"damaged":1
+				}
+			},
+			{
+				"id": "needsresources3",
+				"label": "Timing",
+				"required": {
+					"op":1
+				},
+			},
+			{
+				"id": "needsprovisions",
+				"label": "The Move",
+				"required": {
+					"weakness.op": 1
+				},
+				"consumes": true
+			}
+		],
+		"xtriggers": {
+			"killfoe": "foe.corpses",
+			"pledge.fealty":"husk"
+		},
+	},
+	{
+		"id": "foe.scarknight",
+		"inherits":"foe.scarpawn",
+		"label": "Scar Gambit Council Maneuver Regiment",
+		"description": "They are the swiftest troops in the entire force. Through their high mobility, they seize the enemy's weapons and equipment first. They call this wisdom—I call it cunning.",
+	},
+	{
+		"id": "foe.scarbishops",
+		"inherits":"foe.scarpawn",
+		"label": "Scar Gambit Council Recon Brigade",
+		"description": "As the eyes of the entire force, they can uncover anything that can be exploited—especially the human heart.",
+	},
+	{
+		"id": "foe.scarrooks",
+		"inherits":"foe.scarpawn",
+		"label": "Scar Gambit Council Heavy Division",
+		"description": "Walls of men cannot stop their advance, and rains of arrows cannot force them back a single step. The staunchest core of this force is always pressing forward.",
+		"aspects": {
+			"scar.guard":1
+		}
+	},	
+	{
+		"id": "foe.scarqueen",
+		"inherits":"foe.scarpawn",
+		"label": "Scar Gambit Council Praetorians",
+		"description": "The most core and most powerful force of the Scar Gambit Council; only soldiers who have survived life-and-death hardships have a chance to join their ranks.",
+		"aspects": {
+			"scar.guard":1
+		}
+	},
+	{
+		"id": "foe.scarking",
+		"inherits":"foe.scarpawn",
+		"label": "Scar Gambit Council Commander",
+		"description": "The head of the entire force, usually hidden among ordinary troops. Only he has the authority to command the whole army. To put an end to this farce, I must defeat him— rumor has it that he is immortal. I would like to know whether that is really true.",
+				"slots": [
+			{
+				"id": "needsresources1",
+				"label": "Ally",
+				"required": {
+					"friend":1
+				},
+				"forbidden": {
+					"exhausted":1,
+					"damaged":1
+				}
+			},
+			{
+				"id": "needsresources2",
+				"label": "Ally",
+				"required": {
+					"friend":1
+				},
+				"forbidden": {
+					"exhausted":1,
+					"damaged":1
+				}
+			},
+			{
+				"id": "needsresources3",
+				"label": "Timing",
+				"required": {
+					"op":1
+				},
+			},
+			{
+				"id": "needsprovisions",
+				"label": "The Move",
+				"required": {
+					"weakness.op": 1
+				},
+				"consumes": true
+			}
+		],
+	},
+// 伤疤弈会弱点
+	{
+		"id": "weakness.op",
+		"label":"Weakness",
+		"description":"Great perfection seems flawed; yet its function never fails.",
+		"isAspect":true,
+		"icon":"lockscar"
+	},
+	{
+		"id": "weakness.scarpawn",
+		"label": "Tactical Flaw (Reserve)",
+		"description": "These soldiers may have something to them, but as long as we have enough men and enough strength, they will still be killed.\n\n[You can use this to defeat the Scar Gambit Council Reserves, but things will not always go as hoped.]",
+		"aspects":{
+			"weakness.op":1
+		},
+		"xtriggers": {
+			"exhausted": "husk",
+		},		
+		"lifetime":60,
+		"icon":"invincible.audacity"
+	},
+	{
+		"id": "weakness.scarknight",
+		"inherits":"weakness.scarpawn",
+		"label": "Tactical Flaw (Maneuver Regiment)",
+		"description": "When the sun is nearly setting and morale is lax, I can send a squad of scouts with an expert skilled in covert scheming to set a trap; the Maneuver Regiment will surely walk right into it.\n\n[You can use this to defeat the Scar Gambit Council Maneuver Regiment, but it may not always succeed as hoped.]",
+		"lifetime":60,
+		"icon":"invincible.audacity"
+	},
+	{
+		"id": "weakness.scarbishops",
+		"inherits":"weakness.scarpawn",		
+		"label": "Tactical Flaw (Recon Brigade)",
+		"description": "When the sun hangs high overhead and the blazing sun passes judgment, if I send a squad of medics with a benevolent expert to practice compassion and bring relief to the world, the Recon Brigade will surely trap itself in contradiction.\n\n[You can use this to defeat the Scar Gambit Council Recon Brigade, but it will not always go as hoped.]",
+		"lifetime":60,
+		"icon":"invincible.audacity"
+	},	
+	{
+		"id": "weakness.scarrooks",
+		"inherits":"weakness.scarpawn",		
+		"label": "Tactical Flaw (Heavy Division)",
+		"description": "When the sun has completely set and the night is dark and windy, if I send a squad of engineers with an expert skilled in firearms and artillery to dismantle parts, the Heavy Division will surely be unable to move a single step.\n\n[You can use this to defeat the Scar Gambit Council Heavy Division, but it will not always go as hoped.]",
+		"lifetime":60,
+		"icon":"invincible.audacity"
+	},
+	{
+		"id": "weakness.scarqueen",
+		"inherits":"weakness.scarpawn",		
+		"label": "Tactical Flaw (Praetorians)",
+		"description": "When the sun happens to rise and all things awaken, if I send a squad of volunteers with a learned and steadfast expert to keep up sustained resistance, the Praetorians will eventually be overwhelmed.\n\n[You can use this to defeat the Scar Gambit Council Praetorians, but it will not always go as hoped.]",
+		"lifetime":60,
+		"icon":"invincible.audacity"
+	},
+	{
+		"id": "weakness.scarking",
+		"inherits":"weakness.scarpawn",		
+		"label": "Tactical Flaw (Commander)",
+		"description": "I have found an opportunity to raid the Scar Gambit Council’s command camp, but how am I to defeat the Immortal? [You can use this to defeat the Scar Gambit Council commander, but its weakness is known only to <b>those who persist through the ages</b>.]",
+		"lifetime":60,
+		"icon":"invincible.audacity"
+	},
+// 丽姬娅罗威娜
+	{
+		"id": "rowena.coming",	
+		"label": "A Mysterious Visitor Is on the Way...",
+		"description": "Someone neither friend nor foe, for some reason now making their way here—someone who deserves to be treated with proper care.",
+		"lifetime":300,
+		"decayTo":"rowena",
+		"icon":"echidna.enroute"
+	},
+	{
+		"id": "rowena",	
+		"label": "“Kingdom Breaker” Rowena",
+		"description": "I once came across this person's files while working at the Otherworld Management Office. Two names that ring like thunder in the hidden world—“Ligia” and “the Hush House”—are both connected to her. Someone like that coming to find me must have a purpose of her own.",
+		"aspects":{
+			"patron":1,
+			"local":1
+		},
+		"lifetime":300,
+	},
+	{
+		"id": "pledge.fealty",	
+		"isAspect":true,
+		"isHidden":true	
+	},
+	{
+		"id": "gotrowena",	
+		"xtriggers":{		
+			"pledge.fealty":[{
+				"id": "gotrowena",
+				"morpheffect": "SetMutation",
+				"level": 0
+            }],
+		},		
+		"isAspect":true,
+		"isHidden":true	
+	}
 	]
 }

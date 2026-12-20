@@ -167,6 +167,120 @@
 		},	
 		"warmup":30,
 		"craftable": true
-	},	
+	},
+/* 6，但是这个功能可以单独出所以放这 */ 
+// 让友军们看信，让友军暂时撤离
+    {
+		"id": "friend.depart.ask",
+		"actionid":"communicate",
+		"label": "Temporarily Step Away from the Allies",
+		"startdescription": "I explained the situation to the others. Out of trust in me, they are willing to cover for me once—but only this once.",
+		"description":"Now go do what I must do.",
+		"grandreqs": {
+			"[letter.fromcamilla] or [letter.fromwilhelm]":1
+		},
+		"alt":[
+			{
+				"id":"friend.depart",
+				"additional":true
+			}
+		],
+		"maxexecutions":1,
+		"craftable":true,
+		"warmup":10
+    },
+    {
+		"id": "friend.depart",
+		"actionid":"edge.out.op",
+		"label": "Allies Withdraw",
+		"startdescription": "The allies are withdrawing in an orderly fashion.",
+		"grandreqs": {
+			"[~extant:friend] > ([~extant:local]+[friend])":1
+		},
+		"slots": [
+			{
+				"id": "needsfriend",
+				"label": "Ally",
+				"required": {
+					"friend": 1
+				},
+				"forbidden": {
+					"remnant":1,
+					"local":1
+				},
+				"greedy": true
+			}
+		],
+		"mutations":[
+			{
+				"filter":"friend",
+				"mutate":"friend.departing",
+				"level":1,
+				"additive":true,
+			},
+			{
+				"filter": "friend",
+				"mutate": "friend",
+				"level":-1,
+				"additive":true
+			}		
+		],			
+		"linked":[
+			{
+				"id":"friend.depart"
+			},
+			{
+				"id":"friend.back.ask"
+			}
+		],
+		"warmup":5
+    },
+    {
+		"id": "friend.back.ask",
+		"label": "Ask the Allies to Return?",
+		"startdescription": "My intention is our code word; as long as I make it clear to them, we will soon be reunited.",
+		"slots": [
+			{
+				"id": "needscontemplation",
+				"label": "Intention",
+				"required": {
+					"contemplation": 1
+				}
+			}
+		],
+		"linked":[
+			{
+				"id":"friend.back"
+			},
+			{
+				"id":"friend.back.ask"
+			}
+		],
+		"warmup":60
+    },
+    {
+		"id": "friend.back",
+		"label": "Welcome Back",
+		"startdescription": "They did not ask me the result; they simply came up and clapped me on the shoulder, laughing, “At least that annoying fellow won't be chasing us with a blade anymore.” We opened a bottle of wine to celebrate my safe return.",
+		"description":"Pull myself together and keep moving forward.",
+		"requirements":{
+			"contemplation":1
+		},
+		"mutations":[
+			{
+				"filter":"friend.departing",
+				"mutate":"friend",
+				"level":1,
+				"additive":true,
+			},
+			{
+				"filter": "friend.departing",
+				"mutate": "friend.departing",
+				"level":-1,
+				"additive":true
+			}		
+		],		
+		"warmup":30
+    },
 	]
 }

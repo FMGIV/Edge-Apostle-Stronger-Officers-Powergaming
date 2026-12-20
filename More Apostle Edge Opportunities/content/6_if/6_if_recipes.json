@@ -88,15 +88,22 @@
 			"worm.tool":1,
 			"poison":1,
 			"friend":1,
-			"mark.worm":-1
+			"mark.worm":-1,
+			"mark.worm.slain":-1
 		},
 		"mutations":[
 			{
 				"filter":"friend",
-				"mutate":"worm.walker",
+				"mutate":"mark.worm.friend",
 				"level":1,
 				"additive":true
 			},
+			{
+				"filter":"mark.worm",
+				"mutate":"mark.worm",
+				"level":-1,
+				"additive":true
+			},			
 			{
 				"filter":"worm.tool",
 				"mutate":"poison",
@@ -148,16 +155,16 @@
 		"requirements": {
 			"worm.tool":1,
 			"poison":1,
-			"mark.worm.walker":-1,
+			"mark.worm.player":-1,
 			"exhausted":-1
 		},
 		"grandreqs":{
-			"[lore]||[ascend.check]":1
+			"[lore] or [ascend.check]":1
 		},
 		"mutations":[
 			{
 				"filter":"lore",
-				"mutate":"mark.worm.walker",
+				"mutate":"mark.worm.player",
 				"level":1,
 				"additive":true
 			},
@@ -206,14 +213,14 @@
 		"mutations":[
 			{
 				"filter":"ascend.check",
-				"mutate":"mark.worm.walker",
+				"mutate":"mark.worm.player",
 				"level":1,
 				"additive":true
 			},
 			{
 				"filter":"ascend.check",
 				"mutate":"mark.worm.win",
-				"level":"mark.worm.walker",
+				"level":"mark.worm.player",
 				"additive":true
 			},			
 			{
@@ -236,19 +243,19 @@
 		"startdescription": "These worms gradually go limp, drained of strength. I think they will not resist again.",
 		"description": "These worms gradually go limp, drained of strength. I think they will not resist again.",
 		"grandreqs":{
-			"heart":"1+[~/extant:mark.worm.walker]*2"
+			"[heart]>=(1+[~/extant:mark.worm.player]*2)":1
 		},	
 		"mutations":[
 			{
 				"filter":"ascend.check",
-				"mutate":"mark.worm.walker",
+				"mutate":"mark.worm.player",
 				"level":1,
 				"additive":true
 			},
 			{
 				"filter":"ascend.check",
 				"mutate":"mark.player.win",
-				"level":"mark.worm.walker",
+				"level":"mark.worm.player",
 				"additive":true
 			},
 			{
@@ -267,7 +274,7 @@
 		"label": "Worm Invasion!",
 		"startdescription": "The corpses scrambled to their feet, and amid the din they raised, the worms quietly infected the enemy forces.",
 		"requirements": {
-			"mark.worm.walker":1
+			"mark.worm.player":1
 		},
 		"slots": [
 			{
@@ -278,7 +285,7 @@
 				"forbidden":{
 					"mark.worm":1,					
 					"mark.worm.slain":1,
-					"worm.walker":1							
+					"mark.worm.friend":1							
 				},
 				"greedy":true				
 			},
@@ -290,7 +297,7 @@
 				"forbidden":{
 					"mark.worm":1,					
 					"mark.worm.slain":1,
-					"worm.walker":1							
+					"mark.worm.friend":1							
 				},
 				"greedy":true	
 			},			
@@ -302,7 +309,7 @@
 				"forbidden":{
 					"mark.worm":1,					
 					"mark.worm.slain":1,
-					"worm.walker":1							
+					"mark.worm.friend":1							
 				},
 				"greedy":true				
 			}
@@ -349,7 +356,7 @@
 				"forbidden":{
 					"mark.worm":1,					
 					"mark.worm.slain":1,
-					"worm.walker":1							
+					"mark.worm.friend":1							
 				},
 				"greedy":true				
 			},
@@ -361,7 +368,7 @@
 				"forbidden":{
 					"mark.worm":1,					
 					"mark.worm.slain":1,
-					"worm.walker":1							
+					"mark.worm.friend":1							
 				},
 				"greedy":true	
 			},			
@@ -373,7 +380,7 @@
 				"forbidden":{
 					"mark.worm":1,					
 					"mark.worm.slain":1,
-					"worm.walker":1							
+					"mark.worm.friend":1							
 				},
 				"greedy":true				
 			}
@@ -406,7 +413,7 @@
 		"startdescription": "My forces are inspired, charging bravely onto the battlefield, and the worms too feel the time has come—time to devour their hosts.",
 		"description": "“Enjoy the fruits of the victory we bring you, man-slayer.”",
 		"requirements": {
-			"mark.worm.walker":1
+			"mark.worm.player":1
 		},		
 		"xpans": { 
 			"killfoe.worm": 1 
@@ -429,7 +436,7 @@
 		"description": "My bones crunch and crack, and my flesh writhes in a slick, sticky manner. I doubt I will ever get used to this sensation, no matter how many times it happens.",
 		"requirements":{
 			"skill.deflect.exhausted":1,
-			"mark.worm.walker":1
+			"mark.worm.player":1
 		},
 		"craftable": false,
 		"hintonly":true
@@ -439,7 +446,7 @@
 		"$extends":["skill.deflect.recover"],
 		"requirements":{
 			"skill.deflect.exhausted":1,
-			"mark.worm.walker":1,
+			"mark.worm.player":1,
 			"mark.worm":3
 		},	
 		"effects":{
@@ -458,7 +465,7 @@
 		"$extends":["skill.deflect.recover.worm"],
 		"requirements":{
 			"skill.deflect.exhausted":1,
-			"mark.worm.walker":1,
+			"mark.worm.player":1,
 			"poison":3
 		},
 		"effects":{
@@ -487,7 +494,7 @@
 		"slots$listEdit":{
 			"0$dictedit":{
 				"forbidden$add":{
-					"worm.walker":1	
+					"mark.worm.friend":1	
 				}			
 			}
 		}
@@ -497,10 +504,1010 @@
 		"slots$listEdit":{		
 			"2$dictedit":{
 				"forbidden$add":{
-					"worm.walker":1	
+					"mark.worm.friend":1	
 				}				
 			}
 		}
 	},
+// 在检测到worm.tool且在城市时，弹出伤疤弈会
+	{
+		"id": "travelling.cycle.complete.exit",	
+		"alt$append":[
+			{
+				"id": "scarcult.arriving",
+				"additional": true
+			},
+		]
+	},
+	{
+		"id": "scarcult.arriving",	
+        "actionId": "scar.cult",
+		"label": "Judgment Approaches",
+		"startdescription": "The air carries the mingled scents of snow, wind, and gunpowder. An unnumbered army is closing in on this place. I have a premonition that they have come for that <b>hot potato</b> I cannot shake off.",
+		"extantreqs": {
+			"worm.tool":1,
+			"mark.sucess.op":7
+		},
+		"effects":{
+			"foe.scarking":1,
+			"foe.scarqueen":1
+		},
+		"alt":[
+			{
+				"id":"scarcult.arrive",
+				"additional": true
+			}
+		],
+		"linked":[
+			{
+				"id": "foe.scarking.tatic"
+			}
+		],
+		"maxexecutions":1,
+		"warmup":30
+	},
+	{
+		"id": "scarcult.arrive",	
+        "actionId": "spit.scar.op",
+		"label": "Arrival",
+		"startdescription": "The army encamps not far from me. A letter is delivered into my hands.",
+		"effects": {
+			"letter.fromscarcult":1,
+			"foe.scarbishops":2,
+			"foe.scarknight":2,
+			"foe.scarrooks":2,
+			"foe.scarpawn":8
+		},
+		"warmup":20
+	},
+	{
+		"id": "foe.scarking.tatic",
+		"label": "Adjust Formation",
+		"startdescription": "The Scar Gambit Council Commander is adjusting his formation. His troops begin to shield each other—I know he is doing this to prevent me from attacking rashly.",
+		"requirements":{
+			"foe.scarking":1
+		},
+		"extantreqs":{
+			"foe.scarcult":2
+		},		
+		"slots": [
+			{
+				"id": "subject.need1",
+				"required": {
+					"foe.scarcult":1
+				},
+				"greedy":true
+			},
+			{
+				"id": "subject.need2",
+				"required": {
+					"foe.scarcult":1
+				},
+				"greedy":true
+			},			
+			{
+				"id": "subject.need3",
+				"required": {
+					"foe.scarpawn":1
+				},
+				"greedy":true				
+			}
+		],
+		"mutations":[
+			{
+				"filter":"scar.guard",
+				"mutate":"scar.guard",
+				"level":-1,
+				"additive":true
+			},
+			{
+				"filter":"foe.scarcult",
+				"mutate":"scar.guard",
+				"level":1,
+				"additive":true
+			},				
+			{
+				"filter":"foe.scarpawn",
+				"mutate":"scar.advancement",
+				"level":1,
+				"additive":true
+			},	
+		],
+		"alt":[
+			{
+				"id": "scarcult.subject.out",
+				"expulsion": {"limit":5,"filter": {"foe.scarcult":1,"friend":1,"lore":1,"tool":1,"weapon":1,"debilitation":1}},
+				"additional":true
+			}
+		],			
+		"linked":[
+			{
+				"id": "foe.scarking.tatic",
+				"chance":50
+			},		
+			{
+				"id": "scarcult.tatic"
+			}
+		],
+		"warmup":30
+	},	
+	{
+		"id": "scarcult.tatic",
+		"label": "Formulate Strategy",
+		"startdescription": "This enemy force is secretly formulating a strategy against me...",
+		"slots": [
+			{
+				"id": "foe.need",
+				"required": {
+					"foe.scarcult":1
+				},
+				"greedy":true				
+			}
+		],
+		"linked":[
+			{
+				"id": "foe.scarcult.rest"
+			},
+			{
+				"id": "foe.scarking.tatic"
+			},
+			{
+				"id": "foe.scarpawn.tatic"
+			},			
+			{
+				"id": "scarcult.defend"
+			}
+		],
+		"warmup":30
+	},
+	{
+		"id": "foe.scarcult.rest",
+		"label": "Sealed Move",
+		"startdescription": "They always attack when I am at my busiest. That is a good thing—at least now I can take a brief rest.",
+		"extantreqs":{
+			"wasteland":1
+		},
+		"linked":[	
+			{
+				"id": "foe.scarcult.rest"
+			},
+			{
+				"id": "scarcult.defend"
+			},
+			{
+				"id": "scarcult.tatic"
+			}			
+		],
+		"warmup":30
+	},
+	{
+		"id": "foe.scarpawn.tatic",
+		"label": "Coordinated Attack!",
+		"startdescription": "They are trying to rally together and attack me as one—utterly futile.",
+		"requirements":{
+			"foe.scarpawn":1
+		},		
+		"slots": [
+			{
+				"id": "foe.need",
+				"required": {
+					"foe.scarpawn":1
+				},
+				"greedy":true				
+			}
+		],
+		"mutations":[
+			{
+				"filter":"foe.scarpawn",
+				"mutate":"scar.advancement",
+				"level":1,
+				"additive":true
+			},	
+		],
+		"linked":[
+			{
+				"id": "foe.scarking.tatic"
+			},		
+			{
+				"id": "scarcult.defend"
+			}
+		],
+		"warmup":5
+	},	
+	{
+		"id": "scarcult.defend",
+		"label": "Prepare the Defenses!",
+		"startdescription": "@#foe.scarpawn|These scattered rabble are not worth much of our effort; a casual response will do.\n\n[Weapons, Lore, Friend, and Tool can all be used to stop them, Worm-Walker or Inviolate Defence might be useful?]
+							#foe.scarknight|As long as there are enough people, they cannot plunder at will.\n\n[You need to use Friend to stop them—the more, the better, Worm-Walker or Inviolate Defence  might be useful?]
+							#foe.scarbishops|They may be skilled at beguiling, but violence sometimes speaks louder than civility.\n\n[You need to use Weapon to stop them—the more, the better, Worm-Walker or Inviolate Defence might be useful?]
+							#foe.scarrooks|Anything indestructible was first made by tools, and so it can also be destroyed by tools.\n\n[You need to use Tool to stop them—the more, the better, Worm-Walker or Inviolate Defence  might be useful?]
+							#foe.scarqueen|I fear I must prepare as thoroughly as possible. Perhaps  my Worm-Walker can hold them back, or I’ll have to step in myself...\n\n[You have to use Worm-Walker or Inviolate Defence to stop them]
+							#foe.scarking|He is trying to stop me at any cost, but he is already isolated and cannot hold out. We only need to send enough men to hold him back.[Friend can be used to stop him, or Inviolate Defence might be useful?]
+							#|.@",
+		"requirements":{
+			"foe.scarcult":1
+		},	
+		"slots": [
+			{
+				"id": "defend.need1",
+				"label": "Defend?",
+				"required": {
+					"tool": 1,
+					"friend":1,
+					"lore":1,
+					"weapon":1
+				},
+				"forbidden": {
+					"exhausted":1,
+					"wounded":1,
+					"damaged":1,
+					"contemplation":1
+				}
+			},
+			{
+				"id": "defend.need2",
+				"label": "Defend?",
+				"required": {
+					"tool": 1,
+					"friend":1,
+					"lore":1,
+					"weapon":1
+				},
+				"forbidden": {
+					"exhausted":1,
+					"wounded":1,
+					"damaged":1,
+					"contemplation":1
+				}
+			},			
+			{
+				"id": "defend.need3",
+				"label": "Defend?",
+				"required": {
+					"tool": 1,
+					"friend":1,
+					"lore":1,
+					"weapon":1
+				},
+				"forbidden": {
+					"exhausted":1,
+					"wounded":1,
+					"damaged":1,
+					"contemplation":1
+				}				
+			}
+		],
+		"mutations":[
+			{
+				"filter":"scar.guard",
+				"mutate":"scar.guard",
+				"level":-1,
+				"additive":true,
+				"chance":50
+			},
+			{
+				"filter":"mark.worm.friend",
+				"mutate":"mark.worm.friend",
+				"level":-1,
+				"additive":true,
+				"chance":50
+			}		
+		],
+		"alt":[
+			{
+				"id": "scarcult.subject.out",
+				"expulsion": {"limit":6,"filter": {"foe.scarcult":1,"friend":1,"lore":1,"tool":1,"weapon":1,"debilitation":1,"provisions.scarcult":1}},
+				"additional":true
+			},
+			{
+				"id": "defend.scarpawn.failure",
+				"additional":true,
+				"chance":"max(100-([friend]+[tool]+[weapon])*30-[mark.worm.friend]*20-100*[skill.deflect],0)"
+			},			
+			{
+				"id": "defend.scarknight.failure",
+				"additional":true,
+				"chance":"max(100-[friend]*30-[mark.worm.friend]*20-100*[skill.deflect],0)"
+			},
+			{
+				"id": "defend.scarbishops.failure",
+				"additional":true,
+				"chance":"max(100-[weapon]*30-[mark.worm.friend]*30-100*[skill.deflect],0)"
+			},
+			{
+				"id": "defend.scarrooks.failure",
+				"additional":true,
+				"chance":"max(100-[tool]*30-[mark.worm.friend]*20-100*[skill.deflect],0)"
+			},
+			{
+				"id": "defend.scarqueen.failure",
+				"additional":true,
+				"chance":"max(100-[mark.worm.friend]*30-100*[skill.deflect],0)"
+			},
+			{
+				"id": "defend.scarking.failure",
+				"additional":true,
+				"chance":"max(100-[friend]*30-100*[skill.deflect],0)"
+			}			
+		],	
+		"linked":[
+			{
+				"id": "foe.scarcult.rest"
+			},
+			{
+				"id": "scarcult.tatic"
+			}
+		],
+		"warmup":30
+	},
+	{
+		"id": "scarcult.subject.out",	
+        "actionId": "spit.scar.op",
+		"label": "The Offensive Pauses",
+		"startdescription": "The Scar Gambit Council's attack has temporarily come to an end, entering a standoff. Their strategy may yet have consequences...",
+		"description":"Perhaps it is time to counterattack.",
+		"alt":[
+			{
+				"id": "scarpawn.upgrade",
+				"expulsion": {"limit":1,"filter": {"foe.scarpawn":1}},
+				"additional":true
+			}
+		],
+		"internaldeck": {
+			"spec": [
+				"weakness.scarpawn",
+				"weakness.scarknight",
+				"weakness.scarbishops",
+				"weakness.scarrooks",
+				"weakness.scarqueen",
+				"weakness.scarknight",
+				"weakness.scarking"				
+			],
+			"draws":1,
+			"defaultcard":"weakness.scarpawn",
+			"resetonexhaustion": true
+		},
+		"aspects":{
+			"fatiguing":1
+		},
+		"warmup":25
+	},
+	{
+		"id": "scarpawn.upgrade",	
+        "actionId": "spit.scar.op",
+		"label": "Promotion!",
+		"startdescription": "These reserves have been thoroughly tested by me, and they are now formally inducted into the Scar Gambit Council Praetorians. How careless must I have been to allow such a thing?",
+		"description": "I hope it is not too late.",
+		"requirements":{
+			"foe.scarpawn":1,
+			"scar.advancement":7
+		},
+		"effects":{
+			"foe.scarpawn":-1,
+			"foe.scarqueen":1
+		},
+		// 这里或许可以有成就
+		"warmup":10
+	},	
+	{
+		"id": "defend.scarknight.failure",	
+        "actionId": "spit.scar.op",
+		"label": "Robbed!",
+		"startdescription": "Those damned thieves still found a chance to go through my belongings. I pray they will go easy on me.",
+		"description":"I have nothing worth their stealing—I truly don’t know whether that makes me fortunate or pitiful.",
+		"requirements":{
+			"foe.scarknight":1
+		},			
+		"slots": [
+			{
+				"id": "subject.need1",
+				"required": {
+					"tool":1,
+					"weapon":1
+				}, 
+				"forbidden":{
+					"worm.tool":1,
+					"weapon.histid":1,
+					"weapon.stymphalian":1,
+					"weapon.hair":1
+				},
+				"greedy":true
+			},
+			{
+				"id": "subject.need2",
+				"required": {
+					"tool":1,
+					"weapon":1
+				}, 
+				"forbidden":{
+					"worm.tool":1,
+					"weapon.histid":1,
+					"weapon.stymphalian":1,
+					"weapon.hair":1
+				},
+				"greedy":true
+			},			
+			{
+				"id": "subject.need3",
+				"required": {
+					"tool":1,
+					"weapon":1
+				}, 
+				"forbidden":{
+					"worm.tool":1,
+					"weapon.histid":1,
+					"weapon.stymphalian":1,
+					"weapon.hair":1
+				},
+				"greedy":true				
+			}
+		],
+		"effects":{
+			"strife":1
+		},
+		"linked":[
+			{
+				"id": "defend.failure.next"
+			}
+		],
+		"warmup":30
+	},
+	{
+		"id": "defend.scarbishops.failure",
+		"$extends":["defend.scarknight.failure"],
+		"label": "Beguiled!",
+		"startdescription": "They spread rumors among my soldiers; they are visibly wavering, and even I can no longer quite tell right from wrong.",
+		"description":"I alone am an army, aren't I?",
+		"requirements":{
+			"foe.scarbishops":1
+		},			
+		"slots": [
+			{
+				"id": "subject.need1",
+				"required": {
+					"friend":1,
+					"lore":1
+				}, 
+				"forbidden":{
+					"contemplation":1,
+					"local":1
+				},
+				"greedy":true
+			},
+			{
+				"id": "subject.need2",
+				"required": {
+					"friend":1,
+					"lore":1
+				}, 
+				"forbidden":{
+					"contemplation":1,
+					"local":1
+				},
+				"greedy":true
+			},			
+			{
+				"id": "subject.need3",
+				"required": {
+					"friend":1,
+					"lore":1
+				}, 
+				"forbidden":{
+					"contemplation":1,
+					"local":1
+				},
+				"greedy":true				
+			}
+		]
+	},
+	{
+		"id": "defend.scarrooks.failure",
+		"$extends":["defend.scarknight.failure"],
+		"label": "Slaughter!",
+		"startdescription": "The soldiers have been badly mauled, and my weapons are powerless to resist them. Who else can stop them?",
+		"description":"Perhaps I was never suited to serving the Colonel from the very start.",
+		"requirements":{
+			"foe.scarrooks":1
+		},			
+		"slots": [
+			{
+				"id": "subject.need1",
+				"required": {
+					"friend":1,
+					"weapon":1
+				}, 
+				"forbidden":{
+					"weapon.histid":1,
+					"weapon.stymphalian":1,
+					"weapon.hair":1,
+					"local":1
+				},
+				"greedy":true
+			},
+			{
+				"id": "subject.need2",
+				"required": {
+					"friend":1,
+					"weapon":1
+				}, 
+				"forbidden":{
+					"weapon.histid":1,
+					"weapon.stymphalian":1,
+					"weapon.hair":1,
+					"local":1
+				},
+				"greedy":true
+			},			
+			{
+				"id": "subject.need3",
+				"required": {
+					"friend":1,
+					"weapon":1
+				}, 
+				"forbidden":{
+					"weapon.histid":1,
+					"weapon.stymphalian":1,
+					"weapon.hair":1,
+					"local":1
+				},
+				"greedy":true				
+			}
+		]
+	},
+	{
+		"id": "defend.scarqueen.failure",
+		"$extends":["defend.scarknight.failure"],
+		"label": "Grievous Wound!",
+		"startdescription": "The Praetorians know what is most essential to me, and they are exceptionally precise in their targeting.",
+		"description":"If even they cannot find anything important, I fear ascension will be impossible for me.",
+		"requirements":{
+			"foe.scarqueen":1
+		},			
+		"slots": [
+			{
+				"id": "subject.need1",
+				"required": {
+					"wounded":1,
+					"friend":1
+				}, 
+				"forbidden":{
+					"local":1
+				},
+				"greedy":true
+			},
+			{
+				"id": "subject.need2",
+				"required": {
+					"lore":1
+				}, 
+				"forbidden":{
+					"contemplation":1
+				},
+				"greedy":true
+			},			
+			{
+				"id": "subject.need3",
+				"required": {
+					"tool":1,
+					"weapon":1
+				}, 
+				"forbidden":{
+					"warm.tool":1,
+					"weapon.histid":1,
+					"weapon.stymphalian":1,
+					"weapon.hair":1
+				},
+				"greedy":true				
+			}
+		],
+		"deckeffects": {
+			"wound.oap":2
+		},
+	},
+    {
+		"id": "defend.scarking.failure",
+		"$extends":["singleattack.startup"],
+		"actionid": "spit.scar.op",
+		"requirements": {
+			"foe.scarking": 1
+		}
+    },	
+	{
+		"id": "defend.scarpawn.failure",
+		"actionid":"spit.scar.op",
+		"label": "I Am Hurt!",
+		"startdescription": "One of their managed to draw the attention of my main force, while another headed straight for my command tent. I was unfortunately wounded.",
+		"description": "How do they describe this situation again? Beginner's luck? I must be more careful.",
+		"requirements":{
+			"foe.scarpawn":1
+		},
+		"deckeffects": {
+			"wound.oap":1
+		},		
+		"warmup":10
+	},	
+	{
+		"id": "defend.failure.next",
+		"label":"Sink into the Mire",		
+		"startdescription":"The Scar Gambit Council will surely find ways to make them vanish from my sight for good—especially when I am powerful or the item is too useful.",
+		"description":"Well, at least they came back.",		
+		"grandreqs":{
+			"([tool]+[weapon]+[friend]+[lore])>=1":1
+		},
+		"effects":{
+			"strife":-1
+		},		
+		"aspects":{
+			"fatiguing":1,
+			"makecasualty":1
+		},	
+		"linked":[
+			{
+				"id": "tfw.break",
+				"chance":"min(100,[~/extant:mark.worm.friend]*5+([~/extant:mark.worm.player]+[tool])*10+20)"
+			}
+		],
+		"warmup":90
+	},		
+	{
+		"id": "tfw.break",
+		"label": "Grim Tidings",
+		"startdescription": "They seem to have found a way. I have a bad feeling about this.",
+		"description":"What is lost will be lost; I should have understood that long ago.",
+		"grandreqs":{
+			"([tool]+[weapon]+[friend])>=1":1
+		},		
+		"effects":{
+			"tool":-1,
+			"weapon":-1
+		},
+		"aspects":{
+			"killfriend":1
+		},
+		"warmup":10
+	},
+// 攻击各伤疤弈会
+	{
+		"id": "attack.scarpawn",
+		"actionid":"operate",
+		"label": "Organize the Offensive",
+		"startdescription": "Everything is ready. Let us wait and see...",
+		"requirements":{
+			"foe.scarpawn":1,
+			"weakness.scarpawn":1,
+			"edge":6
+		},
+		"grandreqs":{
+			"[forcesize]>=[scar.advancement]*4":1
+		},
+		"aspects":{
+			"fatiguing":1
+		},
+		"alt":[
+			{
+				"id":"scarguard.counterattack",
+				"additional":true
+			}
+		],
+		"linked":[
+			{
+				"id":"attack.scarcult.sucess",
+				"chance":70
+			},
+			{
+				"id":"attack.scarcult.failure"
+			}
+		],
+		"craftable":true,
+		"warmup":30
+	},
+	{
+		"id": "attack.scarcult.sucess",
+		"label": "Triumphant Return",
+		"startdescription": "Though they worship the god of war, we are no ordinary mortals either. This round is mine.",
+		"description": "Perhaps if the Scar Gambit Council endures for another century, this force will be raised again—but for now they are no longer a threat.",
+		"aspects":{
+			"killfoe":1
+		},
+		"warmup":30
+	},
+	{
+		"id": "attack.scarcult.failure",
+		"label": "Ill Fortune",
+		"startdescription": "Something went wrong where I least expected it. I fear my troops will suffer some losses.",
+		"description": "The priority now is to regroup. I believe there will be another chance in the future.",
+		"aspects":{
+			"makecasualty":1
+		},
+		"warmup":30
+	},
+	{
+		"id": "scarguard.counterattack",
+		"$extends":["defend.scarqueen.failure"],
+		"label": "Counterattack!",
+		"startdescription": "Storming troops that shield one another means having to bear losses like these.",
+		"description": "The priority now is to regroup. I believe there will be another chance in the future.",
+		"requirements":{
+			"scar.guard":1
+		},
+		"aspects":{
+			"makecasualty":1
+		},
+		"internaldeck":{},
+	},
+	{
+		"id": "attack.scarknight",
+		"$extends":["attack.scarpawn"],
+		"requirements":{
+			"foe.scarknight":1,
+			"weakness.scarknight":1,
+			"op.time.sunset":1
+		},
+		"grandreqs":{
+			"[friend.scouts] or [friend.scouts.*]":1,
+			"[friend.iosef] or [friend.iosef.*]":1
+		}
+	},
+	{
+		"id": "attack.scarbishops",
+		"$extends":["attack.scarpawn"],
+		"requirements":{
+			"foe.scarbishops":1,
+			"weakness.scarbishops":1,
+			"op.time.noon":1
+		},
+		"grandreqs":{
+			"[friend.medics] or [friend.medics.*]":1,
+			"[friend.konstantin] or [friend.konstantin.*]":1
+		}
+	},
+	{
+		"id": "attack.scarrooks",
+		"$extends":["attack.scarpawn"],
+		"requirements":{
+			"foe.scarrooks":1,
+			"weakness.scarrooks":1,
+			"op.time.night":1
+		},
+		"grandreqs":{
+			"[friend.engineers] or [friend.engineers.*]":1,
+			"[friend.nikolai] or [friend.nikolai.*]":1
+		}
+	},
+	{
+		"id": "attack.scarqueen",
+		"$extends":["attack.scarpawn"],
+		"requirements":{
+			"foe.scarqueen":1,
+			"weakness.scarqueen":1,
+			"op.time.dawn":1
+		},
+		"grandreqs":{
+			"[friend.militia] or [friend.militia.*]":1,
+			"[friend.yuri] or [friend.yuri.*]":1
+		}
+	},
+// 丽姬娅罗威娜登场
+    {
+		"id": "operate.ligeianmedusa.recruit",
+		"linked":[
+			{
+				"id":"rowena.rumor"	
+			}
+		]
+	},
+    {
+		"id": "rowena.rumor",
+		"label": "Whispers",
+		"startdescription": "I heard her murmuring in the cold wind. She was not speaking to me; I think it was probably one of her colleagues. Are they conspiring to devour me? Or—",
+		"description": "There is a blank in my memory for a time, but by instinct I remember that something terrible is coming for me...",
+		"extantreqs":{
+			"worm.tool":1
+		},
+		"mutations":[
+			{
+				"filter":"promise.medusa",
+				"mutate":"gotrowena",
+				"level":1,
+				"additive":true
+			},	
+		],		
+		"effects":{
+			"rowena.coming":1
+		},
+		"warmup":30
+	},
+	{
+		"id": "rowena.talk.start",
+		"actionid":"communicate",
+		"label": "Appeal",
+		"startdescription": "“My sister spoke to me of the object in your hands... If you are willing to part with it, I will clear the obstacles for you... If you are willing to part with it, I will open the door for you...”",
+		"description": "“If you change your mind, I will be here... But please decide quickly... I cannot linger here too long under the gaze of the Hours...”",
+		"requirements":{
+			"rowena":1
+		},
+		"slots": [
+			{
+				"id": "needstool",
+				"label": "一罐蠕虫",
+				"required": {
+					"worm.tool": 1
+				}
+			}
+		],
+		"linked":[
+			{
+				"id":"rowena.talk.demand"
+			}
+		],
+		"craftable":true,
+		"warmup":30
+	},
+	{
+		"id": "rowena.talk.demand",
+		"label": "Guidance?",
+		"startdescription": "“Ligia never forgets... You have already paid...” She smiled at me kindly. “I am glad to reveal a downward path... And if you still wish to serve the Colonel, I am willing to vouch for you... to make the Colonel trust you again... But I cannot change what you are; the Twins would not be pleased if I did...”",
+		"description": "“Listen carefully, man-slayer... Nowhere is a collection of 'unreality'; any person, event, or thing can become a door leading to it... The stronger one needs a stronger door, and a stronger door also needs a stronger one to open it... You must pour other Principles into a wounded one through scars to guide a doomed ascension... By then, we shall meet again...”",
+		"requirements":{
+			"worm.tool":1
+		},
+		"effects":{
+			"worm.tool":-1,
+			"rowena":-1
+		},		
+		"slots": [
+			{
+				"id": "needstool",
+				"label": "Reaffirm Allegiance?",
+				"required": {
+					"obdurant.story": 1
+				}
+			}
+		],
+		"alt":[
+			{
+				"id":"scarcult.haltverb"
+			}
+		],
+		"warmup":30
+	},
+	{
+		"id": "scarcult.haltverb",
+		"label": "Mediation",
+		"startdescription": "“When this jar of worms is in my hands, they will most likely already be convinced...” She stared into my eyes. “These worms confuse the mind of their holder... The holder believes they 'cannot get rid of' them... Do not be fooled next time, <i>clever</i> man-slayer...”",
+		"requirements":{
+			"obdurant.story":1
+		},
+		"effects":{
+			"worm.tool":-1,
+			"rowena":-1
+		},
+		"haltverb":{
+			"scar.cult":1,
+			"spit.scar.op":99
+		},
+		"linked":[
+			{
+				"id":"scarcult.disappear"
+			}
+		],
+	},		
+	{
+		"id": "scarcult.disappear",
+		"description": "“Sometimes I too dream of changing the dynasty... and then being freed from the Hours' heavy punishment... But most of the time I feel... now is the best... Perhaps it is just as that saying goes... 'Once desire is \"chosen,\" it gains the power to shape you—and whether you ever truly had the freedom to choose it'”",
+		"xpans":{
+			"pledge.fealty":1
+		},
+		"warmup":1
+	},			
+// 最后的仪式
+	{
+		"id": "attack.scarking.hint",
+		"actionid":"operate",
+		"label": "Layers of Obstacles",
+		"startdescription": "The Scar Gambit Council Commander will never easily give us a chance to ambush him. Those other members who shield one another always protect him; we must first tear open a path.",
+		"requirements":{
+			"foe.scarking":1
+		},
+		"extantreqs":{
+			"scar.guard":2
+		},
+		"hintonly":true,
+		"craftable":false,
+	},
+	{
+		"id": "attack.scarking",
+		"$extends":["attack.scarpawn"],
+		"label":"Check!",
+		"startdescription": "He never expected this move. At the right moment our allies will become that counterfeit scar-lock and force him upward. But the elder does not fully understand wounds either; his death opened a door to Nowhere, and I step through—",
+		"requirements":{
+			"foe.scarking":1,
+			"weakness.scarking":1,
+			"heart":4,
+			"grail":4,
+			"moth":4,
+			"lantern":4,
+			"forge":4,
+			"edge":4,
+			"winter":4,
+			
+		},
+		"extantreqs":{
+			"gotrowena":1,
+			"scar.guard":-2
+		},
+		"aspects":{
+			"killfriend":1
+		},
+		"grandreqs":{
+			"[wounded]>=1 or [friend.risen]>=1 or [friend.conscript]>=1 or [mark.worm.friend]>=1":1
+		},
+		"linked":[
+			{	
+				"id":"end.upfromnowhere"
+			},
+			{	
+				"id":"end.usurpingtenest"
+			},
+			{	
+				"id":"end.death"
+			},			
+		]
+	},
+    {
+		"id": "end.upfromnowhere",
+		"label": "Up from Nowhere",
+		"startdescription": "Then everything before my eyes vanished. Rowena waited in the shadows ahead, holding an ink-jade lamp. I followed her guidance onto the ferry, down the winding river. The worms upon me tried to make a final resistance, but in the end they submitted to me. We shall become something new—casting aside the Hours as the Gods-from-Stone cast aside the Carapace Cross, resisting the Mansus as the Gods-from-Flesh resisted the Gods-from-Stone. One day, we shall return again from Nowhere.",
+		"grandreqs": {
+			"[~/extant:mark.player.win] > [~/extant:mark.worm.win]":1,
+			"[~/extant:mark.player.win]+[~/extant:mark.worm.win]>=5":1
+		},
+		"warmup": 30,
+		"signalEndingFlavour": "Grand",	
+		"signalMusic": "nearvictoryascend.mp3",
+		"ending": "end.playerwin"
+    },
+    {
+		"id": "end.usurpingtenest",
+		"label": "One Move Short",
+		"startdescription": "Then everything before my eyes vanished. Rowena waited in the shadows ahead, an ink-jade lamp in one hand and the worms I had given her in the other. She said something to the worms, and then the worms hidden within me suddenly revolted. My strength grew weaker and my mind dimmer. Rowena watched calmly until we became one—and she returned to the Wake, leaving us alone: nothing more than an ordinary Worm-Walker.",
+		"grandreqs": {
+			"[~/extant:mark.player.win]+[~/extant:mark.worm.win]>=5":1
+		},
+		"warmup": 30,
+		"signalEndingFlavour": "Melancholy",	
+		"signalMusic": "neardeath.mp3",
+		"ending": "end.wormwin",
+    },
+    {
+		"id": "end.death",
+		"label": "No One Cares",
+		"startdescription": "Then everything before my eyes vanished. Rowena waited in the shadows ahead, holding an ink-jade lamp. “You failed... that door tore you apart... But death... is indeed a way to Nowhere...” I followed her guidance onto the ferry, down the winding river to Nowhere. What of reality? That no longer concerns me.",
+		"warmup": 30,
+		"signalEndingFlavour": "Melancholy",	
+		"signalMusic": "neardeath.mp3",
+		"ending": "defeat.death",
+    },	
+// 在没有无线电的情况下，不允许求援
+    {
+		"id": "getreinforcements.nocomms",
+		"extantreqs$add": {
+			"foe.scarcult":-1
+		}
+	},
+    {
+		"id": "getreinforcements.nocomms.failure",
+		"$extends":["getreinforcements.nocomms"],
+		"label": "No Response",
+		"startdescription": "The Scar Gambit Council has fully exploited their network of connections. If I use other units' radios to lobby, I may be able to obtain support—but right now I have neither a communications post nor the freedom to step away.",
+		"extantreqs": {
+			"loc.commtower": -1,
+			"lake.here": -1,
+			"foe.scarcult":1
+		},
+		"hintonly":true,
+		"craftable":false
+    },
+// 让友军们看信，让友军暂时撤离（详见general）
 	]
 }
