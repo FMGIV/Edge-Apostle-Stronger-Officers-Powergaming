@@ -85,6 +85,12 @@ namespace JungleStudyCore
             JToken token;
             if (!TryGetProperty(obj, "color", out token)) return Color.black;
 
+            if (token.Type == JTokenType.String)
+            {
+                Color parsed;
+                return TryHexColor((string)token, out parsed) ? parsed : Color.black;
+            }
+
             JArray arr = token as JArray;
             if (arr == null || arr.Count < 3) return Color.black;
 
@@ -116,6 +122,29 @@ namespace JungleStudyCore
 
             token = null;
             return false;
+        }
+
+        /// <summary>瑙ｆ瀽 "#RRGGBB" 鎴?"RRGGBB"锛堜篃鎺ュ彈 "#RGB" 缂╁啓锛変负涓嶉€忔槑棰滆壊銆?/summary>
+        public static bool TryHexColor(string text, out Color color)
+        {
+            color = Color.black;
+            if (string.IsNullOrEmpty(text)) return false;
+
+            string s = text.Trim();
+            if (s.StartsWith("#")) s = s.Substring(1);
+            if (s.Length == 3) s = "" + s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+            if (s.Length != 6) return false;
+
+            int r, g, b;
+            System.Globalization.NumberStyles style = System.Globalization.NumberStyles.HexNumber;
+            System.IFormatProvider invariant = System.Globalization.CultureInfo.InvariantCulture;
+
+            if (!int.TryParse(s.Substring(0, 2), style, invariant, out r)) return false;
+            if (!int.TryParse(s.Substring(2, 2), style, invariant, out g)) return false;
+            if (!int.TryParse(s.Substring(4, 2), style, invariant, out b)) return false;
+
+            color = new Color(r / 255f, g / 255f, b / 255f, 1f);
+            return true;
         }
 
         public static bool TryFloat(JToken token, out float value)

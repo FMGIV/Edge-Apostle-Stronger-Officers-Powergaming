@@ -327,3 +327,31 @@
 绘制顺序：雾 → 霜 → 暗角 → 海水 → 光晕 → 玻璃 → **飞机影子** → 瞬态泛色；离开牌桌自动清空。
 
 参考 `examples\planes_example.json`。
+### 卡牌不褪色 `nofade`（写在卡牌上）
+
+在 **element（卡牌）定义**上写 `"nofade": true`，这张卡处于倒计时时卡面色调**不会被压暗**；倒计时数字与图标照常显示。
+
+```json
+{
+  "elements": [
+    {
+      "id": "my.card",
+      "nofade": true
+    }
+  ]
+}
+```
+
+| 写法 | 含义 |
+|---|---|
+| `"nofade": true` | 开启：倒计时期间卡面保持明亮 |
+| `"nofade": false` / 不写 | 默认：按游戏原样随倒计时变暗 |
+
+行为要点：
+
+- 是**每张卡各自的开关**，只影响标记过的元素；其它卡不受影响
+- 只覆盖「卡面美术被按剩余寿命压暗」这一步；倒计时文本、图标与卡牌寿命本身不变
+- 贴在 `CardManifestation.UpdateTimerVisuals` 上，游戏版本升级导致方法签名变化时自动失效（日志会提示）
+- 扫描范围：所有模组 content 下的 JSON（忽略 `examples\` 与 `saves\`）
+
+参考 `examples\nofade_example.json`。

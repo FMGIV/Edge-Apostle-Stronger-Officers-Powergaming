@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
 
@@ -137,6 +137,10 @@ namespace JungleStudyCore
         {
             color = DefaultColor;
 
+            if (token.Type == JTokenType.String)
+            {
+                return VignetteSpec.TryHexColor((string)token, out color);
+            }
             JArray array = token as JArray;
             if (array == null || array.Count < 3) return false;
 
