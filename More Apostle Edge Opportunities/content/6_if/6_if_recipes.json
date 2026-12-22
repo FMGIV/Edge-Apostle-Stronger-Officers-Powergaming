@@ -88,7 +88,6 @@
 			"worm.tool":1,
 			"poison":1,
 			"friend":1,
-			"mark.worm":-1,
 			"mark.worm.slain":-1
 		},
 		"mutations":[
@@ -150,24 +149,18 @@
 		"$priority": 999,
 		"actionid": "abandon",
 		"label": "Defile the Colonel's Knowledge?",
-		"startdescription": "The worms' knowledge will become one with the Colonel's. When I use them, the cause of Nowhere shall grow ever greater.\n\n[This may prevent you from becoming the Colonel's pawn.]",
+		"startdescription": "The worms' knowledge will become one with the Colonel's. When I use them, the cause of Nowhere shall grow ever greater.\n\n[Lore and victory marks belonging to the Colonel will all be converted into Worm Marks. Naturally, this will prevent you from becoming the Colonel’s pawn—be very careful!]",
 		"description": "Done.",	
 		"requirements": {
 			"worm.tool":1,
 			"poison":1,
 			"mark.worm.player":-1,
-			"exhausted":-1
+			"exhausted":-1,
 		},
 		"grandreqs":{
-			"[lore] or [ascend.check]":1
+			"[obdurant.fragmentedgeg] or [skill.deflect] or [skill.raisedead] or [skill.refreshally] or [ascend.check]":1
 		},
 		"mutations":[
-			{
-				"filter":"lore",
-				"mutate":"mark.worm.player",
-				"level":1,
-				"additive":true
-			},
 			{
 				"filter":"worm.tool",
 				"mutate":"poison",
@@ -198,11 +191,8 @@
     {
 		"id": "worm.control",
 		"label": "The Worms' Backlash!",
-		"startdescription": "To the worms, the talents and knowledge I possess are too tempting. This has caused a small rebellion among them. If I don't do something, it may have consequences for the future.\n\n[You need to provide the corresponding Aspect to suppress the worms. As the number of times increases, the Aspect requirement will also rise.]",
+		"startdescription": "To the worms, the talents and knowledge I possess are too tempting. This has caused a small rebellion among them. If I don't do something, it may have consequences for the future.\n\n[You need to provide the corresponding Aspect to suppress the worms. As the number of Worm Mark increases, the Aspect requirement will also rise.]",
 		"description": "They have calmed down for now. Hopefully no hidden dangers have been left behind.",	
-		"requirements": {
-			"ascend.check":1
-		},
 		"slots": [
             {
                 "id": "worm.defend",
@@ -210,19 +200,31 @@
                 "description": "The way to deal with Worms in the World—neither the Colonel nor the worms themselves know"
             }
         ],		
-		"mutations":[
+		"mutations":[		
 			{
 				"filter":"ascend.check",
 				"mutate":"mark.worm.player",
 				"level":1,
 				"additive":true
-			},
+			},		
 			{
 				"filter":"ascend.check",
 				"mutate":"mark.worm.win",
-				"level":"mark.worm.player",
+				"level":1,
+				"additive":true
+			},
+			{
+				"filter":"lore",
+				"mutate":"mark.worm.player",
+				"level":1,
 				"additive":true
 			},			
+			{
+				"filter":"lore",
+				"mutate":"mark.worm.win",
+				"level":1,
+				"additive":true
+			},				
 			{
 				"filter":"ascend.check",
 				"mutate":"ascend.check",
@@ -251,13 +253,25 @@
 				"mutate":"mark.worm.player",
 				"level":1,
 				"additive":true
-			},
+			},			
 			{
 				"filter":"ascend.check",
 				"mutate":"mark.player.win",
-				"level":"mark.worm.player",
+				"level":1,
 				"additive":true
 			},
+			{
+				"filter":"lore",
+				"mutate":"mark.worm.player",
+				"level":1,
+				"additive":true
+			},			
+			{
+				"filter":"lore",
+				"mutate":"mark.player.win",
+				"level":1,
+				"additive":true
+			},			
 			{
 				"filter":"ascend.check",
 				"mutate":"ascend.check",
@@ -909,7 +923,8 @@
 					"worm.tool":1,
 					"weapon.histid":1,
 					"weapon.stymphalian":1,
-					"weapon.hair":1
+					"weapon.hair":1,
+					"betrayer.used.map":1
 				},
 				"greedy":true
 			},
@@ -923,7 +938,8 @@
 					"worm.tool":1,
 					"weapon.histid":1,
 					"weapon.stymphalian":1,
-					"weapon.hair":1
+					"weapon.hair":1,
+					"betrayer.used.map":1
 				},
 				"greedy":true
 			},			
@@ -937,7 +953,8 @@
 					"worm.tool":1,
 					"weapon.histid":1,
 					"weapon.stymphalian":1,
-					"weapon.hair":1
+					"weapon.hair":1,
+					"betrayer.used.map":1
 				},
 				"greedy":true				
 			}
@@ -1092,10 +1109,11 @@
 					"weapon":1
 				}, 
 				"forbidden":{
-					"warm.tool":1,
+					"worm.tool":1,
 					"weapon.histid":1,
 					"weapon.stymphalian":1,
-					"weapon.hair":1
+					"weapon.hair":1,
+					"betrayer.used.map":1
 				},
 				"greedy":true				
 			}
@@ -1144,7 +1162,7 @@
 		"linked":[
 			{
 				"id": "tfw.break",
-				"chance":"min(100,[~/extant:mark.worm.friend]*5+([~/extant:mark.worm.player]+[tool])*10+20)"
+				"chance":"min(100,([~/extant:mark.worm.player]+[~/extant:mark.worm.friend])*5+[tool]*10+20)"
 			}
 		],
 		"warmup":90
@@ -1169,6 +1187,7 @@
 // 攻击各伤疤弈会
 	{
 		"id": "attack.scarpawn",
+		"$priority": 999,
 		"actionid":"operate",
 		"label": "Organize the Offensive",
 		"startdescription": "Everything is ready. Let us wait and see...",
@@ -1237,6 +1256,7 @@
 	},
 	{
 		"id": "attack.scarknight",
+		"$priority": 999,
 		"$extends":["attack.scarpawn"],
 		"requirements":{
 			"foe.scarknight":1,
@@ -1250,6 +1270,7 @@
 	},
 	{
 		"id": "attack.scarbishops",
+		"$priority": 999,
 		"$extends":["attack.scarpawn"],
 		"requirements":{
 			"foe.scarbishops":1,
@@ -1263,6 +1284,7 @@
 	},
 	{
 		"id": "attack.scarrooks",
+		"$priority": 999,
 		"$extends":["attack.scarpawn"],
 		"requirements":{
 			"foe.scarrooks":1,
@@ -1276,6 +1298,7 @@
 	},
 	{
 		"id": "attack.scarqueen",
+		"$priority": 999,
 		"$extends":["attack.scarpawn"],
 		"requirements":{
 			"foe.scarqueen":1,
@@ -1329,7 +1352,7 @@
 		"slots": [
 			{
 				"id": "needstool",
-				"label": "一罐蠕虫",
+				"label": "Worm Jar",
 				"required": {
 					"worm.tool": 1
 				}
@@ -1417,6 +1440,7 @@
 	},
 	{
 		"id": "attack.scarking",
+		"$priority": 999,
 		"$extends":["attack.scarpawn"],
 		"label":"Check!",
 		"startdescription": "He never expected this move. At the right moment our allies will become that counterfeit scar-lock and force him upward. But the elder does not fully understand wounds either; his death opened a door to Nowhere, and I step through—",
@@ -1460,7 +1484,7 @@
 		"startdescription": "Then everything before my eyes vanished. Rowena waited in the shadows ahead, holding an ink-jade lamp. I followed her guidance onto the ferry, down the winding river. The worms upon me tried to make a final resistance, but in the end they submitted to me. We shall become something new—casting aside the Hours as the Gods-from-Stone cast aside the Carapace Cross, resisting the Mansus as the Gods-from-Flesh resisted the Gods-from-Stone. One day, we shall return again from Nowhere.",
 		"grandreqs": {
 			"[~/extant:mark.player.win] > [~/extant:mark.worm.win]":1,
-			"[~/extant:mark.player.win]+[~/extant:mark.worm.win]>=5":1
+			"[~/extant:mark.player.win]+[~/extant:mark.worm.win]>=7":1
 		},
 		"warmup": 30,
 		"signalEndingFlavour": "Grand",	
@@ -1472,7 +1496,7 @@
 		"label": "One Move Short",
 		"startdescription": "Then everything before my eyes vanished. Rowena waited in the shadows ahead, an ink-jade lamp in one hand and the worms I had given her in the other. She said something to the worms, and then the worms hidden within me suddenly revolted. My strength grew weaker and my mind dimmer. Rowena watched calmly until we became one—and she returned to the Wake, leaving us alone: nothing more than an ordinary Worm-Walker.",
 		"grandreqs": {
-			"[~/extant:mark.player.win]+[~/extant:mark.worm.win]>=5":1
+			"[~/extant:mark.player.win]+[~/extant:mark.worm.win]>=7":1
 		},
 		"warmup": 30,
 		"signalEndingFlavour": "Melancholy",	
@@ -1509,5 +1533,12 @@
 		"craftable":false
     },
 // 让友军们看信，让友军暂时撤离（详见general）
+//	救援友军必定获得1个狙击手
+    {
+		"id": "ob.success.rescueallies",
+		"effects$add":{
+			"friend.sniper":1
+		}
+	}
 	]
 }
