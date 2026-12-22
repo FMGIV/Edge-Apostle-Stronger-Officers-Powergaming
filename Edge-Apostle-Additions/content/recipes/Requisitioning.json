@@ -301,6 +301,42 @@
     },
 	
     {
+	"id": "requisitioning.startup.evac",
+	"actionid": "communicate",
+	"$priority" : 1,
+	"label": "Requsition Evacuation Preparations",
+	"startdescription": "Send word over wire and wave. I do not plan on staying in this warzone forever. I can direct my logistics personnel to coordinate a smoother evacutation for when I do leave.",
+	"requirements" : {
+		"loc.commtower" : 1,
+		"warzone" : 1
+	},
+	"extantreqs" : {
+	"resolution" : 6,
+	"side.cutoff": -1,
+	"requisitioning": -1,
+	"endgame": -1,
+	"faster.evac": -2
+	},  
+	"effects": {
+		"requisitioning" : 1,
+		"requisitioning.evac" : 1
+	},
+	"inductions": [
+	    {
+		"id": "requisitioning.router",
+		"expulsion": {
+           "filter": {
+               "requisitioning": 1,
+               "requisitioning.evac": 1
+				},
+           "limit": 2
+			}
+	    }
+	],
+	"craftable": true
+    },
+	
+    {
 	"id": "requisitioning.router",
 	"actionid": "requisitions.verb",
 	"label": "Awaiting Requisitions...",
@@ -520,6 +556,23 @@
 		"requisitioning.godbuilders" : -1,
 		"requisitioning" : -1,
 		"friend.godbuilder" : 1,
+		"readiness.token": -99
+	},  
+	"warmup": 30
+	},
+	
+    {
+	"id": "requisitioning.success.evac",
+	"label": "Arrived!",
+	"startdescription": "My evacuation routes are more secure, now.",
+	"requirements": {
+	    "readiness.token": 2,
+		"requisitioning.evac" : 1
+	},
+	"effects": {
+		"requisitioning.evac" : -1,
+		"requisitioning" : -1,
+		"faster.evac" : 1,
 		"readiness.token": -99
 	},  
 	"warmup": 30
