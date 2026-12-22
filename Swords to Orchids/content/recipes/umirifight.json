@@ -318,6 +318,9 @@
           "id": "umirifight.doubledefend"
         },
         {
+          "id": "umirifight.doubledefend.lore"
+        },
+        {
           "id": "umirifight.defend.higher.defiance"
         }
       ],
@@ -361,11 +364,37 @@
       "id": "umirifight.doubledefend",
       "label": "I've fended off the arch enemy's attack.",
       "startdescription": "Steel meets steel, sparks scatter.",
-      "grandReqs": {
-        "[weapon] + [lore]": 3
-      },
       "requirements": {
-        "edge": 3,
+        "weapon": 3,
+        "edge": 3
+      },
+      "alt": [
+        {
+          "id": "umirifight.exhausted",
+          "expulsion": {
+            "filter": {
+              "weapon": 1,
+              "lore": 1,
+              "obdurant.story.umiri": 1
+            },
+            "limit": 99
+          },
+          "additional": true
+        }
+      ],
+      "linked": [
+        {
+          "id": "umirifight.circle"
+        }
+      ]
+    },
+    {
+      "id": "umirifight.doubledefend.lore",
+      "$extends": ["umirifight.doubledefend"],
+      "requirements": {
+        "weapon": 2,
+        "lore": 1,
+        "edge": 4,
         "winter": 1,
         "lantern": 1
       },
