@@ -38,8 +38,8 @@
 	],
 	"xtriggers": {
 	    "fatiguing": "friend.sniper.sightless.exhausted",
-	    "killmortal": "friend.corpses",
-	    "killfriend": "friend.corpses",
+	    "killmortal": "friend.corpses.adepts",
+	    "killfriend": "friend.corpses.adepts",
 	    "makecasualty": "friend.sniper.sightless.wounded",
 		"concealidentity" : "friend.sniper.sightless.hidden",
 		"refresh" : "friend.sniper.sightless",
@@ -140,7 +140,7 @@
 	},
 	"xtriggers$add": {
 	    "fatiguing": "friend.sniper.sightless.wounded",
-	    "makecasualty": "friend.corpses",
+	    "makecasualty": "friend.corpses.adepts",
 		"makeafraid": "friend.sniper.sightless.afraid.wounded",
 	    "restorehealth": "friend.sniper.sightless",
 	    "makeweaken": "friend.sniper.sightless.afraid.wounded"
@@ -239,7 +239,7 @@
 	{
 	"id": "friend.adept.infantry",
 	"label": "Adept Infantry",
-	"description": "Their scars are shields, and they raise them in tactical formation. ",
+	"description": "Their scars are shields, and they raise them in tactical formation.",
 	"aspects": {
 	    "friend": 1,
 	    "mortal": 1,
@@ -255,7 +255,11 @@
 		"actionid": "communicate",
 		"label": "Intent?",
 		"required": {
-			"warzone" : 1
+			"warzone" : 1,
+			"wisdom" : 1,
+			"patience" : 1,
+			"cunning" : 1,
+			"op.thecolonel" : 1
 			}
 		},
 		
@@ -273,8 +277,8 @@
 	],
 	"xtriggers": {
 	    "fatiguing": "friend.adept.infantry.exhausted",
-	    "killmortal": "friend.corpses",
-	    "killfriend": "friend.corpses",
+	    "killmortal": "friend.corpses.adepts",
+	    "killfriend": "friend.corpses.adepts",
 		"makeweaken" : "friend.adept.infantry.weaken",
 	    "makecasualty": "friend.adept.infantry.wounded",
 		"refresh" : "friend.adept.infantry",
@@ -282,7 +286,8 @@
 		"provisionrefresh": "friend.adept.infantry",
 		"makeafraid": "friend.adept.infantry.afraid",
 	    "restorehealth": "friend.adept.infantry",
-		"adv_soviet": "friend.adept.infantry.ins"
+		"adv_soviet": "friend.adept.infantry.ins",
+	    "deweaken": "friend.adept.infantry"
 	},
 	"decayTo": "friend.adept.infantry",
 	"icon": "friend.adept.infantry"
@@ -364,7 +369,7 @@
 		],
 	"xtriggers": {
 	    "fatiguing": "friend.adept.infantry.wounded",
-	    "makecasualty": "friend.corpses",
+	    "makecasualty": "friend.corpses.adepts",
 		"makeafraid": "friend.adept.infantry.afraid.wounded",
 		"makeweaken": "friend.adept.infantry.afraid.wounded",
 	    "restorehealth": "friend.adept.infantry"
@@ -385,8 +390,8 @@
 	},
 	"xtriggers": {
 	    "fatiguing": "friend.adept.infantry.afraid.exhausted",
-	    "killmortal": "friend.corpses",
-	    "killfriend": "friend.corpses",
+	    "killmortal": "friend.corpses.adepts",
+	    "killfriend": "friend.corpses.adepts",
 	    "makecasualty": "friend.adept.infantry.afraid.wounded",
 		"refresh" : "friend.adept.infantry",
 		"refreshally" : "friend.adept.infantry",
@@ -1823,8 +1828,8 @@
 	},
 	"xtriggers": {
 	    "fatiguing": "friend.godbuilder.veteran.exhausted",
-	    "killmortal": "friend.corpses",
-	    "killfriend": "friend.corpses",
+	    "killmortal": "friend.corpses.adepts",
+	    "killfriend": "friend.corpses.adepts",
 	    "makecasualty": "friend.godbuilder.veteran.wounded",
 		"giveallyprovisions" : "friend.godbuilder.veteran.inspired",
 		"godbuildertakecorpse" : "friend.godbuilder.veteran.boosted",
@@ -1833,7 +1838,8 @@
 		"adv_soviet": "friend.godbuilder.veteran.ins",
 	    "becaptive": "foe.manhunters",
 	    "makeafraid": "friend.godbuilder.veteran.afraid",
-	    "makeweaken": "friend.godbuilder.veteran.weaken"
+	    "makeweaken": "friend.godbuilder.veteran.weaken",
+	    "deweaken": "friend.godbuilder.veteran"
 	},
 	"slots": [
 	    {
@@ -1889,7 +1895,7 @@
 		],
 	"xtriggers": {
 		"fatiguing": "friend.godbuilder.wounded",
-	    "makecasualty": "friend.corpses",
+	    "makecasualty": "friend.corpses.adepts",
 	    "restorehealth": "friend.godbuilder.veteran",
 		"refresh": "friend.godbuilder.veteran.wounded",
 	    "refreshally": "friend.godbuilder.veteran.wounded",
@@ -2125,8 +2131,8 @@
 	"xtriggers": {
 	    "fatiguing": "friend.godbuilder.veteran.afraid.exhausted",
 	    "makecasualty": "friend.godbuilder.veteran.afraid.wounded",
-	    "refresh": "friend.godbuilder.veteran.afraid",
-	    "refreshally": "friend.godbuilder.veteran.afraid",
+	    "refresh": "friend.godbuilder.veteran",
+	    "refreshally": "friend.godbuilder.veteran",
 	    "makeweaken": "friend.godbuilder.veteran.afraid.exhausted"
 	},
 	"lifetime": 120,
@@ -2142,7 +2148,19 @@
 	"xtriggers": {
 	    "restorehealth": "friend.godbuilder.veteran.afraid"
 	}
-	}
+	},
+	
+    {
+	"id": "friend.corpses.adepts",
+	"$derives" : ["friend.corpses"],
+	"aspects": {
+		"pastexperience": 1
+	},
+	"xtriggers": {
+		"promotiontodisciple": "friend.veteran"
+		},
+	"icon": "friend.corpses"
+    }
 	
 ]
 }

@@ -1040,7 +1040,47 @@
 		"id": "abandon*"
 	    }
 	] 
-	}
+	},
+	
+	{  
+	"id": "ally.action.ally.adept.hint",
+	"$priority" : 1,
+	"actionid": "operate",  
+	"label": "Adepts of War",  
+	"startdescription": "I tutored those men under teachings of the Colonel and took them upon the same path I am on. Once the hinges of corriviality align in our favour, they will benefit from them as much as I do.",
+	"requirements": {  
+	    "friend.adept.infantry": 1
+	},   
+	"hintonly": true,
+	"craftable": false
+	},
+	
+    {
+	"id": "ally.action.ally.adept",
+	"actionid": "communicate",
+	"$priority" : 1,
+	"label": "Guidance of Scars",
+	"startdescription": "The battlefield goes still, sights and sounds grow duller, and cold wind on horizon feels like sharp edge of the blade trusted towards everybody's throats. Corriviality turns in our favour and me and my men grow stronger together with it.",
+	"description": "Cunning, patient and endowed with wisdom. My soldiers are perfect weapons turned flesh, each scar on their body an sharp killing point. Now they march forwards towards inevietable triumph.",
+	"grandReqs": {
+	    "friend.adept.infantry": 1,
+	    "friend.impenetrable": -1,
+	    "([influence] || [op])": 1
+	},
+	"effects": {
+		"influence" : -1,
+		"op" : -1
+	},
+    "mutations": [
+          {
+            "filter": "friend",
+            "mutate": "friend.impenetrable",
+            "level": 1
+          }
+    ],
+	"warmup": 30,
+	"craftable": true
+    }
 	
 ]
 }
