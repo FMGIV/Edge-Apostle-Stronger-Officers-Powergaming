@@ -1,0 +1,333 @@
+{
+"recipes": [
+    {
+	"id": "operate.startup.transport.track.heart",
+	"actionid": "operate",
+	"label": "Organize the supply team independently",
+	"startdescription": "Organize a supply team on your own to transport supplies from the rear supply center.\n\n[This can grant you resources like Supplies for passing challenges.]",
+	"requirements": {
+	    "friend.track": 1,
+	    "warzone.current": 1,
+	    "heart": 1,
+	    "warzone.abused": -1,
+	    "lake.here": -1,
+	    "craterfield.here": -1,
+	    "wasteland.ironeater.here": -1,
+	    "wasteland": -1
+	},
+	"warmup": 10,
+	"craftable": true,
+	"$priority": 10,
+	"alt": [
+	    {
+		"id": "transport.prep",
+		"additional": true,
+		"expulsion": {
+		    "limit": 2,
+		    "filter": {
+			"edge": 1,
+			"heart": 1
+		    }
+		}
+	    }
+	]
+    },
+    {
+	"id": "operate.startup.transport.track.edge",
+	"actionid": "operate",
+	"label": "Organize the supply team independently",
+	"startdescription": "Organize a supply team on your own to transport supplies from the rear supply center.\n\n[This can grant you resources like Supplies for passing challenges.]",
+	"requirements": {
+	    "friend.track": 1,
+	    "warzone.current": 1,
+	    "edge": 5,
+	    "warzone.abused": -1,
+	    "lake.here": -1,
+	    "craterfield.here": -1,
+	    "wasteland.ironeater.here": -1,
+	    "wasteland": -1
+	},
+	"warmup": 10,
+	"craftable": true,
+	"$priority": 10,
+	"alt": [
+	    {
+		"id": "transport.prep",
+		"additional": true,
+		"expulsion": {
+		    "limit": 2,
+		    "filter": {
+			"edge": 1,
+			"heart": 1
+		    }
+		}
+	    }
+	]
+    },
+    {
+	"id": "operate.startup.transport.horse.heart",
+	"actionid": "operate",
+	"label": "Organize the supply team independently",
+	"startdescription": "Organize a supply team on your own to transport supplies from the rear supply center.\n\n[This can grant you resources like Supplies for passing challenges.]",
+	"requirements": {
+	    "friend.horse": 1,
+	    "warzone.current": 1,
+	    "heart": 3,
+	    "warzone.abused": -1,
+	    "lake.here": -1,
+	    "craterfield.here": -1,
+	    "wasteland.ironeater.here": -1,
+	    "wasteland": -1
+	},
+	"warmup": 10,
+	"craftable": true,
+	"$priority": 10,
+	"alt": [
+	    {
+		"id": "transport.prep",
+		"additional": true,
+		"expulsion": {
+		    "limit": 2,
+		    "filter": {
+			"edge": 1,
+			"heart": 1
+		    }
+		}
+	    }
+	]
+    },
+    {
+	"id": "operate.startup.transport.horse.edge",
+	"actionid": "operate",
+	"label": "Organize the supply team independently",
+	"startdescription": "Organize a supply team on your own to transport supplies from the rear supply center.\n\n[This can grant you resources like Supplies for passing challenges.]",
+	"requirements": {
+	    "friend.horse": 1,
+	    "warzone.current": 1,
+	    "edge": 3,
+	    "warzone.abused": -1,
+	    "lake.here": -1,
+	    "craterfield.here": -1,
+	    "wasteland.ironeater.here": -1,
+	    "wasteland": -1
+	},
+	"warmup": 10,
+	"craftable": true,
+	"$priority": 10,
+	"alt": [
+	    {
+		"id": "transport.prep",
+		"additional": true,
+		"expulsion": {
+		    "limit": 2,
+		    "filter": {
+			"edge": 1,
+			"heart": 1
+		    }
+		}
+	    }
+	]
+    },
+    {
+	"id": "transport.prep",
+	"actionid": "operation.grail",
+	"label": "Setting off on the Road...",
+	"startdescription": "Let's begin.\n\n[Challenges will occur while this Operation is running. If you can match their Aspect requirements by adding cards, your Operation will be more effective.]",
+	"warmup": 10,
+	"effects": {
+	    "challenge.transport.1": 1
+	},
+	"slots": [
+	    {
+		"id": "needssomething",
+		"label": "Resources",
+		"required": {
+		    "moth": 1,
+		    "lantern": 1,
+		    "forge": 1,
+		    "edge": 1,
+		    "winter": 1,
+		    "heart": 1,
+		    "grail": 1,
+		    "knock": 1
+		}
+	    }
+	],
+	"linked": [
+	    {
+		"id": "opx.meettransportchallenge"
+	    }
+	]
+    },
+    {
+	"id": "opx.meettransportchallenge",
+	"label": "A Challenge",
+	"startdescription": "We need more transportation and escort forces to transport supplies to the front line.",
+	"warmup": 30,
+	"requirements": {
+	    "complication": 1
+	},
+	"slots": [
+	    {
+		"id": "needssomething",
+		"label": "Resources",
+		"required": {
+		    "moth": 1,
+		    "lantern": 1,
+		    "forge": 1,
+		    "edge": 1,
+		    "winter": 1,
+		    "heart": 1,
+		    "grail": 1,
+		    "knock": 1
+		},
+		"forbidden": {
+		    "wounded": 1,
+		    "damaged": 1,
+		    "exhausted": 1
+		}
+	    }
+	],
+	"alt": [
+	    {
+		"id": "opx.resolve.heartroom"
+	    },
+	    {
+		"id": "opx.resolve.edgeroom"
+	    },
+	],
+	"linked": [
+	    {
+		"id": "opx.transport.failchallenge"
+	    }
+	]
+    },
+    {
+	"id": "opx.resolve.heartroom",
+	"label": "A Challenge Resolved",
+	"startdescription": "This will be sufficient.",
+	"requirements": {
+	    "needsheartroom": 1,
+	    "heart": "needsheartroom",
+	    "room": "needsheartroom",
+	},
+	"effects": {
+	    "progression": 1
+	},
+	"linked": [
+	    {
+		"id": "opx.transport.gonext"
+	    }
+	]
+    },
+    {
+	"id": "opx.resolve.edgeroom",
+	"label": "A Challenge Resolved",
+	"startdescription": "This will be sufficient.",
+	"requirements": {
+	    "needsedgeroom": 1,
+	    "edge": "needsedgeroom",
+	    "room": "needsheartroom",
+	},
+	"effects": {
+	    "progression": 1
+	},
+	"linked": [
+	    {
+		"id": "opx.transport.gonext"
+	    }
+	]
+    },
+    {
+	"id": "opx.transport.failchallenge",
+	"label": "Missed Challenge!",
+	"startdescription": "That could have gone better.",
+	"warmup": 5,
+	"linked": [
+	    {
+		"id": "opx.transport.gonext"
+	    }
+	]
+    },
+    {
+	"id": "opx.transport.gonext",
+	"label": "An Operation Continues",
+	"startdescription": "We continue to move forward on the road",
+	"aspects": {
+	    "next": 1
+	},
+	"warmup": 5,
+	"linked": [
+	    {
+		"id": "opx.meettransportchallenge",
+	    },
+	    {
+		"id": "opx.transport.conclude"
+	    }
+	]
+    },
+    {
+	"id": "opx.transport.conclude",
+	"label": "An Operation Concludes",
+	"startdescription": "Our transport team has returned with valuable supplies.",
+	"warmup": 30,
+	"aspects": {
+	    "fatiguing": 1
+	},
+	"linked": [
+	    {
+		"id": "opx.conclude.transport.3"
+	    },
+	    {
+		"id": "opx.conclude.transport.2"
+	    },
+	    {
+		"id": "opx.conclude.transport.1"
+	    },
+	]
+    },
+    {
+	"id": "opx.conclude.transport.3",
+	"label": "A Supply Effort, Complete",
+	"startdescription": "The supplies have arrived. Useful.",
+	"requirements": {
+	    "end.transport": 1,
+	    "progression": 3
+	},
+	"effects": {
+	    "provisions": 4,
+	},
+	"deckeffects": {
+	    "transport.deck": 3
+	},
+    },
+    {
+	"id": "opx.conclude.transport.2",
+	"label": "A Supply Effort, Complete",
+	"startdescription": "The supplies have arrived. Useful.",
+	"requirements": {
+	    "end.transport": 1,
+	    "progression": 2
+	},
+	"effects": {
+	    "provisions": 2,
+	},
+	"deckeffects": {
+	    "transport.deck": 2
+	},
+    },
+    {
+	"id": "opx.conclude.transport.1",
+	"label": "A Supply Effort, Complete",
+	"startdescription": "The supplies have arrived. Useful.",
+	"requirements": {
+	    "end.transport": 1
+	},
+	"effects": {
+	    "provisions": 1,
+	},
+	"deckeffects": {
+	    "transport.deck": 1
+	},
+    },
+]}

@@ -1,0 +1,45 @@
+{
+  "elements": [
+    {
+	"id":"tool.radio",
+	"label": "Mobile Radio",
+        "description": "The radio station issued by the superior can be distributed to scouts to organize communication teams.",
+	"aspects": {
+           "tool": 1,
+	   "lantern":2,
+      	},
+        "unique": true,
+        "uniquenessgroup": "uq.radio",
+        "slots": [
+        {
+          "id": "scouts.a",
+          "label": "Scouts",
+          "actionId": "abandon",
+          "required": {
+            "friend.scouts": 1
+          },
+          "forbidden": {
+            "exhausted": 1,
+            "infrastructure": 1,
+            "wounded": 1,
+            "damaged": 1,
+            "friend.weakened": 1
+          }
+        },
+      ],
+    },
+    {
+	"id":"tool.radio.damaged",
+	"label": "Mobile Radio(Damaged)",
+        "description": "[Use Engineers to initiate repairs for this Tool.]",
+	"aspects": {
+           "tool": 1,
+	   "damaged": 1
+      	},
+      "unique": true,
+      "uniquenessgroup": "uq.radio",
+      "xtriggers": {
+        "restorehealth": "tool.radio"
+      },
+    },
+]}

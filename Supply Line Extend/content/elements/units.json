@@ -1,0 +1,343 @@
+{
+  "elements": [
+    {
+	"id":"friend.track",
+	"label": "Allied Transport Convoy",
+        "description": "logistics vehicles are maintaining the lifeline of friendly forces.",
+	"aspects": {
+           "friend": 1,
+           "mortal": 1,
+           "forcesize": 3,
+           "room":12,
+	   "edge":4,
+           "mechanized_forces.friend": 1
+      	},
+      "xtriggers": {
+        "fatiguing": "friend.track.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.track.damaged"
+      },
+	"slots": [
+	    {
+		"id": "needswarzone",
+		"actionid": "operate",
+		"label": "Warzone",
+		"required": {
+		    "warzone.current": 1
+		},
+		"forbidden": {
+		    "wasteland": 1
+		}
+	    },
+	    {
+		"id": "needsintent",
+		"actionid": "operate",
+		"label": "Intent",
+		"required": {
+		    "edge": 1,
+		    "heart": 1
+		}
+	    }
+	],
+    },
+    {
+	"id":"friend.track.exhausted",
+	"label": "Allied Transport Convoy(Exhausted)",
+        "description": "They won't be able to arrive for a while as they are blocked",
+	"aspects": {
+           "friend": 1,
+           "mortal": 1,
+           "forcesize": 3,
+           "exhausted": 1,
+           "mechanized_forces.friend": 1
+      	},
+      "xtriggers": {
+        "fatiguing": "friend.track.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.track.damaged"
+      },
+      "lifetime": 240,
+      "decayTo": "friend.track",
+      "icon": "friend.track",
+      "resaturate": true
+    },
+    {
+	"id":"friend.track.damaged",
+	"label": "Allied Transport Convoy(Damaged)",
+        "description": "[Use Engineers to initiate repairs for this Ally.]",
+	"aspects": {
+           "friend": 1,
+           "mortal": 1,
+           "forcesize": 3,
+           "mechanized_forces.friend": 1,
+	   "damaged": 1
+      	},
+      "xtriggers": {
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.corpses",
+        "restorehealth": "friend.track"
+      },
+    },
+    {
+	"id":"friend.horse",
+	"label": "Allied Logistics Team",
+        "description": "These conscripted mules and horses struggled to transport supplies to meet frontline needs",
+	"aspects": {
+           "friend": 1,
+           "mortal": 1,
+           "forcesize": 2,
+           "room":6,
+	   "edge":2,
+	   "heart":2
+      	},
+      "xtriggers": {
+        "fatiguing": "friend.horse.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.horse.wounded"
+      },
+	"slots": [
+	    {
+		"id": "needswarzone",
+		"actionid": "operate",
+		"label": "Warzone",
+		"required": {
+		    "warzone.current": 1
+		},
+		"forbidden": {
+		    "wasteland": 1
+		}
+	    },
+	    {
+		"id": "needsintent",
+		"actionid": "operate",
+		"label": "Intent",
+		"required": {
+		    "edge": 1,
+		    "heart": 1
+		}
+	    }
+	],
+    },
+    {
+	"id":"friend.horse.exhausted",
+	"label": "Allied Logistics Team(Exhausted)",
+        "description": "They won't be able to arrive for a while as they are blocked",
+	"aspects": {
+           "friend": 1,
+           "mortal": 1,
+           "forcesize": 2,
+	   "exhausted": 1,
+      	},
+      "xtriggers": {
+        "fatiguing": "friend.horse.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.horse.wounded"
+      },
+      "lifetime": 120,
+      "decayTo": "friend.horse",
+      "icon": "friend.horse",
+      "resaturate": true
+    },
+    {
+	"id":"friend.horse.wounded",
+	"label": "Allied Logistics Team(Wounded)",
+        "description": "[Use a Field Medic or Field Hospital to heal this Ally.]",
+	"aspects": {
+           "friend": 1,
+           "mortal": 1,
+           "forcesize": 2,
+	   "wounded": 1
+      	},
+      "xtriggers": {
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.corpses",
+        "restorehealth": "friend.horse"
+      },
+    },
+    {
+	"id":"friend.radio",
+	"label": "Allied Communication Troops",
+        "description": "This team maintains wireless communication between us and our allies.",
+	"aspects": {
+	   "loc.commtower":1,
+           "friend": 1,
+           "mortal": 1,
+           "forcesize": 2,
+	   "lantern":4,
+	   "forge":2,
+      	}, 
+      "unique": true,
+      "uniquenessgroup": "uq.radio",
+      "xtriggers": {
+        "fatiguing": "friend.radio.exhausted",
+        "killmortal": "tool.radio.damaged",
+        "killfriend": "tool.radio.damaged",
+        "makecasualty": "friend.radio.wounded",
+	"slience" : "friend.radio.exhausted",
+      },
+    },
+    {
+	"id":"friend.radio.exhausted",
+	"label": "Allied Communication Troops(Exhausted)",
+        "description": "This team maintains wireless communication between us and our allies.",
+	"aspects": {
+           "friend": 1,
+           "mortal": 1,
+           "forcesize": 2,
+           "exhausted": 1,
+      	},
+      "unique": true,
+      "uniquenessgroup": "uq.radio",
+      "xtriggers": {
+        "fatiguing": "friend.radio.exhausted",
+        "killmortal": "tool.radio.damaged",
+        "killfriend": "tool.radio.damaged",
+        "makecasualty": "friend.radio.wounded"
+      },
+      "lifetime": 60,
+      "decayTo": "friend.radio",
+      "icon": "friend.radio",
+      "resaturate": true
+    },
+    {
+	"id":"friend.radio.wounded",
+	"label": "Allied Communication Troops(Wounded)",
+        "description": "[Use a Field Medic or Field Hospital to heal this Ally.]",
+	"aspects": {
+           "friend": 1,
+           "mortal": 1,
+           "forcesize": 2,
+	   "wounded": 1
+      	},
+      "unique": true,
+      "uniquenessgroup": "uq.radio",
+      "xtriggers": {
+        "killmortal": "tool.radio.damaged",
+        "killfriend": "tool.radio.damaged",
+        "makecasualty": "tool.radio.damaged",
+        "restorehealth": "friend.radio"
+      },
+    },
+    {
+	"id":"friend.cook",
+	"label": "Refugee Cook",
+        "description": "Not a master chef, nor a soup kitchen saint. This is merely a person huddled around a campfire, boiling the most broth from the least rice, and every ladle is measured with caution—for tomorrow may bring nothing at all.",
+	"aspects": {
+           "friend": 1,
+           "mortal": 1,
+           "forcesize": 1,
+           "room":4,
+	   "grail":4,
+	   "forge":4,
+      	},
+      "xtriggers": {
+        "fatiguing": "friend.cook.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.cook.wounded",
+	"concealidentity": "friend.cook.hidden",
+	"decline": "husk"
+      },
+	"slots": [
+	    {
+		"id": "needscorpse",
+		"actionid": "communicate",
+		"label": "Intention",
+		"required": {
+		    "foe.corpses": 1,
+		    "neutral.corpses": 1,
+		    "op.time.night": 1,
+		    "op.woods": 1,
+		    "op.ruins": 1,
+		    "op.sewers": 1,
+		    "promise": 1
+		},
+	    },
+	],
+    },
+    {
+	"id":"friend.cook.exhausted",
+	"label": "Refugee Cook(Exhausted)",
+        "description": "Not a master chef, nor a soup kitchen saint. This is merely a person huddled around a campfire, boiling the most broth from the least rice, and every ladle is measured with caution—for tomorrow may bring nothing at all.",
+	"aspects": {
+           "friend": 1,
+           "mortal": 1,
+           "forcesize": 1,
+	   "exhausted": 1,
+      	},
+      "xtriggers": {
+        "fatiguing": "friend.cook.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.cook.wounded",
+	"decline": "husk"
+      },
+      "lifetime": 60,
+      "decayTo": "friend.cook",
+      "icon": "friend.cook",
+      "resaturate": true
+    },
+    {
+	"id":"friend.cook.wounded",
+	"label": "Refugee Cook (Wounded)",
+        "description": "[Use a Field Medic or Field Hospital to heal this Ally.]",
+	"aspects": {
+           "friend": 1,
+           "mortal": 1,
+           "forcesize": 1,
+	   "wounded": 1
+      	},
+      "xtriggers": {
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.corpses",
+        "restorehealth": "friend.cook",
+	"decline": "husk"
+      },
+    },
+    {
+	"id":"friend.cook.hidden",
+	"label": "Refugee Cook (Hidden)",
+        "description": "Not a master chef, nor a soup kitchen saint. This is merely a person huddled around a campfire, boiling the most broth from the least rice, and every ladle is measured with caution—for tomorrow may bring nothing at all.",
+	"aspects": {
+           "friend": 1,
+           "mortal": 1,
+           "forcesize": 1,
+           "room":8,
+	   "grail":8,
+	   "forge":8,
+	   "edge":4,
+	   "friend.hidden": 1,
+      	},
+      "xtriggers": {
+        "fatiguing": "friend.cook.exhausted",
+        "killmortal": "friend.corpses",
+        "killfriend": "friend.corpses",
+        "makecasualty": "friend.cook.wounded",
+	"concealidentity": "friend.cook.hidden",
+	"decline": "husk"
+      },
+	"slots": [
+	    {
+		"id": "needscorpse",
+		"actionid": "communicate",
+		"label": "Intention",
+		"required": {
+		    "foe.corpses": 1,
+		    "neutral.corpses": 1,
+		    "op.time.night": 1,
+		    "op.woods": 1,
+		    "op.ruins": 1,
+		    "op.sewers": 1,
+		    "promise": 1
+		},
+	    },
+	],
+    },
+]}

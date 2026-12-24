@@ -1,0 +1,224 @@
+{
+  "recipes": [
+    {
+      "id": "abandon.produce.track",
+      "actionid": "abandon",
+      "label": "Attempt to collect recovered vehicles to form a logistics convoy",
+      "startdescription": "Our personnel need more supplies, collect repair vehicles from all over the battlefield to reorganize a logistics convoy, and assemble personnel for escort.\n\n[This will consume all manpower and resources invested]",
+      "description": "Completed.",
+      "requirements": {
+        "provisions": 4,
+        "friend.engineers": 1,
+        "friend.infantry": 1
+      },
+      "effects": {
+        "friend.engineers": -1,
+        "friend.infantry": -1,
+        "provisions": -4,
+        "friend.track": 1
+      },
+      "warmup": 120,
+      "craftable": true,
+      "$priority": 3
+    },
+    {
+      "id": "abandon.produce.horse",
+      "actionid": "abandon",
+      "label": "Attempt to requisition of local mules and horses for logistics purposes",
+      "startdescription": "We need more logistics to maintain the front line. Let's recruit a group of mules and horses locally and arrange for a group of local volunteers to take care of and escort them.\n\n[This will consume all manpower and resources invested]",
+      "description": "Completed.",
+      "requirements": {
+        "loc.farm": 1,
+        "friend.militia": 1,
+        "provisions": 2
+      },
+      "effects": {
+        "loc.farm": -1,
+        "friend.militia": -1,
+        "provisions": -2,
+        "friend.horse": 1
+      },
+      "$priority": 3,
+      "warmup": 60,
+      "craftable": true
+    },
+    {
+      "id": "abandon.ally",
+      "requirements$add": {
+        "provisions": -1,
+      }
+    },
+    {
+      "id": "heal.adeptgrail.wounded.radio",
+      "actionid": "operate",
+      "label": "Call upon the Red Grail to enrich the blood and the flesh?",
+      "startdescription": "Even with the arts of Grail at my disposal, I'll need a bit more to fully address these losses. To repair the damaged equipment, I need the assistance of engineers.\n\n[Provide Ally Engineers to complete the healing of this Ally.]",
+      "description": "I could not muster the material. My ally still lies wounded.",
+      "requirements": {
+        "friend.adeptgrail": 1,
+        "friend.radio.wounded": 1,
+        "wounded": 1,
+        "foe": -1
+      },
+      "slots": [
+        {
+          "id": "needsengineer",
+          "label": "An Engineer",
+          "required": {
+            "friend.engineers": 1,
+            "forge": 4
+          },
+          "essential": {
+            "friend": 1
+          },
+          "forbidden": {
+            "friend.monster": 1
+          }
+        }
+      ],
+      "alt": [
+        {
+          "id": "heal.adeptgrail.wounded.radio.success"
+        }
+      ],
+      "warmup": 30,
+      "$priority": 3,
+      "craftable": true
+    },
+    {
+	"id": "heal.adeptgrail.wounded.radio.success",
+	"actionid": "operate",
+	"label": "Flesh and Steel",
+	"startdescription": "Grail to restore and revitalise; Forge to repair and reinforce.",
+	"requirements": {
+	    "forge": 4
+	},
+	"aspects": {
+	    "fatiguing": 1,
+	    "restorehealth": 1
+	}
+    },
+    {
+      "id": "healcasualty.medics.radio",
+      "actionid": "operate",
+      "label": "Provide medical attention to a wounded ally?",
+      "startdescription": "This will take a little more than morphine, stitches, and saws.\n\n[Provide Ally Engineers to complete the healing of this Ally.]",
+      "description": "I could not muster the material. My ally still lies wounded.",
+      "requirements": {
+        "friend.medics": 1,
+        "provisions": 1,
+        "friend.radio.wounded": 1,
+        "wounded": 1
+      },
+      "slots": [
+        {
+          "id": "needsengineer",
+          "label": "An Engineer",
+          "required": {
+            "friend.engineers": 1,
+            "forge": 4
+          },
+          "essential": {
+            "friend": 1
+          },
+          "forbidden": {
+            "friend.monster": 1
+          }
+        }
+      ],
+      "alt": [
+        {
+          "id": "healcasualty.medics.radio.success"
+        }
+      ],
+      "effects": {
+        "provisions": 1
+      },
+      "warmup": 30,
+      "$priority": 3,
+      "craftable": true
+    },
+    {
+	"id": "healcasualty.medics.radio.success",
+	"actionid": "operate",
+	"label": "Flesh and Steel",
+	"startdescription": "The injured were rescued and the equipment was repaired.",
+	"requirements": {
+	    "forge": 4
+	},
+	"aspects": {
+	    "fatiguing": 1,
+	    "restorehealth": 1
+	}
+    },
+    {
+      "id": "heal.adeptgrail.wounded",
+      "requirements$add": {
+        "friend.radio.wounded": -1,
+      }
+     },
+    {
+      "id": "healcasualty.medics",
+      "requirements$add": {
+        "friend.radio.wounded": -1,
+      }
+     },
+    {
+      "id": "abandon.produce.radio",
+      "actionid": "abandon",
+      "label": "Request Communication Support from Superiors",
+      "startdescription": "I hope our superiors can recognize the achievements of our unit and send us the establishment of a communication team.",
+      "description": "Completed.",
+      "requirements": {
+        "resolution": 3,
+        "loc.commtower": 1
+      },
+      "effects": {
+        "tool.radio": 1
+      },
+      "aspects": {
+        "resolution.usedup": 1
+      },
+      "warmup": 120,
+      "$priority": 3,
+      "craftable": true
+    },
+    {
+      "id": "abandon.train.radio",
+      "actionid": "abandon",
+      "label": "Organize a Team of Communication Soldiers",
+      "startdescription": "Organize training for this scout team to use mobile radio.",
+      "description": "Completed.",
+      "requirements": {
+        "friend.scouts": 1,
+        "tool.radio": 1,
+      },
+      "effects": {
+	"friend.radio": 1,
+        "friend.scouts": -1,
+        "tool.radio": -1,
+      },
+      "$priority": 10,
+      "warmup": 60,
+      "craftable": true
+    },
+    {
+      "id": "abandon.ally",
+      "requirements$add": {
+        "tool": -1,
+      }
+    },
+    {
+	"id": "travelling.cycle.complete",
+	"xpans$add": {
+	    "slience": 1,
+	},
+    },
+    {
+	"id": "travelling.cycle.complete.remote",
+	"xpans$add": {
+	    "slience": 1,
+	},
+    },
+  ]
+}
