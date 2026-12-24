@@ -54,6 +54,9 @@ $References = @(
     (Join-Path $GameManaged 'UnityEngine.AudioModule.dll')
     (Join-Path $GameManaged 'UnityEngine.UnityWebRequestModule.dll')
     (Join-Path $GameManaged 'UnityEngine.UnityWebRequestAudioModule.dll')
+    (Join-Path $GameManaged 'Unity.TextMeshPro.dll')
+    (Join-Path $GameManaged 'Unity.InputSystem.dll')
+    (Join-Path $GameManaged 'Unity.InputSystem.ForUI.dll')
     (Join-Path $GameManaged 'Newtonsoft.Json.dll')
     (Join-Path $GameManaged 'SecretHistories.Main.dll')
     $Harmony

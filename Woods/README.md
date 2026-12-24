@@ -355,3 +355,52 @@
 - 扫描范围：所有模组 content 下的 JSON（忽略 `examples\` 与 `saves\`）
 
 参考 `examples\nofade_example.json`。
+### 单张卡牌改名（`rename.txt` + 输入框）
+
+在配方运行期间，于某个卡槽右侧显示一个名字输入框；配方完成时**只给该卡槽里的那一张卡**改名（写进这张卡独有的 `Illuminations["csx.name"]`），触发卡和其它同 id 卡不受影响。
+
+配置：模组根目录 `rename.txt`
+
+```
+# 显示输入框的配方 id
+recipe=abandon.nameplate.end
+# 被改名的卡所在槽位 id
+slot=needsfriend
+```
+
+默认值就是上面这两个（`abandon.nameplate.end` / `needsfriend`），不写本文件也能用。
+
+行为：
+
+- 当某个动词（Situation）的当前配方是 `recipe` 时，在 `slot` 卡槽右侧生成一个输入框（TMP_InputField，最多 24 字）
+- 配方完成时读取输入框内容：非空 → 把 `csx.name` 写到该卡槽所有卡牌上并刷新显示；空 → 不改名
+- 名字随存档保存（`Illuminations` 是 `[Encaust]`）
+- 改名只影响 `ElementStack.Label` 的显示：卡面文字、通知、日志都会显示新名字
+- 名字会自动显示在卡面；同 id 的其它卡不受影响
+- 每次配方完成后输入框销毁；新一次配方重新出现
+
+日志：
+
+```
+[Woods] rename: name box shown next to slot 'needsfriend'
+[Woods] rename: '新名字' applied to 1 card(s) in slot 'needsfriend' (trigger card untouched)
+```
+### 拿起卡牌时减速（选项 → 视效）
+
+"选项 → 视效" 里有两个滑块（模组 content/settings 提供，值存在 config.ini，全局生效）：
+
+| 设置项 | 含义 |
+|---|---|
+| 拿起卡牌时时间变慢 | 0 = 关闭，1 = 开启 |
+| 拿起卡牌时的倍率 | 0.1× ～ 1.0×（默认 0.5×） |
+
+开启后：玩家**拖着一张卡牌**时，游戏内时间流逝固定为设置里选的倍率——无视当前选的 1×/2×/4×/6× 倍速；
+**暂停保持不变**（按了暂停再拿卡，时间仍然不走）；松开卡牌立刻恢复原先倍速。只认元素卡（ElementStack）。
+
+日志：
+
+```
+[Woods] dragslow: enabled=True (from settings)
+[Woods] dragslow: multiplier=0.5 (from settings)
+[Woods] dragslow: holding card = True (enabled=True, multiplier=0.5)
+```

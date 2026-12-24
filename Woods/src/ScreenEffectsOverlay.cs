@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 namespace JungleStudyCore
@@ -49,6 +49,8 @@ namespace JungleStudyCore
                 GlassState.Tick(Time.unscaledDeltaTime);
                 PulseState.Tick(Time.unscaledDeltaTime);
                 PlaneState.Tick(Time.unscaledDeltaTime);
+                RenameFeature.Tick();
+                DragSlowState.Tick();
                 SoundPlayer.Tick();
 
                 if (Time.unscaledTime < _nextTabletopCheck) return;
