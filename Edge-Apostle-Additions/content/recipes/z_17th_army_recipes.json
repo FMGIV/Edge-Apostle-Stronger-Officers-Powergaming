@@ -146,10 +146,11 @@
 		"id": "needsgerman",
 		"label": "Enemy",
 		"required": {
-		    "german": 1
+		    "foe": 1
 		},
 		"forbidden": {
-		    "friend": 1
+		    "friend": 1,
+			"faction.resuscitated": 1
 		},
 		"greedy": true
 	    }
@@ -182,7 +183,7 @@
 	"$extends" : ["enemy.targetsoviets"],
 	"startdescription": "The Iron-Eater's Pack makes a counter-advance against the soldiers of Revenant Army -",
 	"requirements": {
-	    "german": 1
+	    "foe": 1
 	},
 	"slots": [
 	    {
@@ -190,6 +191,9 @@
 		"label": "Target",
 		"required": {
 		    "faction.resuscitated": 1
+		},
+		"forbidden": {
+			"wolfname" : 1
 		},
 		"greedy": true
 	    }
@@ -217,17 +221,10 @@
 	"requirements": {
 	    "faction.resuscitated": 1
 	},
-	"aspects": {
-	    "killresuscitated": 1
+	"effects": {
+		"faction.resuscitated": -99
 	},
-	"linked": [],
-	"furthermore": [  
-	  {  
-		 "effects": {  
-			"trauma": -99 
-		 }  
-	  }  
-	]
+	"linked": []
     },
 	
     {
