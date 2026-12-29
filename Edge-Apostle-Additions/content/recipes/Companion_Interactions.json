@@ -197,6 +197,20 @@
     },
 	
 	{
+	"id": "hint.companion.eva.lostcause",
+	"actionid": "communicate",
+	"$priority" : 4,
+	"label": "Lost Cause",
+	"startdescription": "There's nothing in the world that can help Eva in any way. That person died back in Sobibor and she isn't coming back.",
+	"grandreqs": {
+		"([weapon] || [tool])": 1,
+		"([friend.eva] || [friend.eva.hidden])": 1
+	},
+	"hintonly": true,
+	"craftable": false
+    },
+	
+	{
 	"id": "hint.companion.tibor",
 	"actionid": "communicate",
 	"$priority" : 1,
@@ -538,7 +552,7 @@
 	"linked": [
 	    {
 		"id": "weakenenemy.vanja.success",
-		"chance": "50+[moth]*5 + [companion.inspired] * 20"
+		"chance": "30+[moth]*5 + [companion.hopeful] * 20"
 	    },
 		
 		{
@@ -559,7 +573,22 @@
 		"revealidentity": 1,
 		"weaken": 1,
 		"fatiguing" : 1
-	}
+	},
+	"linked": [
+		{
+		"id": "weakenenemy.vanja.success.upgraded"
+	    }
+	]
+	},
+	
+	{  
+    "id": "weakenenemy.vanja.success.upgraded",
+	"requirements": {  
+		"companion.hopeful": 1
+		},	
+    "aspects" : {
+		"halftired": 1
+		}
 	},
 	
 	{  
@@ -571,7 +600,12 @@
     },  
     "aspects" : {
 		"fatiguing" : 1
-	}
+	},
+	"linked": [
+		{
+		"id": "weakenenemy.vanja.success.upgraded"
+	    }
+	]
 	},
 	
 	{  
@@ -613,7 +647,7 @@
 	"grandReqs": {
 	    "([friend.tibor] || [friend.tibor.hidden])": 1,
 		"wounded" : 1,
-		"companion.inspired" : 1
+		"companion.hopeful" : 1
 	},
 	"aspects" : {
 		"fatiguing": 1,
@@ -662,7 +696,7 @@
 	"grandReqs": {
 	    "([friend.tibor] || [friend.tibor.hidden])": 1,
 		"damage.body" : 1,
-		"companion.inspired" : 1
+		"companion.hopeful" : 1
 	},
 	"aspects" : {
 		"fatiguing": 1
@@ -770,7 +804,7 @@
 	"grandReqs": {
 	    "([friend.walther] || [friend.walther.hidden])": 1,
 		"hindrance": 1,
-		"companion.inspired" : 1
+		"companion.hopeful" : 1
 	},
 	"aspects" : {
 		"fatiguing" : 1
@@ -2057,7 +2091,7 @@
 	"mutations": [
 	    {
 		"filter": "friend",
-		"mutate": "companion.inspired",
+		"mutate": "companion.hopeful",
 		"level": 1
 	    },
 		
@@ -2093,7 +2127,7 @@
 	"mutations": [
 	    {
 		"filter": "friend",
-		"mutate": "companion.inspired",
+		"mutate": "companion.hopeful",
 		"level": 1
 	    },
 		
@@ -2129,7 +2163,7 @@
 	"mutations": [
 	    {
 		"filter": "friend",
-		"mutate": "companion.inspired",
+		"mutate": "companion.hopeful",
 		"level": 1
 	    },
 		
