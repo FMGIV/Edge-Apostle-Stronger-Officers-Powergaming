@@ -1,6 +1,19 @@
 {
 "recipes": [
-    { // 和西尔维娅谈话，击败妮妮亚梅
+    {	// 城市计步，给意图添加性相
+		"id": "travelling.cycle.purge",
+		"xpans$add":{
+			"warzone.leaving":1
+		}
+	},
+	{
+		"id":"obdurant.setup.c",
+		"effects$add":{
+			"rumour.obdurant":1
+		}
+	},
+// 和西尔维娅谈话，击败妮妮亚梅	
+    { 
 		"id": "talk.sylvia.worm.prompt",
 		"$priority": 999,
 		"actionid": "communicate",
@@ -143,13 +156,24 @@
 		],		
 		"craftable": true,
 		"warmup":15
+	},
+    {
+		"id": "foe.getworm.hint",
+		"label": "Let the Worms Take Residence in My Enemy?",
+		"startdescription": "The worms in the jar can only infect mortal enemies, but if I corrupt the Colonel’s skill, the situation may be different.",
+		"requirements": {
+			"worm.tool":1,
+			"foe":1,
+		},
+		"hintonly": true,		
+		"craftable": false
 	},	
     {
 		"id": "skill.getworm",
 		"$priority": 999,
 		"actionid": "abandon",
 		"label": "Defile the Colonel's Knowledge?",
-		"startdescription": "The worms' knowledge will become one with the Colonel's. When I use them, the cause of Nowhere shall grow ever greater.\n\n[Lore and victory marks belonging to the Colonel will all be converted into Worm Marks. Naturally, this will prevent you from becoming the Colonel’s pawn—be very careful!]",
+		"startdescription": "The worms' knowledge will become one with the Colonel's. When I use them, the cause of Nowhere shall grow ever greater.\n\n[This may prevent you from becoming the Colonel's pawn.]",
 		"description": "Done.",	
 		"requirements": {
 			"worm.tool":1,
@@ -191,7 +215,7 @@
     {
 		"id": "worm.control",
 		"label": "The Worms' Backlash!",
-		"startdescription": "To the worms, the talents and knowledge I possess are too tempting. This has caused a small rebellion among them. If I don't do something, it may have consequences for the future.\n\n[You need to provide the corresponding Aspect to suppress the worms. As the number of Worm Mark increases, the Aspect requirement will also rise.]",
+		"startdescription": "To the worms, the talents and knowledge I possess are too tempting. This has caused a small rebellion among them. If I don't do something, it may have consequences for the future.\n\n[You need to provide the corresponding Aspect to suppress the worms. As the number of times increases, the Aspect requirement will also rise.]",
 		"description": "They have calmed down for now. Hopefully no hidden dangers have been left behind.",	
 		"slots": [
             {
@@ -590,12 +614,18 @@
 				"required": {
 					"foe.scarcult":1
 				},
+				"forbidden":{
+					"foe.scarking":1
+				},
 				"greedy":true
 			},
 			{
 				"id": "subject.need2",
 				"required": {
 					"foe.scarcult":1
+				},
+				"forbidden":{
+					"foe.scarking":1
 				},
 				"greedy":true
 			},			
@@ -1118,8 +1148,8 @@
 				"greedy":true				
 			}
 		],
-		"deckeffects": {
-			"wound.oap":2
+		"effects": {
+			"wound.generic":2
 		},
 	},
     {
@@ -1139,8 +1169,8 @@
 		"requirements":{
 			"foe.scarpawn":1
 		},
-		"deckeffects": {
-			"wound.oap":1
+		"effects": {
+			"wound.generic":1
 		},		
 		"warmup":10
 	},	

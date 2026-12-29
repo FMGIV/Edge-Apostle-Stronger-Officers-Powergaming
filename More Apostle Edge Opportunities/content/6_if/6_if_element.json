@@ -43,6 +43,34 @@
 		"icon": "sylvia.worm",
 		"resaturate": true
 	},
+// 城市计数，只有低于7进湖才会出西尔维娅
+	{
+		"id":"rumour.obdurant",
+		"label":"An Unsettling Rumor",
+		"description":"Regarding the Broken Sword, veterans have heard on the battlefield, “The dove will guide you to find it.” Another rumor says that a certain cult is also seeking this object. [If you reach the Lake That Cannot Be Seen before arriving at the seventh warzone, a new opportunity will arise.]",
+		"lifetime":60,
+		"icon":"rumour"
+	},
+	{
+		"id":"warzone.leaving",
+		"isAspect":true,
+		"isHidden":true		
+	},
+	{
+		"id":"mark.warzone.leave",
+		"isAspect":true,
+		"isHidden":true			
+	},
+    {
+		"id": "obdurant.story",
+		"xtriggers$add": {
+			"warzone.leaving":[{
+				"id": "mark.warzone.leave",
+				"morpheffect": "mutate",
+                "level":1
+            }],	
+		}
+	},	
     {
 		"id": "lake.vision",
 		"xtriggers$dictEdit": {
@@ -50,7 +78,7 @@
 				{
 					"id": "sylvia.worm",
 					"morpheffect": "spawn",
-					"level": 1
+					"level": "[~extant:mark.warzone.leave]<=7"
 				}
 			]
 		},

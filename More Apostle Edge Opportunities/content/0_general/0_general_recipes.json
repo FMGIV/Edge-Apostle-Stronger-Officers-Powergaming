@@ -237,15 +237,16 @@
     },
     {
 		"id": "friend.back.ask",
-		"label": "Ask the Allies to Return?",
-		"startdescription": "My intention is our code word; as long as I make it clear to them, we will soon be reunited.",
+		"label": "Reunion?",
+		"startdescription": "My friends are waiting far away. When they sense my change from afar, they will know that I am about to return.",
 		"slots": [
 			{
-				"id": "needscontemplation",
-				"label": "Intention",
+				"id": "needsmark",
 				"required": {
-					"contemplation": 1
-				}
+					"mark.musvashir":1,
+					"mark.shame":1
+				},
+				"greedy":true
 			}
 		],
 		"linked":[
@@ -260,11 +261,11 @@
     },
     {
 		"id": "friend.back",
-		"label": "Welcome Back",
+		"label": "Reunion",
 		"startdescription": "They did not ask me the result; they simply came up and clapped me on the shoulder, laughing, “At least that annoying fellow won't be chasing us with a blade anymore.” We opened a bottle of wine to celebrate my safe return.",
 		"description":"Pull myself together and keep moving forward.",
-		"requirements":{
-			"contemplation":1
+		"grandreqs":{
+			"[mark.shame] or [mark.musvashir]":1
 		},
 		"mutations":[
 			{
